@@ -7,6 +7,7 @@
 <meta name="description" content="Seu iPhone novo e lacrado juntando no Pix, sem cartão e sem juros. Preço travado e brindes aos 50%, 80% e 100%. Simule e entre na lista de espera.">
 <meta name="theme-color" content="#003d30">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -14,7 +15,8 @@
 <meta property="og:site_name" content="EbenFacil">
 <meta property="og:title" content="EbenFacil · Conquiste seu iPhone, um Pix de cada vez">
 <meta property="og:description" content="Sem cartão, sem juros, preço travado. Simule em quanto tempo o seu iPhone fica pronto.">
-<meta property="og:image" content="og.png">
+<meta property="og:url" content="https://ebenfacil.com.br/">
+<meta property="og:image" content="https://ebenfacil.com.br/og.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -497,7 +499,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
   <div class="tabs rv" id="tabs" role="group" aria-label="Filtrar por geração"></div>
   <div class="grid-p rv" id="cat"></div>
   <div class="vermais" id="verMais" hidden><button type="button" class="btn b-w" id="verBtn">Ver todos os modelos</button></div>
-  <p class="small ex" style="margin-top:16px">Preços de exemplo. Antes de publicar, entram os preços reais.</p>
+  <p class="small ex" style="margin-top:16px">Preços de exemplo: os valores finais saem no lançamento.</p>
 </div></section>
 
 <section class="sec" id="brindes"><div class="wrap">
@@ -646,19 +648,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
 <section class="sec soft" id="loja"><div class="wrap">
   <div class="sh rv"><div><h2>Uma loja de verdade, com endereço e CNPJ</h2><p>Você sabe com quem está deixando seu dinheiro. Venha conhecer, tirar dúvidas e retirar seu iPhone pessoalmente.</p></div></div>
   <div class="store rv">
-    <div class="card"><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span><div><small>Endereço</small><b data-d="endereco">Av. Jorge Teixeira, 1000, Porto Velho, RO</b></div></div>
-    <div class="card"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><div><small>Horário</small><b data-d="horario">Seg a sáb, 9h às 19h</b></div></div>
-    <div class="card"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><div><small>WhatsApp</small><a data-wa="contato" href="#loja"><b class="nw" data-d="whatsappTexto">(69) 99999-0000</b></a></div></div>
-    <div class="card"><span class="ico"><svg class="i"><use href="#i-doc"/></svg></span><div><small>CNPJ</small><b class="nw" data-d="cnpj">00.000.000/0001-00</b></div></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span><div><small>Endereço</small><b data-d="endereco"></b></div></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><div><small>Horário</small><b data-d="horario"></b></div></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><div><small>WhatsApp</small><a data-wa="contato" href="#loja"><b class="nw" data-d="whatsappTexto"></b></a></div></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-doc"/></svg></span><div><small>CNPJ</small><b class="nw" data-d="cnpj"></b></div></div>
   </div>
-  <p class="small ex" style="margin-top:14px">Endereço, telefone e CNPJ de exemplo: entram os dados reais da loja.</p>
 </div></section>
 
 <section class="sec" id="duvidas"><div class="wrap faqg">
   <div class="side rv">
     <h2>Dúvidas frequentes</h2>
-    <p>Não achou sua resposta? Chame a gente no WhatsApp.</p>
-    <a class="btn b-w" data-wa="contato" href="#loja"><svg class="i"><use href="#i-chat"/></svg>Falar no WhatsApp</a>
+    <p id="faqTxt">Não achou sua resposta? Chame a gente no WhatsApp.</p>
+    <a class="btn b-w" id="btnContato" data-wa="contato" href="#loja"><svg class="i"><use href="#i-chat"/></svg><span>Falar no WhatsApp</span></a>
   </div>
   <div class="faq rv">
     <details class="pre-only"><summary>Quando o EbenFacil lança?</summary><p>Em breve. <a href="#lista">Entre na lista de espera</a> com a sua simulação e você fica sabendo primeiro, pelo WhatsApp.</p></details>
@@ -682,13 +683,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
       <a class="wm" href="#topo" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a>
       <p class="tag">é bem fácil.</p>
       <p class="mut" style="max-width:320px;font-size:15px">Compra programada de iPhones novos e lacrados, no Pix e no seu ritmo.</p>
-      <div class="soc"><a id="lnkIg" href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg></a><a data-wa="contato" href="#loja" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></div>
+      <div class="soc"><a id="lnkIg" href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg></a><a class="so-wa" data-wa="contato" href="#loja" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></div>
     </div>
     <div><h4>Navegue</h4><ul><li><a href="#simulador">Simular</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#como">Como funciona</a></li><li><a href="#upgrade">Upgrade Fácil</a></li></ul></div>
-    <div><h4>Ajuda</h4><ul><li><a href="#condicoes">Condições do plano</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a data-wa="contato" href="#loja">WhatsApp</a></li></ul></div>
+    <div><h4>Ajuda</h4><ul><li><a href="#condicoes">Condições do plano</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a id="lnkContato" data-wa="contato" href="#loja">WhatsApp</a></li></ul></div>
     <div><h4>Pagamento</h4><span class="pix"><svg class="i"><use href="#i-pix"/></svg>Pix</span><p class="mut" style="font-size:14px;margin-top:10px">Sem cartão e sem boleto.</p></div>
   </div>
-  <div class="fb"><span>© <span id="ano">2026</span> EbenFacil · CNPJ <span data-d="cnpj">00.000.000/0001-00</span></span><a href="privacidade.html">Política de privacidade</a></div>
+  <div class="fb"><span>© <span id="ano">2026</span> EbenFacil<span class="so-cnpj"> · CNPJ <span data-d="cnpj"></span></span></span><a href="privacidade.html">Política de privacidade</a></div>
 </div></footer>
 
 <script src="dados.js"></script>
@@ -707,6 +708,11 @@ const dfmt=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"nu
 const dur=n=>{const y=Math.floor(n/365),m=Math.floor(n%365/30),d=n%365%30,p=[];if(y)p.push(y+(y>1?" anos":" ano"));if(m)p.push(m+(m>1?" meses":" mês"));if(!y&&d)p.push(d+(d>1?" dias":" dia"));return p.join(" e ")||"hoje"};
 const add=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 const wa=t=>`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t)}`;
+// Canal de contato: WhatsApp; sem ele, Instagram (abre a conversa no direct); sem os dois, e-mail.
+const IG=(D.instagram||"").replace("@","");
+const CONTATO=D.whatsapp?{rot:"WhatsApp",btn:"Falar no WhatsApp",txt:"Chame a gente no WhatsApp.",ico:"i-chat",href:wa("Olá! Quero saber mais sobre o EbenFacil.")}
+  :IG?{rot:"Instagram",btn:"Chamar no Instagram",txt:"Chame a gente no Instagram.",ico:"i-ig",href:"https://ig.me/m/"+IG}
+  :D.email?{rot:"E-mail",btn:"Mandar um e-mail",txt:"Mande um e-mail para a gente.",ico:"i-chat",href:"mailto:"+D.email}:null;
 const foto=r=>r[3]?`img/modelos/${r[3]}.webp`:"favicon.svg";
 const ger=r=>(r[0].match(/iPhone (\d+)/)||[])[1]||"";
 const diaMin=r=>Math.ceil((r[2]-ENT)/LIM*100)/100;
@@ -730,8 +736,19 @@ function init(){
   if(D.dadosDeExemplo)document.body.classList.add("show-ex");
   const fill={entrada:brl(ENT),minimo:brl(D.pixMinimo),endereco:D.endereco,horario:D.horario,whatsappTexto:D.whatsappTexto,cnpj:D.cnpj};
   all("[data-d]").forEach(el=>{const v=fill[el.dataset.d];if(v)el.textContent=v});
+  // Dado vazio em dados.js = some do site (nada de texto de exemplo no ar)
+  all(".store .card").forEach(c=>{const d=c.querySelector("[data-d]");if(d&&!fill[d.dataset.d])c.remove()});
+  if(!D.endereco)$("loja").remove();
+  if(!D.cnpj)all(".so-cnpj").forEach(el=>el.remove());
+  if(!D.whatsapp)all(".so-wa").forEach(el=>el.remove());
+  if(CONTATO){
+    $("faqTxt").textContent="Não achou sua resposta? "+CONTATO.txt;
+    $("btnContato").querySelector("span").textContent=CONTATO.btn;
+    $("btnContato").querySelector("use").setAttribute("href","#"+CONTATO.ico);
+    $("lnkContato").textContent=CONTATO.rot;
+  }else{all("[data-wa=contato]").forEach(el=>el.remove());$("faqTxt").remove()}
   $("ano").textContent=new Date().getFullYear();
-  if(D.instagram)$("lnkIg").href="https://instagram.com/"+D.instagram.replace("@","");else $("lnkIg").remove();
+  if(IG)$("lnkIg").href="https://instagram.com/"+IG;else $("lnkIg").remove();
   $("outro").min=D.pixMinimo;$("outro").placeholder=`Outro valor (mínimo ${brl(D.pixMinimo)})`;
   $("modelo").innerHTML=M.map((r,i)=>`<option value="${i}">${r[0]} ${r[1]}</option>`).join("");
   $("usado").innerHTML=U.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
@@ -785,7 +802,8 @@ function msgUpg(){return `Olá! Quero dar meu ${U[S.u][0]} (estado ${EST[S.e][0]
 function links(){
   const m={geral:"Olá! Quero saber mais sobre o EbenFacil.",contato:"Olá! Quero saber mais sobre o EbenFacil.",sim:msgSim(),lista:msgSim(),upg:msgUpg()};
   all("[data-wa]").forEach(a=>{
-    if(!D.lancado&&a.dataset.wa!=="contato"){
+    if(a.dataset.wa==="contato"){if(CONTATO){a.href=CONTATO.href;a.target="_blank";a.rel="noopener"}}
+    else if(!D.lancado){
       // pré-lançamento: leva para o cadastro em 3 passos com a simulação (só números do simulador, nada pessoal)
       const p={m:S.m,v:S.v,n:S.n};if(a.dataset.wa==="upg"){p.u=S.u;p.e=S.e}
       a.href="cadastro.html?"+new URLSearchParams(p);a.removeAttribute("target")}

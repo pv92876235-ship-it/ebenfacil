@@ -15,18 +15,22 @@ window.EBEN = {
   // (passo a passo em ferramentas/planilha-leads-LEIA.md).
   // OBRIGATÓRIO antes de publicar: vazio = os cadastros NÃO são salvos.
   leadsUrl: "https://script.google.com/macros/s/AKfycbwdlOdf2kV4MODdcSfXhfsBzTfyjSLyug9T_dBBsLUn8oLZFo9i0XqVKi9b0Px2LNuwrw/exec",
-  site: "",             // endereço do site, ex.: "https://ebenfacil.com.br"
+  site: "https://ebenfacil.com.br",
 
-  // ---- Loja (TROCAR pelos dados reais) --------------------------------
-  whatsapp: "5569999990000",            // só números: 55 + DDD + número
-  whatsappTexto: "(69) 99999-0000",
-  endereco: "Av. Jorge Teixeira, 1000 · Porto Velho, RO",
+  // ---- Loja ---------------------------------------------------------------
+  // Campo vazio = o site esconde o que depende dele.
+  // Sem whatsapp, o botão de contato vai para o Instagram (ou para o e-mail).
+  // Sem endereco, a seção "Loja" some. Sem cnpj, o CNPJ some do rodapé.
+  // Para lançar (lancado: true), o whatsapp precisa estar preenchido.
+  whatsapp: "",                         // só números: 55 + DDD + número, ex.: "5569999990000"
+  whatsappTexto: "",                    // como aparece no site, ex.: "(69) 99999-0000"
+  endereco: "",                         // ex.: "Av. Jorge Teixeira, 1000 · Porto Velho, RO"
   horario: "Seg a sáb, 9h às 19h",
-  cnpj: "00.000.000/0001-00",
-  razaoSocial: "[RAZÃO SOCIAL DA EMPRESA]",
-  email: "",                            // e-mail de contato (aparece na política de privacidade)
-  instagram: "",                        // ex.: "ebenfacil" (sem @). Vazio = esconde
-  dadosDeExemplo: true,                 // mude para false quando tudo acima for real
+  cnpj: "",                             // ex.: "00.000.000/0001-00"
+  razaoSocial: "",
+  email: "ebenfacil.adm@gmail.com",     // aparece na política de privacidade
+  instagram: "ebenfacil",               // sem @. Vazio = esconde
+  dadosDeExemplo: true,                 // true = avisa que os preços são de exemplo
 
   // ---- Regras do plano --------------------------------------------------
   entrada: 50,          // Pix de entrada que ativa o plano (R$)

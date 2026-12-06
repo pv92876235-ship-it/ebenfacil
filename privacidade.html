@@ -44,7 +44,7 @@ dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;mar
 dt{font-weight:600}
 dd{margin:0;color:#3c504a}
 .aviso{display:none;background:#fffbe0;border:1px solid #f1e08a;color:#5e4b00;border-radius:14px;padding:12px 16px;font-size:14px;margin-top:20px}
-.show-ex .aviso{display:block}
+.sem-cnpj .aviso{display:block}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
 footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}}
@@ -66,10 +66,10 @@ footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12p
     <ul>
       <li>Pedimos só o necessário para falar com você e preparar seu plano.</li>
       <li>Não vendemos nem alugamos seus dados para ninguém.</li>
-      <li>Você pode sair da lista e pedir para apagar seus dados quando quiser, pelo WhatsApp.</li>
+      <li>Você pode sair da lista e pedir para apagar seus dados quando quiser, <span id="canal">por e-mail</span>.</li>
     </ul>
   </div>
-  <p class="aviso">Texto-base para revisão: antes de publicar, confira com um advogado e preencha a razão social, o CNPJ e o e-mail de contato no arquivo dados.js.</p>
+  <p class="aviso">Versão de teste do site: a razão social e o CNPJ da empresa entram nesta página antes do lançamento.</p>
 </div></header>
 
 <main><div class="wrap">
@@ -77,11 +77,11 @@ footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12p
     <h2>Quem cuida dos seus dados</h2>
     <p>O responsável pelos dados (controlador, nos termos da Lei Geral de Proteção de Dados, Lei nº 13.709/2018) é:</p>
     <dl>
-      <dt>Empresa</dt><dd data-d="razaoSocial">[RAZÃO SOCIAL DA EMPRESA]</dd>
-      <dt>CNPJ</dt><dd data-d="cnpj">00.000.000/0001-00</dd>
-      <dt>Endereço</dt><dd data-d="endereco">Av. Jorge Teixeira, 1000, Porto Velho, RO</dd>
-      <dt>WhatsApp</dt><dd><a id="wa" href="#" target="_blank" rel="noopener" data-d="whatsappTexto">(69) 99999-0000</a></dd>
-      <dt id="emailDt">E-mail</dt><dd id="emailDd"><a id="email" href="#"></a></dd>
+      <dt>Empresa</dt><dd data-d="razaoSocial">EbenFacil</dd>
+      <dt id="dt-cnpj">CNPJ</dt><dd id="dd-cnpj" data-d="cnpj"></dd>
+      <dt id="dt-end">Endereço</dt><dd id="dd-end" data-d="endereco"></dd>
+      <dt id="dt-wa">WhatsApp</dt><dd id="dd-wa"><a id="wa" href="#" target="_blank" rel="noopener" data-d="whatsappTexto"></a></dd>
+      <dt id="dt-email">E-mail</dt><dd id="dd-email"><a id="email" href="#"></a></dd>
     </dl>
   </section>
 
@@ -135,7 +135,7 @@ footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12p
       <li>Apagar os dados que não precisamos guardar por lei.</li>
       <li>Saber com quem compartilhamos seus dados.</li>
     </ul>
-    <p>Para isso, mande uma mensagem no <a id="wa2" href="#" target="_blank" rel="noopener">WhatsApp da loja</a><span id="ouEmail"></span>. Respondemos em até 15 dias. Se não ficar satisfeito, você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <p>Para isso, <span id="pedido">fale com a gente</span>. Respondemos em até 15 dias. Se não ficar satisfeito, você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
   </section>
 
   <section>
@@ -154,20 +154,24 @@ footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12p
   </section>
 </div></main>
 
-<footer><div class="wrap"><span>© <span id="ano">2026</span> EbenFacil · CNPJ <span data-d="cnpj">00.000.000/0001-00</span></span><a href="index.html">Voltar ao site</a></div></footer>
+<footer><div class="wrap"><span>© <span id="ano">2026</span> EbenFacil<span class="so-cnpj"> · CNPJ <span data-d="cnpj"></span></span></span><a href="index.html">Voltar ao site</a></div></footer>
 
 <script src="dados.js"></script>
 <script>
 {
 const D=window.EBEN||{};
-if(D.dadosDeExemplo)document.body.classList.add("show-ex");
+const $=id=>document.getElementById(id);
+const linha=k=>{$("dt-"+k).remove();$("dd-"+k).remove()};   // dado vazio em dados.js = a linha some
 document.querySelectorAll("[data-d]").forEach(el=>{const v=D[el.dataset.d];if(v)el.textContent=v});
-const wa=`https://wa.me/${D.whatsapp}?text=${encodeURIComponent("Olá! Quero fazer um pedido sobre os meus dados (LGPD).")}`;
-document.getElementById("wa").href=wa;document.getElementById("wa2").href=wa;
-if(D.email){const a=document.getElementById("email");a.href="mailto:"+D.email;a.textContent=D.email;
-  document.getElementById("ouEmail").innerHTML=` ou um e-mail para <a href="mailto:${D.email}">${D.email}</a>`}
-else{document.getElementById("emailDt").remove();document.getElementById("emailDd").remove()}
-const hoje=new Date();document.getElementById("ano").textContent=hoje.getFullYear();
+if(!D.cnpj){linha("cnpj");document.querySelectorAll(".so-cnpj").forEach(el=>el.remove());document.body.classList.add("sem-cnpj")}
+if(!D.endereco)linha("end");
+const wa=D.whatsapp?`https://wa.me/${D.whatsapp}?text=${encodeURIComponent("Olá! Quero fazer um pedido sobre os meus dados (LGPD).")}`:"";
+if(wa)$("wa").href=wa;else linha("wa");
+if(D.email){$("email").href="mailto:"+D.email;$("email").textContent=D.email}else linha("email");
+const aWa=`<a href="${wa}" target="_blank" rel="noopener">WhatsApp da loja</a>`,aEm=`<a href="mailto:${D.email}">${D.email}</a>`;
+$("pedido").innerHTML=wa&&D.email?`mande uma mensagem no ${aWa} ou um e-mail para ${aEm}`:wa?`mande uma mensagem no ${aWa}`:D.email?`mande um e-mail para ${aEm}`:"fale com a gente";
+$("canal").textContent=wa&&D.email?"pelo WhatsApp ou por e-mail":wa?"pelo WhatsApp":"por e-mail";
+$("ano").textContent=new Date().getFullYear();
 }
 </script>
 </body>
