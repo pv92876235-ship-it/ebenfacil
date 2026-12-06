@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EbenFacil · Conquiste seu iPhone, um Pix de cada vez</title>
+<meta name="description" content="Seu iPhone novo e lacrado juntando no Pix, sem cartão e sem juros. Preço travado e brindes aos 50%, 80% e 100%. Simule e entre na lista de espera.">
+<meta name="theme-color" content="#003d30">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="EbenFacil">
+<meta property="og:title" content="EbenFacil · Conquiste seu iPhone, um Pix de cada vez">
+<meta property="og:description" content="Sem cartão, sem juros, preço travado. Simule em quanto tempo o seu iPhone fica pronto.">
+<meta property="og:image" content="og.png">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/modelos/17-pro-max.webp">
+<style>
+/* EbenFacil · visual de loja (referência do cliente) com a identidade da marca
+   Verde Eben #003D30 = cor principal (botões, títulos, faixas) · Limão #E8FF28 só sobre o verde
+   Gelo #F1F4F2 fundo de apoio · branco nos cartões · Poppins títulos, Inter texto
+   Elemento marcante: o arco aberto do "b" do logo atrás dos iPhones, e a foto que enche de cor no simulador */
+:root{--g:#003d30;--g2:#004a3a;--g3:#002a21;--lim:#e8ff28;--nev:#a8c7bb;
+  --bg:#fff;--soft:#f1f4f2;--tint:#e6f0eb;--ink:#0f231d;--mut:#5b6e67;--line:#e3eae6;
+  --sh:0 1px 2px rgba(15,35,29,.04),0 12px 32px -16px rgba(15,35,29,.22);--sh2:0 2px 4px rgba(15,35,29,.05),0 22px 44px -18px rgba(15,35,29,.3);
+  --e:cubic-bezier(.2,0,0,1);--eo:cubic-bezier(.05,.7,.1,1);--pop:cubic-bezier(.175,.885,.32,1.275)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit}
+.wrap{max-width:1232px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding:clamp(56px,7vw,96px) 0}
+.sec.soft{background:var(--soft)}
+.nw{white-space:nowrap}
+.mut{color:var(--mut)}
+.ex{display:none}
+.show-ex .ex{display:block}
+body.pre .pos-only,body.pos .pre-only{display:none!important}
+:focus-visible{outline:3px solid #5fae8f;outline-offset:2px}
+.i{width:22px;height:22px;flex:none}
+/* títulos de seção */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(26px,3vw,36px)}
+.sh p{color:var(--mut);margin-top:8px;max-width:560px}
+.more{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:15px;color:var(--g);text-decoration:none;white-space:nowrap}
+.more .i{width:18px;height:18px;transition:transform .2s var(--e)}
+.more:hover .i{transform:translateX(3px)}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Poppins,sans-serif;letter-spacing:-.005em;border:0;cursor:pointer;text-decoration:none;text-align:center;transition:background .18s var(--e),transform .15s var(--e),box-shadow .18s var(--e),color .18s}
+.btn:active{transform:scale(.97)}
+.btn .i{width:18px;height:18px}
+.b-g{background:var(--g);color:#fff}
+.b-g:hover{background:#00523f;box-shadow:0 8px 20px -10px rgba(0,61,48,.6)}
+.b-l{background:var(--lim);color:var(--g)}
+.b-l:hover{background:#f1ff6e;box-shadow:0 10px 24px -10px rgba(232,255,40,.55)}
+.b-o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.b-o:hover{box-shadow:inset 0 0 0 1.5px #fff;background:rgba(255,255,255,.06)}
+.b-w{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--line)}
+.b-w:hover{box-shadow:inset 0 0 0 1.5px var(--g)}
+.b-full{width:100%}
+.b-sm{min-height:40px;padding:0 18px;font-size:14px}
+/* logo */
+.wm{font:700 24px/1 Poppins,sans-serif;letter-spacing:-.058em;white-space:nowrap;color:var(--g);text-decoration:none}
+.wm svg{width:.783em;height:.848em;vertical-align:-.04em;margin:0 -.0435em 0 -.0326em;overflow:visible}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.nav.sc{border-bottom-color:var(--line);box-shadow:0 6px 20px -16px rgba(15,35,29,.4)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 auto;padding:0}
+.nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:#3c504a;transition:background .15s,color .15s}
+.nav ul a:hover{background:var(--soft);color:var(--g)}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 560px at 74% 46%,#0c6a52 0%,rgba(0,61,48,0) 62%),linear-gradient(160deg,#004a3a 0%,#003d30 42%,#002a21 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:24px;min-height:min(640px,calc(100svh - 72px));padding-top:56px;padding-bottom:96px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(232,255,40,.12);color:var(--lim);font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px rgba(232,255,40,.28)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lim);position:relative}
+.pill i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--lim);opacity:0;animation:pulso 2.2s var(--e) infinite}
+@keyframes pulso{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.03;margin:22px 0 20px}
+.hero h1 span{color:var(--lim)}
+.hero .lead{font-size:18px;line-height:1.6;color:#cfe0d9;max-width:520px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+.hero .facts div{display:flex;flex-direction:column;gap:2px}
+.hero .facts b{font:600 22px Poppins,sans-serif;letter-spacing:-.03em;color:#fff}
+.hero .facts span{font-size:14px;color:var(--nev)}
+.art{position:relative;aspect-ratio:1/0.86;width:100%;max-width:620px;justify-self:end}
+.art .arco{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.art .glow{position:absolute;left:14%;right:4%;top:6%;bottom:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,255,40,.26),rgba(232,255,40,0));filter:blur(8px)}
+.art img{position:absolute;left:0;top:19%;width:84%;height:auto;filter:drop-shadow(0 40px 46px rgba(0,20,15,.55))}
+.art .tag{position:absolute;right:2%;bottom:6%;background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;box-shadow:var(--sh2);display:flex;align-items:center;gap:12px}
+.art .tag b{display:block;font:600 15px Poppins,sans-serif;letter-spacing:-.02em}
+.art .tag small{color:var(--mut);font-size:13px}
+.ring{width:42px;height:42px;flex:none}
+/* barra de garantias */
+.trust{position:relative;z-index:2;margin-top:-52px}
+.trust ul{list-style:none;margin:0;padding:22px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:24px;box-shadow:var(--sh2);border:1px solid var(--line)}
+.trust li{display:flex;align-items:center;gap:14px;padding:4px 22px}
+.trust li+li{border-left:1px solid var(--line)}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--g);display:grid;place-items:center;flex:none}
+.trust b{display:block;font:600 15px Poppins,sans-serif;letter-spacing:-.01em}
+.trust small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+/* simulador */
+.sim{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);overflow:hidden}
+.sv{background:var(--soft);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.photo{position:relative;aspect-ratio:4/3;width:100%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.photo .base{filter:grayscale(1) brightness(1.18) contrast(.85);opacity:.38}
+.photo .cor{-webkit-clip-path:inset(100% 0 0 0);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--e),-webkit-clip-path .45s var(--e)}
+.nivel{position:absolute;left:0;right:0;bottom:0;height:0;border-top:2px solid var(--g);transition:bottom .45s var(--e);pointer-events:none}
+.nivel span{position:absolute;right:0;top:-15px;background:var(--g);color:var(--lim);font:600 13px Poppins,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,61,48,.6)}
+.anim .photo .cor,.anim .nivel{transition:none}
+.prog .pt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;font-size:14px}
+.prog .pt b{font-weight:600}
+.range{position:relative;height:44px}
+.range input{position:absolute;inset:0;width:100%;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;z-index:2}
+.range input::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:transparent}
+.range input::-moz-range-track{height:10px;background:transparent}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid var(--g);margin-top:-8px;box-shadow:0 4px 10px rgba(0,61,48,.35);transition:transform .15s var(--e)}
+.range input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.range input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--g);box-shadow:0 4px 10px rgba(0,61,48,.35)}
+.track{position:absolute;left:0;right:0;top:17px;height:10px;border-radius:10px;background:#dbe5e0;overflow:hidden}
+.track i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,#0b5f4a,var(--g))}
+.anim .track i{transition:none}
+.tick{position:absolute;top:13px;width:4px;height:18px;margin-left:-2px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px #c9d6d0;pointer-events:none;z-index:1}
+.mile{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mile li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.3;color:var(--mut);transition:border-color .25s,background .25s}
+.mile li.on{border-color:#b9d3c6;background:#f6faf8}
+.mile .dot{width:26px;height:26px;flex:none;border-radius:50%;background:#fff;border:2px solid #c9d6d0;display:grid;place-items:center;color:transparent;transition:background .25s,border-color .25s,color .25s}
+.mile .dot .i{width:14px;height:14px}
+.mile b{display:block;color:var(--ink);font-weight:600}
+.mile li.on .dot{background:var(--g);border-color:var(--g);color:var(--lim)}
+.mile li.pop .dot{animation:pop .45s var(--pop)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.sc-r{padding:30px;display:flex;flex-direction:column;gap:20px}
+.ph h3{font-size:28px;letter-spacing:-.035em}
+.ph .meta{color:var(--mut);font-size:15px;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px}
+.price b{font:700 30px Poppins,sans-serif;letter-spacing:-.04em}
+.price span{font-size:13px;font-weight:600;color:var(--g);background:var(--tint);border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px}
+.price span .i{width:14px;height:14px}
+.fl{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.sel{position:relative}
+.sel select,.f-in{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:500 16px Inter,sans-serif;padding:0 44px 0 14px;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+.f-in{padding-right:14px}
+.sel select:hover,.f-in:hover{border-color:#c9d6d0}
+.sel select:focus,.f-in:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px rgba(0,61,48,.12)}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;min-width:58px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.chips button:hover{border-color:#b9cbc3}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+#outro{display:none;margin-top:10px}
+#vezes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:360px}
+#vezes button{min-width:0;padding:0}
+.res{border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.res .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.res .top small{display:block;color:var(--mut);font-size:14px}
+.res .big{font:700 clamp(30px,3.4vw,38px)/1.05 Poppins,sans-serif;letter-spacing:-.045em;color:var(--g)}
+.res .when{font-size:14px;color:var(--mut);text-align:right}
+.res .when b{display:block;color:var(--ink);font-size:15px}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:12px;border-top:1px dashed #cfdad5}
+.rows div{display:flex;flex-direction:column}
+.rows small{color:var(--mut);font-size:13px}
+.rows b{font:600 17px Poppins,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.warn{display:none;gap:10px;align-items:flex-start;font-size:14px;background:#fffbe0;color:#5e4b00;border:1px solid #f1e08a;border-radius:14px;padding:12px 14px}
+.tip{font-size:14px;color:var(--mut)}
+.tip b{color:var(--ink)}
+.small{font-size:13px;color:var(--mut)}
+/* catálogo */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:-4px 0 24px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 14px Inter,sans-serif;color:#3c504a;cursor:pointer;transition:all .15s}
+.tabs button:hover{border-color:#b9cbc3}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px 14px 18px;display:flex;flex-direction:column;transition:box-shadow .25s var(--e),transform .25s var(--e),border-color .25s}
+.pc:hover{box-shadow:var(--sh2);transform:translateY(-3px);border-color:transparent}
+.pc .pi{background:var(--soft);border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;padding:16px;margin-bottom:16px;overflow:hidden}
+.pc .pi img{width:100%;height:100%;object-fit:contain;transition:transform .5s var(--e)}
+.pc:hover .pi img{transform:scale(1.05)}
+.pc h3{font-size:17px;letter-spacing:-.02em}
+.pc .meta{color:var(--mut);font-size:14px;margin-top:2px}
+.pc .pr{font:700 21px Poppins,sans-serif;letter-spacing:-.035em;margin-top:12px}
+.pc .dia{font-size:13px;color:var(--g);font-weight:600;margin-top:2px}
+.pc .btn{margin-top:auto}
+.pc .dia{margin-bottom:16px}
+.vermais{display:flex;justify-content:center;margin-top:28px}
+/* faixa de brindes */
+.promo{position:relative;overflow:hidden;border-radius:32px;color:#fff;background:radial-gradient(700px 420px at 78% 50%,#0c6a52,rgba(0,61,48,0) 65%),linear-gradient(120deg,#004a3a,#002a21);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.promo .tx{padding:clamp(32px,5vw,60px)}
+.promo h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.04em}
+.promo p{color:#cfe0d9;margin-top:12px;max-width:460px}
+.gifts{list-style:none;margin:26px 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.gifts li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px}
+.gifts b{display:block;font:700 20px Poppins,sans-serif;color:var(--lim);letter-spacing:-.03em}
+.gifts span{font-size:14px;color:#e4eee9}
+.promo .vis{position:relative;align-self:stretch;min-height:300px}
+.promo .vis img{position:absolute;right:-6%;bottom:-4%;width:108%;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,20,15,.5))}
+.promo .sig{position:absolute;right:28px;top:26px;font:600 22px Poppins,sans-serif;color:var(--lim);letter-spacing:-.02em}
+/* passos */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:p}
+.steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--g);color:var(--lim);display:grid;place-items:center;font:700 17px Poppins,sans-serif;margin-bottom:18px}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:45px;left:80px;right:-20px;height:2px;background:repeating-linear-gradient(90deg,#c9d6d0 0 6px,transparent 6px 12px)}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{color:var(--mut);font-size:15px}
+/* upgrade */
+.upg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.upg h2{font-size:clamp(26px,3vw,36px)}
+.ck{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ck li{display:flex;gap:12px;align-items:flex-start}
+.ck .i{width:22px;height:22px;color:var(--g);background:var(--tint);border-radius:50%;padding:4px;margin-top:1px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);padding:26px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b9cbc3}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--g);flex:none}
+.opt span{font-weight:600}
+.opt small{margin-left:auto;color:var(--mut);font-size:13px}
+.opt:has(input:checked){border-color:var(--g);background:#f6faf8}
+.est{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--soft);border-radius:16px;padding:16px 18px}
+.est small{display:block;color:var(--mut);font-size:14px}
+.est b{font:700 28px Poppins,sans-serif;letter-spacing:-.04em;color:var(--g)}
+.est .pct{font-size:14px;color:var(--mut);text-align:right;max-width:170px}
+/* garantias */
+.gar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gar .card{box-shadow:none}
+.gar h3{font-size:19px;margin:18px 0 6px}
+.gar p{color:var(--mut);font-size:15px}
+.cond{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:4px 24px}
+.cond summary{min-height:60px}
+.cond dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 32px;margin:4px 0 22px;font-size:15px}
+.cond dt{font-weight:600}
+.cond dd{margin:0;color:var(--mut)}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 17px Poppins,sans-serif;letter-spacing:-.015em}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s var(--e)}
+details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+/* comparar */
+.cmpw{background:#fff;border:1px solid var(--line);border-radius:24px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
+.cmp th,.cmp td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font:600 15px Poppins,sans-serif;color:var(--mut);background:#fafcfb}
+.cmp td:first-child{font-weight:600}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.cmp thead th:first-child{background:#fafcfb}
+.dica{display:none;margin-top:10px}
+.cmp td{color:#3c504a}
+.cmp .me{background:#f0f7f3;color:var(--g);font-weight:600}
+.cmp thead .me{background:var(--g);color:var(--lim)}
+/* app */
+.appsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.soon{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--g);background:var(--tint);border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.appsec h2{font-size:clamp(26px,3vw,36px)}
+.appsec .lead{color:var(--mut);font-size:17px;margin-top:12px;max-width:520px}
+.mock{justify-self:center;width:100%;max-width:330px;background:#0f231d;border-radius:48px;padding:11px;box-shadow:var(--sh2)}
+.mock .scr{background:var(--soft);border-radius:38px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.mk-top{display:flex;justify-content:space-between;align-items:center}
+.mk-top .wm{font-size:18px}
+.mk-av{width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--g);display:grid;place-items:center;font:600 14px Poppins,sans-serif}
+.mk-hi{font:600 18px Poppins,sans-serif;letter-spacing:-.02em}
+.mk-card{background:var(--g);color:#fff;border-radius:22px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:4px 10px;align-items:center}
+.mk-card small{color:var(--nev);font-size:12px}
+.mk-card .t{font:600 16px Poppins,sans-serif;letter-spacing:-.02em}
+.mk-card img{grid-row:1/4;grid-column:2;width:88px}
+.mk-card .v{font-size:13px;color:#cfe0d9}
+.mk-card .v b{color:#fff;font:600 15px Poppins,sans-serif}
+.mk-card .bar{grid-column:1/-1;height:8px;border-radius:8px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.mk-card .bar i{display:block;height:100%;width:55%;background:var(--lim);border-radius:8px}
+.mk-card .rw{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:var(--nev)}
+.tl{list-style:none;margin:0;padding:14px;background:#fff;border-radius:20px;display:flex;flex-direction:column;gap:0}
+.tl li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;position:relative;padding-bottom:12px;font-size:13px}
+.tl li:last-child{padding-bottom:0}
+.tl li:not(:last-child)::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#dbe5e0}
+.tl li.on:not(:last-child)::before{background:var(--g)}
+.tl .d{width:24px;height:24px;border-radius:50%;border:2px solid #c9d6d0;background:#fff;display:grid;place-items:center;grid-row:span 2;color:transparent}
+.tl .d .i{width:13px;height:13px}
+.tl li.on .d{background:var(--g);border-color:var(--g);color:var(--lim)}
+.tl b{font-weight:600;font-size:14px}
+.tl small{color:var(--mut)}
+/* lista de espera */
+.wl{position:relative;overflow:hidden;border-radius:32px;color:#fff;background:radial-gradient(700px 500px at 15% 100%,#0c6a52,rgba(0,61,48,0) 60%),linear-gradient(140deg,#004a3a,#003d30 45%,#002a21);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);padding:clamp(28px,5vw,60px);align-items:center}
+.wl h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.04em}
+.wl .lead{color:#cfe0d9;margin-top:12px;font-size:17px;max-width:460px}
+.wl .ck{margin-top:26px}
+.wl .ck .i{background:rgba(232,255,40,.14);color:var(--lim)}
+.wl .ck span{color:#e4eee9}
+.wl .ck b{color:#fff}
+.wl .vis{margin-top:30px;max-width:380px}
+.fcard{background:#fff;color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:20px}
+.fsim{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:10px 12px;font-size:14px;color:var(--mut);line-height:1.4}
+.fsim img{width:58px;height:44px;object-fit:contain;flex:none}
+.fsim b{color:var(--ink)}
+.fsim a{color:var(--g);font-weight:600;margin-left:auto;white-space:nowrap}
+.fcard h3{font-size:20px;letter-spacing:-.02em}
+.fsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fsteps li{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+.fsteps li:last-child{padding-bottom:0}
+.fsteps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+.fsteps .n{width:32px;height:32px;border-radius:50%;background:var(--g);color:var(--lim);display:grid;place-items:center;font:600 14px Poppins,sans-serif;flex:none}
+.fsteps b{display:block;font-weight:600}
+.fsteps small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.fcard .small{text-align:center}
+/* loja e dúvidas */
+.store{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.store .card{box-shadow:none;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.store small{display:block;color:var(--mut);font-size:13px}
+.store b{font-weight:600;font-size:15px}
+.store a{text-decoration:none}
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.faqg h2{font-size:clamp(26px,3vw,36px)}
+.faqg .side{position:sticky;top:100px}
+.faqg .side p{color:var(--mut);margin:10px 0 22px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:24px;padding:4px 24px}
+.faq details{border-bottom:1px solid var(--line);padding:0}
+.faq details:last-child{border-bottom:0}
+.faq summary{min-height:64px;padding:12px 0}
+.faq details p{color:var(--mut);padding:0 28px 20px 0;margin-top:-4px}
+.faq a{color:var(--g);font-weight:600}
+/* rodapé */
+footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.fg h4{font-size:15px;margin-bottom:14px}
+.fg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fg ul a{text-decoration:none;color:var(--mut)}
+.fg ul a:hover{color:var(--g)}
+.fg .tag{font:600 16px Poppins,sans-serif;color:var(--g);margin:12px 0 8px}
+.soc{display:flex;gap:8px;margin-top:18px}
+.soc a{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--g);transition:border-color .15s,background .15s}
+.soc a:hover{border-color:var(--g);background:var(--soft)}
+.soc .i{width:19px;height:19px}
+.pix{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600;color:var(--g)}
+.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.fb a{color:var(--mut)}
+/* animação: logo que se desenha (entrada) */
+.js .lg-i{animation:lgI .6s var(--pop) .1s both}
+.js .lg-p{transform-box:fill-box;transform-origin:center;animation:lgP .45s var(--pop) .35s both}
+.js .lg-a{stroke-dasharray:100;animation:lgA .9s var(--e) .4s both}
+.wm:hover .lg-a{animation:lgA2 .9s var(--e) both}
+@keyframes lgI{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes lgP{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes lgA{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes lgA2{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+/* animação: entrada do topo (um único momento coreografado) */
+.js .hi{animation:rise .8s var(--eo) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .art img{animation:phones 1.1s var(--eo) .25s both,flutua 7s ease-in-out 1.4s infinite}
+@keyframes phones{from{opacity:0;transform:translate(60px,30px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.js .art .glow{animation:fade 1.4s var(--e) .3s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.js .arco path{stroke-dasharray:100;animation:lgA 1.6s var(--e) .45s both}
+.js .art .tag{animation:rise .7s var(--eo) 1.1s both}
+/* animação: blocos aparecendo ao rolar (discreta) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
+.js .rv.in{opacity:1;transform:none}
+/* responsivo */
+@media(max-width:1080px){.nav ul{display:none}.nav .btn{margin-left:auto}.grid-p{grid-template-columns:repeat(3,minmax(0,1fr))}.trust ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.trust li:nth-child(3){border-left:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}.store{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:repeat(3,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:8px;min-height:0}.art{justify-self:center;max-width:520px;margin-top:8px}.sim{grid-template-columns:minmax(0,1fr)}.promo{grid-template-columns:minmax(0,1fr)}.promo .vis{min-height:240px}.promo .vis img{position:relative;right:auto;bottom:auto;width:100%;margin:-10px auto -20px}.upg,.appsec,.wl,.faqg{grid-template-columns:minmax(0,1fr)}.gar{grid-template-columns:minmax(0,1fr)}.wl .vis{display:none}}
+@media(max-width:640px){.grid-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc{padding:10px 10px 14px;border-radius:18px}.pc .pi{padding:10px;margin-bottom:10px;border-radius:12px}.pc h3{font-size:15px}.pc .meta{font-size:13px}.pc .pr{font-size:18px;margin-top:8px}.pc .dia{font-size:12px}.pc .btn{min-height:40px;font-size:14px;padding:0 10px}
+  .trust ul{grid-template-columns:minmax(0,1fr);padding:10px 6px}.trust li{padding:12px 14px}.trust li+li{border-left:0;border-top:1px solid var(--line)}
+  .sv,.sc-r{padding:20px}.rows{grid-template-columns:repeat(3,minmax(0,1fr))}.rows b{font-size:15px}.mile li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px;font-size:12px}
+  .steps{grid-template-columns:minmax(0,1fr)}.store{grid-template-columns:minmax(0,1fr)}.f2{grid-template-columns:minmax(0,1fr)}.fcard{padding:20px}
+  .cond dl{grid-template-columns:minmax(0,1fr);gap:2px}.est{flex-direction:column;align-items:flex-start}.est .pct{text-align:left;max-width:none}.dica{display:block}.cmp{min-width:640px}.cmp th:first-child,.cmp td:first-child{width:132px;padding-left:14px;padding-right:10px}.cmp th,.cmp td{padding:14px 12px}
+  .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:18px}.steps .n{grid-row:span 2;margin:0}.steps h3{margin:0;align-self:end}
+  .gar .card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 14px;padding:20px}.gar .ico{grid-row:span 2}.gar h3{margin:0;align-self:end}
+  .gifts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gifts li{padding:10px}.gifts b{font-size:18px}.gifts span{font-size:13px;line-height:1.3;display:block}.cond dd{margin-bottom:12px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .facts{gap:20px}.art .tag{display:none}.promo,.wl{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="pre">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="eb" viewBox="0 0 100 108"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/><circle cx="33" cy="93" r="10.5" fill="currentColor"/><path d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M4 3.5l16 17"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10.5 5 7 4.5 7 6.8 7 8 9.5 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5V20h15v-9.5M3 9.5 4.8 4h14.4L21 9.5a2.8 2.8 0 0 1-5.6 0 2.8 2.8 0 0 1-5.6 0 2.8 2.8 0 0 1-5.6 0M10 20v-5h4v5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.4L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11.5v10H2.5zM14 10h4.2l3.3 3.3v3.2H14"/><circle cx="6.5" cy="18" r="1.9"/><circle cx="17.5" cy="18" r="1.9"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-3.9A8 8 0 1 1 20 11.5z"/><path d="M9 10.5c.3 1.6 1.9 3.3 3.6 3.8l1-1 1.6.8-.5 1.4c-3 .2-6.6-3.2-6.4-6.3l1.4-.6.8 1.6z" stroke-width="1.2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="m8.2 12 3.8-3.8 3.8 3.8-3.8 3.8z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="15" rx="2"/><rect x="13" y="4" width="8" height="15" rx="2"/><path d="M8.5 21.5h7M13.5 19.5l2 2-2 2" stroke-width="1.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="wm" href="#topo" aria-label="EbenFacil, início">E<svg viewBox="0 0 100 108" aria-hidden="true"><g class="lg-i"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/></g><circle class="lg-p" cx="33" cy="93" r="10.5" fill="currentColor"/><path class="lg-a" pathLength="100" d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></svg>enFacil</a>
+  <nav aria-label="Seções"><ul><li><a href="#simulador">Simular</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#como">Como funciona</a></li><li><a href="#upgrade">Upgrade</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></nav>
+  <a class="btn b-g b-sm" data-wa="geral" href="#lista"><span class="pre-only">Entrar na lista</span><span class="pos-only">Fale com a gente</span></a>
+</div></header>
+
+<main>
+<section class="hero" id="topo"><div class="wrap">
+  <div>
+    <span class="pill hi" style="--i:0"><i></i><span class="pre-only">Lista de espera aberta</span><span class="pos-only">Compra programada no Pix</span></span>
+    <h1 class="hi" style="--i:1">Conquiste seu iPhone, <span>um Pix de cada vez.</span></h1>
+    <p class="lead hi" style="--i:2">Sem cartão, sem juros e com o preço travado. Você deposita quanto puder, quando puder, e retira o iPhone lacrado quando chegar a 100%.</p>
+    <div class="acts hi" style="--i:3">
+      <a class="btn b-l" href="#simulador">Simular meu iPhone</a>
+      <a class="btn b-o" data-wa="sim" href="#lista"><span class="pre-only">Entrar na lista de espera</span><span class="pos-only">Começar pelo WhatsApp</span></a>
+    </div>
+    <div class="facts hi" style="--i:4">
+      <div><b data-d="minimo">R$ 5</b><span>depósito mínimo</span></div>
+      <div><b>24 meses</b><span>para completar</span></div>
+      <div><b>0%</b><span>de juros</span></div>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="glow"></div>
+    <svg class="arco" viewBox="0 0 100 86"><path pathLength="100" d="M43.5 12.5 A37 37 0 1 1 44.5 80.5" fill="none" stroke="#e8ff28" stroke-width="6" stroke-linecap="round"/></svg>
+    <img src="img/modelos/17-pro-max.webp" alt="" width="900" height="663" fetchpriority="high">
+    <div class="tag">
+      <svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#e6f0eb" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#003d30" stroke-width="5" stroke-linecap="round" stroke-dasharray="58.7 106.8" transform="rotate(-90 21 21)"/></svg>
+      <div><b>55% guardado</b><small>Fone de ouvido já liberado</small></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap trust">
+  <ul>
+    <li><span class="ico"><svg class="i"><use href="#i-card"/></svg></span><div><b>Sem cartão de crédito</b><small>Só CPF e Pix, sem consulta ao SPC</small></div></li>
+    <li><span class="ico"><svg class="i"><use href="#i-lock"/></svg></span><div><b>Preço travado</b><small>Vale o preço do dia da escolha</small></div></li>
+    <li><span class="ico"><svg class="i"><use href="#i-gift"/></svg></span><div><b>Brindes no caminho</b><small>Aos 50%, 80% e 100%</small></div></li>
+    <li><span class="ico"><svg class="i"><use href="#i-store"/></svg></span><div><b>Loja física</b><small>Retire pessoalmente, com CNPJ</small></div></li>
+  </ul>
+</div>
+
+<section class="sec" id="simulador" aria-label="Simulador"><div class="wrap">
+  <div class="sh rv"><div><h2>Simule em quanto tempo o seu fica pronto</h2><p>Escolha o modelo e quanto quer depositar. A foto ganha cor conforme o saldo cresce.</p></div></div>
+  <div class="sim rv">
+    <div class="sv" id="stage">
+      <div class="photo">
+        <img class="base" id="fBase" src="" alt="" width="900" height="663">
+        <img class="cor" id="fCor" src="" alt="" width="900" height="663">
+        <div class="nivel" id="nivel"><span id="pctTag">0%</span></div>
+      </div>
+      <div class="prog">
+        <div class="pt"><span id="progTxt">Hoje</span><b id="progVal">R$ 50</b></div>
+        <div class="range"><div class="track"><i id="trackFill"></i></div><span class="tick" style="left:50%"></span><span class="tick" style="left:80%"></span><input type="range" id="dia" min="0" max="100" value="0" aria-label="Arraste para ver seu saldo ao longo do tempo"></div>
+        <ul class="mile">
+          <li id="g50"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>50%</b>Fone de ouvido</span></li>
+          <li id="g80"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>80%</b>Cabo e fonte</span></li>
+          <li id="g100"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>100%</b>iPhone na mão</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc-r">
+      <div class="ph">
+        <h3 id="sNome">iPhone</h3>
+        <p class="meta" id="sMeta">—</p>
+        <div class="price"><b id="sPreco">—</b><span><svg class="i"><use href="#i-lock"/></svg>preço travado</span></div>
+      </div>
+      <div><label class="fl" for="modelo">Modelo</label><div class="sel"><select id="modelo"></select></div></div>
+      <div>
+        <span class="fl">Quanto em cada Pix</span>
+        <div class="chips" id="valores"></div>
+        <input class="f-in" type="number" id="outro" min="5" step="1" placeholder="Valor em R$" inputmode="numeric" aria-label="Outro valor em reais">
+      </div>
+      <div><span class="fl">Quantos Pix por dia</span><div class="chips" id="vezes"></div></div>
+      <div class="warn" id="warn" role="status"></div>
+      <div class="res">
+        <div class="top"><div><small>Fica pronto em</small><div class="big" id="rTempo">—</div></div><div class="when">previsão<b id="rData">—</b></div></div>
+        <div class="rows">
+          <div><small>Por dia</small><b id="rDia">—</b></div>
+          <div><small>Por mês</small><b id="rMes">—</b></div>
+          <div><small>Total de Pix</small><b id="rPix">—</b></div>
+        </div>
+      </div>
+      <p class="tip" id="rTip"></p>
+      <a class="btn b-g b-full" data-wa="sim" href="#lista"><span class="pre-only">Entrar na lista de espera</span><span class="pos-only">Começar pelo WhatsApp</span></a>
+      <p class="small">Inclui o Pix de entrada de <span data-d="entrada">R$ 50</span>, que ativa o plano e já conta no saldo. Você pode depositar a mais, a menos ou pular dias.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec soft" id="modelos"><div class="wrap">
+  <div class="sh rv"><div><h2>Escolha o seu</h2><p>Todos novos, lacrados e com garantia. Toque em Simular para ver o seu prazo.</p></div></div>
+  <div class="tabs rv" id="tabs" role="group" aria-label="Filtrar por geração"></div>
+  <div class="grid-p rv" id="cat"></div>
+  <div class="vermais" id="verMais" hidden><button type="button" class="btn b-w" id="verBtn">Ver todos os modelos</button></div>
+  <p class="small ex" style="margin-top:16px">Preços de exemplo. Antes de publicar, entram os preços reais.</p>
+</div></section>
+
+<section class="sec" id="brindes"><div class="wrap">
+  <div class="promo rv">
+    <div class="tx">
+      <h2>Ganhe presentes enquanto junta.</h2>
+      <p>Cada etapa libera um brinde. Você retira na loja ou recebe junto com o aparelho.</p>
+      <ul class="gifts">
+        <li><b>50%</b><span>Fone de ouvido</span></li>
+        <li><b>80%</b><span>Cabo e fonte</span></li>
+        <li><b>100%</b><span>Capa e película</span></li>
+      </ul>
+      <a class="btn b-l" href="#simulador">Simular agora</a>
+    </div>
+    <div class="vis" aria-hidden="true"><span class="sig">é bem fácil.</span><img src="img/modelos/16-pro-max.webp" alt="" width="900" height="697" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="sec soft" id="como"><div class="wrap">
+  <div class="sh rv"><div><h2>Como funciona</h2><p>Quatro passos, do primeiro Pix até o iPhone na mão.</p></div></div>
+  <ol class="steps rv">
+    <li><span class="n">1</span><h3>Escolha e simule</h3><p>Do iPhone 12 ao 17 Pro Max, novos e lacrados. Veja em quanto tempo o seu fica pronto.</p></li>
+    <li><span class="n">2</span><h3>Aceite o contrato</h3><p>Com nome e CPF, a gente prepara o contrato para você aceitar. Sem cartão e sem consulta.</p></li>
+    <li><span class="n">3</span><h3>Deposite no seu ritmo</h3><p>A entrada de <span data-d="entrada">R$ 50</span> ativa o plano. Depois, a partir de <span data-d="minimo">R$ 5</span>, quando quiser.</p></li>
+    <li><span class="n">4</span><h3>Retire o seu</h3><p>Bateu 100%: retire na loja no mesmo dia ou receba em casa em até 7 dias.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="upgrade"><div class="wrap upg">
+  <div class="rv">
+    <span class="soon"><svg class="i" style="width:18px;height:18px"><use href="#i-swap"/></svg>Upgrade Fácil</span>
+    <h2>Tem um iPhone usado? Ele vira entrada.</h2>
+    <p class="mut" style="margin-top:12px;font-size:17px">Seu iPhone atual, do 11 em diante, já começa como parte do pagamento, e você chega aos 100% bem mais rápido.</p>
+    <ul class="ck">
+      <li><svg class="i"><use href="#i-check"/></svg><span>Pré-avaliação aqui no site, em segundos</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Valor confirmado na avaliação presencial, na loja</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Trocou de modelo no caminho? O saldo vai junto</span></li>
+    </ul>
+  </div>
+  <div class="card rv" style="display:flex;flex-direction:column;gap:18px">
+    <div><label class="fl" for="usado">Seu iPhone atual</label><div class="sel"><select id="usado"></select></div></div>
+    <div><span class="fl">Estado do aparelho</span><div class="opts" id="estado" role="radiogroup" aria-label="Estado do aparelho"></div></div>
+    <div class="est"><div><small>Estimativa de entrada</small><b id="uVal">—</b></div><div class="pct" id="uTxt"></div></div>
+    <a class="btn b-g b-full" data-wa="upg" href="#lista">Avaliar meu usado</a>
+    <p class="small ex">Valores de exemplo.</p>
+  </div>
+</div></section>
+
+<section class="sec soft" id="regras"><div class="wrap">
+  <div class="sh rv"><div><h2>Seu dinheiro, com regras claras</h2><p>Tudo o que vale para o plano, escrito antes do primeiro Pix.</p></div></div>
+  <div class="gar rv">
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-lock"/></svg></span><h3>Preço travado</h3><p>O preço que você escolheu é o que você paga, do primeiro Pix até a retirada, mesmo que a tabela suba.</p></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span><h3>7 dias para desistir</h3><p>Nos primeiros 7 dias, devolvemos 100%. Depois, 75% em até 30 dias, ou o saldo vira crédito na loja.</p></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-truck"/></svg></span><h3>Retire ou receba</h3><p>Bateu 100%: retire na loja no mesmo dia ou receba em casa em até 7 dias, lacrado e com película.</p></div>
+  </div>
+  <details class="cond rv" id="condicoes">
+    <summary>Condições do plano</summary>
+    <dl>
+      <dt>Ativação</dt><dd>Pix de entrada de <span data-d="entrada">R$ 50</span>, que já conta no saldo.</dd>
+      <dt>Prazo</dt><dd>Até 24 meses para completar, com opção de prorrogar.</dd>
+      <dt>Troca de modelo</dt><dd>O saldo vai para o novo modelo, pelo preço do dia da troca.</dd>
+      <dt>Arrependimento</dt><dd>Nos primeiros 7 dias, 100% de volta.</dd>
+      <dt>Cancelamento</dt><dd>Depois de 7 dias e antes de 100%: reembolso de 75% em até 30 dias, ou o saldo vira crédito na loja.</dd>
+      <dt>Natureza</dt><dd>Compra programada com pagamento antecipado. Não é investimento nem poupança e não rende juros.</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section class="sec" id="comparar"><div class="wrap">
+  <div class="sh rv"><div><h2>Compare com as outras formas</h2><p>Para quem quer um iPhone sem ter o dinheiro todo agora.</p></div></div>
+  <div class="cmpw rv">
+    <table class="cmp">
+      <thead><tr><th></th><th class="me">EbenFacil</th><th>Parcelado no cartão</th><th>Consórcio</th><th>Cofrinho do banco</th></tr></thead>
+      <tbody>
+        <tr><td>Precisa de cartão ou análise?</td><td class="me">Não, só CPF</td><td>Sim, e limite alto</td><td>Sim, cadastro e análise</td><td>Não</td></tr>
+        <tr><td>Juros ou taxa de administração</td><td class="me">Nenhum</td><td>Às vezes, e o limite fica preso</td><td>Taxa de administração</td><td>Nenhum</td></tr>
+        <tr><td>Quando recebe o iPhone</td><td class="me">Ao chegar a 100%</td><td>Na hora</td><td>Sorteio ou lance</td><td>Quando comprar por conta</td></tr>
+        <tr><td>Preço do aparelho</td><td class="me">Travado na escolha</td><td>O do dia</td><td>Corrigido</td><td>O do dia da compra</td></tr>
+        <tr><td>Ajuda a não desistir</td><td class="me">Brindes aos 50%, 80% e 100%</td><td>Não</td><td>Não</td><td>Dá para sacar a qualquer hora</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small dica">Deslize a tabela para o lado para ver as outras formas.</p>
+</div></section>
+
+<section class="sec soft"><div class="wrap appsec">
+  <div class="rv">
+    <span class="soon">Em breve no app</span>
+    <h2>Acompanhe cada real na palma da mão.</h2>
+    <p class="lead">O app EbenFacil vai mostrar quanto você já guardou, quanto falta, os brindes liberados e o extrato de todos os Pix. Até lá, é só pedir seu saldo no WhatsApp.</p>
+    <ul class="ck">
+      <li><svg class="i"><use href="#i-check"/></svg><span>Pix copia e cola em um toque</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Aviso quando um brinde for liberado</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Extrato completo dos seus depósitos</span></li>
+    </ul>
+  </div>
+  <div class="mock rv" aria-label="Prévia do app">
+    <div class="scr">
+      <div class="mk-top"><span class="wm">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</span><span class="mk-av">M</span></div>
+      <p class="mk-hi">Olá, Mariana</p>
+      <div class="mk-card">
+        <small>Sua conquista</small>
+        <span class="t">iPhone 17 Pro Max</span>
+        <span class="v"><b>R$ 4.124</b> de R$ 7.499</span>
+        <img src="img/modelos/17-pro-max.webp" alt="" width="900" height="663" loading="lazy">
+        <div class="bar"><i></i></div>
+        <div class="rw"><span>55% guardado</span><span>faltam R$ 3.375</span></div>
+      </div>
+      <ul class="tl">
+        <li class="on"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Contrato aceito</b><small>21 nov, preço travado</small></li>
+        <li class="on"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Fone liberado</b><small>Chegou aos 50%</small></li>
+        <li><span class="d"></span><b>Cabo e fonte</b><small>Aos 80%</small></li>
+        <li><span class="d"></span><b>iPhone na mão</b><small>Aos 100%</small></li>
+      </ul>
+      <button class="btn b-g b-full" type="button" id="pixBtn">Depositar via Pix</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec pre-only" id="lista"><div class="wrap">
+  <div class="wl rv">
+    <div>
+      <h2>Entre na lista e seja avisado primeiro.</h2>
+      <p class="lead">O EbenFacil está chegando. Deixe seu contato e a sua simulação: quando lançar, você fica sabendo antes de todo mundo.</p>
+      <ul class="ck">
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Aviso pelo WhatsApp</b> no dia do lançamento</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Sua simulação guardada</b>, com modelo e ritmo</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Sem compromisso</b>, não custa nada</span></li>
+      </ul>
+      <img class="vis" src="img/modelos/17-pro.webp" alt="" width="900" height="632" loading="lazy">
+    </div>
+    <div class="fcard">
+      <div class="fsim" id="fSim">Sua simulação</div>
+      <h3>Cadastro em 3 passos, leva uns 2 minutos</h3>
+      <ol class="fsteps">
+        <li><span class="n">1</span><div><b>Contato</b><small>Nome, WhatsApp e e-mail</small></div></li>
+        <li><span class="n">2</span><div><b>Seus dados</b><small>Ocupação, renda e endereço pelo CEP</small></div></li>
+        <li><span class="n">3</span><div><b>Seu iPhone</b><small>Modelo, ritmo e usado de entrada</small></div></li>
+      </ol>
+      <a class="btn b-g b-full" data-wa="lista" href="cadastro.html">Entrar na lista de espera</a>
+      <p class="small">Sem compromisso e sem consulta ao SPC ou Serasa.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec soft" id="loja"><div class="wrap">
+  <div class="sh rv"><div><h2>Uma loja de verdade, com endereço e CNPJ</h2><p>Você sabe com quem está deixando seu dinheiro. Venha conhecer, tirar dúvidas e retirar seu iPhone pessoalmente.</p></div></div>
+  <div class="store rv">
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span><div><small>Endereço</small><b data-d="endereco">Av. Jorge Teixeira, 1000, Porto Velho, RO</b></div></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><div><small>Horário</small><b data-d="horario">Seg a sáb, 9h às 19h</b></div></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><div><small>WhatsApp</small><a data-wa="contato" href="#loja"><b class="nw" data-d="whatsappTexto">(69) 99999-0000</b></a></div></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-doc"/></svg></span><div><small>CNPJ</small><b class="nw" data-d="cnpj">00.000.000/0001-00</b></div></div>
+  </div>
+  <p class="small ex" style="margin-top:14px">Endereço, telefone e CNPJ de exemplo: entram os dados reais da loja.</p>
+</div></section>
+
+<section class="sec" id="duvidas"><div class="wrap faqg">
+  <div class="side rv">
+    <h2>Dúvidas frequentes</h2>
+    <p>Não achou sua resposta? Chame a gente no WhatsApp.</p>
+    <a class="btn b-w" data-wa="contato" href="#loja"><svg class="i"><use href="#i-chat"/></svg>Falar no WhatsApp</a>
+  </div>
+  <div class="faq rv">
+    <details class="pre-only"><summary>Quando o EbenFacil lança?</summary><p>Em breve. <a href="#lista">Entre na lista de espera</a> com a sua simulação e você fica sabendo primeiro, pelo WhatsApp.</p></details>
+    <details><summary>Preciso de cartão de crédito?</summary><p>Não. Não pedimos cartão, comprovante de renda nem consulta ao SPC/Serasa. Você só precisa de CPF e de uma chave Pix para pagar.</p></details>
+    <details><summary>Como ativo meu plano?</summary><p>Simule aqui no site e fale com a gente. A gente confere seus dados e envia o contrato. Você aceita e faz o Pix de entrada de <span data-d="entrada">R$ 50</span>, que trava o preço e já entra no seu saldo.</p></details>
+    <details><summary>Preciso depositar todo dia?</summary><p>Não. O ritmo do simulador serve só para mostrar a previsão. Você deposita quando e quanto quiser, desde que complete em até 24 meses.</p></details>
+    <details><summary>Como acompanho meu saldo?</summary><p>Por enquanto, pelo WhatsApp: peça seu extrato quando quiser. Em breve, tudo no app EbenFacil.</p></details>
+    <details><summary>E se o preço do iPhone subir?</summary><p>Não muda nada para você. O preço fica travado no dia em que você escolhe o modelo.</p></details>
+    <details><summary>E se eu não completar em 24 meses?</summary><p>Você pode pedir a prorrogação do prazo pelo WhatsApp ou na loja.</p></details>
+    <details><summary>Quando recebo os brindes?</summary><p>Aos 50% você ganha o fone de ouvido, aos 80% o cabo com fonte, e aos 100% o iPhone sai com capinha e película.</p></details>
+    <details><summary>Posso trocar de modelo no meio do caminho?</summary><p>Pode. Seu saldo é transferido para o novo modelo, com o preço do dia da troca.</p></details>
+    <details><summary>E se eu desistir?</summary><p>Nos primeiros 7 dias, você recebe 100% de volta. Depois disso, a taxa é de 25%: devolvemos 75% em até 30 dias, ou o saldo vira crédito na loja.</p></details>
+    <details><summary>Isso é investimento ou poupança?</summary><p>Não. É uma compra programada. Seu dinheiro não rende juros, mas também não paga juros nem taxa de manutenção.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div>
+      <a class="wm" href="#topo" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a>
+      <p class="tag">é bem fácil.</p>
+      <p class="mut" style="max-width:320px;font-size:15px">Compra programada de iPhones novos e lacrados, no Pix e no seu ritmo.</p>
+      <div class="soc"><a id="lnkIg" href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg></a><a data-wa="contato" href="#loja" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></div>
+    </div>
+    <div><h4>Navegue</h4><ul><li><a href="#simulador">Simular</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#como">Como funciona</a></li><li><a href="#upgrade">Upgrade Fácil</a></li></ul></div>
+    <div><h4>Ajuda</h4><ul><li><a href="#condicoes">Condições do plano</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a data-wa="contato" href="#loja">WhatsApp</a></li></ul></div>
+    <div><h4>Pagamento</h4><span class="pix"><svg class="i"><use href="#i-pix"/></svg>Pix</span><p class="mut" style="font-size:14px;margin-top:10px">Sem cartão e sem boleto.</p></div>
+  </div>
+  <div class="fb"><span>© <span id="ano">2026</span> EbenFacil · CNPJ <span data-d="cnpj">00.000.000/0001-00</span></span><a href="privacidade.html">Política de privacidade</a></div>
+</div></footer>
+
+<script src="dados.js"></script>
+<script>
+{
+const D=window.EBEN;
+const M=D.modelos,U=D.usados,EST=D.estados;
+const VALS=[5,10,20,50,100].filter(v=>v>=D.pixMinimo),LIM=D.prazoDias,ENT=D.entrada;
+const S={m:Math.min(D.modeloInicial||0,M.length-1),v:VALS[0],n:1,d:null,o:false,u:Math.min(2,U.length-1),e:0};
+S.v=VALS.find(v=>v>=10&&Math.ceil((M[S.m][2]-ENT)/v)<=LIM)||VALS[VALS.length-1];
+const RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id);
+const all=s=>document.querySelectorAll(s);
+const brl=x=>x.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});
+const dfmt=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}).replace(".","").replace(/ de /g," ");
+const dur=n=>{const y=Math.floor(n/365),m=Math.floor(n%365/30),d=n%365%30,p=[];if(y)p.push(y+(y>1?" anos":" ano"));if(m)p.push(m+(m>1?" meses":" mês"));if(!y&&d)p.push(d+(d>1?" dias":" dia"));return p.join(" e ")||"hoje"};
+const add=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const wa=t=>`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t)}`;
+const foto=r=>r[3]?`img/modelos/${r[3]}.webp`:"favicon.svg";
+const ger=r=>(r[0].match(/iPhone (\d+)/)||[])[1]||"";
+const diaMin=r=>Math.ceil((r[2]-ENT)/LIM*100)/100;
+
+/* ---------- catálogo ---------- */
+let GEN="",TODOS=false;
+function renderCat(){
+  let lista=M.map((r,i)=>[r,i]).filter(([r])=>!GEN||ger(r)===GEN).reverse();
+  const corta=!GEN&&!TODOS&&lista.length>8;
+  $("verMais").hidden=!corta;if(corta){$("verBtn").textContent=`Ver todos os ${lista.length} modelos`;lista=lista.slice(0,8)}
+  $("cat").innerHTML=lista.map(([r,i])=>`<article class="pc"><div class="pi"><img src="${foto(r)}" alt="${r[0]}" loading="lazy" width="900" height="650"></div><h3>${r[0]}</h3><p class="meta">${r[1]}, lacrado</p><p class="pr">${brl(r[2])}</p><p class="dia">ou a partir de ${brl(diaMin(r))} por dia</p><button type="button" class="btn b-g b-sm" data-i="${i}">Simular</button></article>`).join("");
+}
+function tabs(){
+  const gens=[...new Set(M.map(ger))].filter(Boolean).sort((a,b)=>b-a);
+  $("tabs").innerHTML=[["","Todos"]].concat(gens.map(g=>[g,"iPhone "+g])).map(([g,t])=>`<button type="button" data-g="${g}" aria-pressed="${GEN===g}">${t}</button>`).join("");
+}
+
+/* ---------- simulador ---------- */
+function init(){
+  document.body.classList.toggle("pre",!D.lancado);document.body.classList.toggle("pos",!!D.lancado);
+  if(D.dadosDeExemplo)document.body.classList.add("show-ex");
+  const fill={entrada:brl(ENT),minimo:brl(D.pixMinimo),endereco:D.endereco,horario:D.horario,whatsappTexto:D.whatsappTexto,cnpj:D.cnpj};
+  all("[data-d]").forEach(el=>{const v=fill[el.dataset.d];if(v)el.textContent=v});
+  $("ano").textContent=new Date().getFullYear();
+  if(D.instagram)$("lnkIg").href="https://instagram.com/"+D.instagram.replace("@","");else $("lnkIg").remove();
+  $("outro").min=D.pixMinimo;$("outro").placeholder=`Outro valor (mínimo ${brl(D.pixMinimo)})`;
+  $("modelo").innerHTML=M.map((r,i)=>`<option value="${i}">${r[0]} ${r[1]}</option>`).join("");
+  $("usado").innerHTML=U.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
+  $("usado").value=S.u;
+  tabs();renderCat();
+}
+function chips(){
+  $("valores").innerHTML=VALS.map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.v===v&&!S.o}">R$ ${v}</button>`).join("")+`<button type="button" data-v="o" aria-pressed="${S.o}">Outro</button>`;
+  $("vezes").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="${S.n===n}">${n}x</button>`).join("");
+  const desc=["valor cheio","desconta 15%","desconta 35%"];
+  $("estado").innerHTML=EST.map((e,i)=>`<label class="opt"><input type="radio" name="est" value="${i}" ${S.e===i?"checked":""}><span>${e[0]}</span><small>${e[1]===1?"valor cheio":"vale "+Math.round(e[1]*100)+"%"}</small></label>`).join("");
+  $("outro").style.display=S.o?"block":"none";
+}
+function calc(){
+  const r=M[S.m],P=r[2],day=S.v*S.n,total=Math.ceil((P-ENT)/day);
+  $("modelo").value=S.m;
+  $("sNome").textContent=r[0];$("sMeta").textContent=`${r[1]}, novo e lacrado`;$("sPreco").textContent=brl(P);
+  if($("fCor").getAttribute("src")!==foto(r)){$("fBase").src=foto(r);$("fCor").src=foto(r);$("fCor").alt=r[0]}
+  const sl=$("dia");sl.max=total;if(S.d===null||S.d>total)S.d=Math.round(total*.55);sl.value=S.d;
+  $("rTempo").textContent=dur(total);$("rData").textContent=dfmt(add(total));
+  $("rDia").textContent=brl(day);$("rMes").textContent=brl(day*30);$("rPix").textContent=1+Math.ceil((P-ENT)/S.v);
+  const w=$("warn");
+  if(total>LIM){w.style.display="flex";w.textContent=`Nesse ritmo passa de 24 meses. Para este modelo, o mínimo é cerca de ${brl(diaMin(r))} por dia.`}else w.style.display="none";
+  if(S.n<5){const t2=Math.ceil((P-ENT)/(S.v*(S.n+1)));$("rTip").innerHTML=`Quer mais rápido? Com <b>${S.n+1} Pix de ${brl(S.v)}</b> por dia, fica pronto em <b>${dur(t2)}</b>, ${dur(total-t2)} antes.`}else $("rTip").textContent="Ritmo máximo do simulador. Você ainda pode depositar valores maiores quando quiser.";
+  scrub();up();
+}
+let estadoMarcos={};
+function scrub(){
+  const P=M[S.m][2],day=S.v*S.n,saved=Math.min(P,ENT+S.d*day),f=saved/P,pc=Math.floor(f*100),h=(f*100).toFixed(2);
+  const cut=`inset(${(100-f*100).toFixed(2)}% 0 0 0)`;$("fCor").style.clipPath=cut;$("fCor").style.webkitClipPath=cut;
+  $("nivel").style.bottom=h+"%";$("pctTag").textContent=pc+"%";
+  $("trackFill").style.setProperty("--p",h+"%");
+  $("progTxt").textContent=S.d===0?"Hoje":"Em "+dfmt(add(S.d));
+  $("progVal").textContent=pc>=100?"Pronto para retirar":`${brl(saved)} guardados`;
+  [["g50",.5],["g80",.8],["g100",1]].forEach(([id,v])=>{const el=$(id),on=f>=v;
+    if(on&&!estadoMarcos[id]){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+    estadoMarcos[id]=on;el.classList.toggle("on",on)});
+}
+function valUsado(){return Math.round(U[S.u][1]*EST[S.e][1]/10)*10}
+function up(){
+  const v=valUsado(),P=M[S.m][2],pc=Math.min(100,Math.round(v/P*100));
+  $("uVal").textContent=brl(v);
+  $("uTxt").textContent=`Já entra como ${pc}% do ${M[S.m][0]} da sua simulação.`;
+  links();
+}
+function msgSim(){
+  const r=M[S.m],day=S.v*S.n,total=Math.ceil((r[2]-ENT)/day);
+  return `Olá! Quero começar meu plano no EbenFacil.\n\n• iPhone: ${r[0]} ${r[1]} (${brl(r[2])})\n• Ritmo: ${S.n} Pix de ${brl(S.v)} por dia\n• Previsão: ${dur(total)} (${dfmt(add(total))})\n\nComo faço para começar?`;
+}
+function msgUpg(){return `Olá! Quero dar meu ${U[S.u][0]} (estado ${EST[S.e][0].toLowerCase()}) de entrada no ${M[S.m][0]}. A pré-avaliação do site deu ${brl(valUsado())}. Como faço a avaliação?`}
+function links(){
+  const m={geral:"Olá! Quero saber mais sobre o EbenFacil.",contato:"Olá! Quero saber mais sobre o EbenFacil.",sim:msgSim(),lista:msgSim(),upg:msgUpg()};
+  all("[data-wa]").forEach(a=>{
+    if(!D.lancado&&a.dataset.wa!=="contato"){
+      // pré-lançamento: leva para o cadastro em 3 passos com a simulação (só números do simulador, nada pessoal)
+      const p={m:S.m,v:S.v,n:S.n};if(a.dataset.wa==="upg"){p.u=S.u;p.e=S.e}
+      a.href="cadastro.html?"+new URLSearchParams(p);a.removeAttribute("target")}
+    else{a.href=wa(m[a.dataset.wa]);a.target="_blank";a.rel="noopener"}
+  });
+  resumoLista();
+}
+
+/* ---------- lista de espera: guarda a origem do anúncio e mostra a simulação no cartão ---------- */
+const UTM={};
+try{const q=new URLSearchParams(location.search),s=JSON.parse(sessionStorage.getItem("eben_utm")||"{}");
+  ["utm_source","utm_medium","utm_campaign","utm_content","fbclid","gclid"].forEach(k=>{UTM[k]=q.get(k)||s[k]||""});
+  sessionStorage.setItem("eben_utm",JSON.stringify(UTM))}catch(e){}
+function resumoLista(){
+  const r=M[S.m],day=S.v*S.n,t=Math.ceil((r[2]-ENT)/day);
+  $("fSim").innerHTML=`<img src="${foto(r)}" alt="" width="58" height="44"><span><b>${r[0]}</b><br>${brl(day)} por dia, pronto em ${dur(t)}</span><a href="#simulador">Mudar</a>`;
+}
+
+/* ---------- eventos ---------- */
+$("modelo").addEventListener("change",e=>{S.m=+e.target.value;S.d=null;calc()});
+$("valores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v==="o"){S.o=true;chips();$("outro").focus();return}S.o=false;S.v=+b.dataset.v;S.d=null;chips();calc()});
+$("outro").addEventListener("input",e=>{const v=+e.target.value;if(v>=D.pixMinimo){S.v=v;S.d=null;calc()}});
+$("vezes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.n=+b.dataset.n;S.d=null;chips();calc()});
+$("dia").addEventListener("input",e=>{S.d=+e.target.value;scrub()});
+$("cat").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;S.m=+b.dataset.i;S.d=null;calc();$("simulador").scrollIntoView({behavior:RED?"auto":"smooth",block:"start"})});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;GEN=b.dataset.g;tabs();renderCat()});
+$("verBtn").addEventListener("click",()=>{TODOS=true;renderCat()});
+$("usado").addEventListener("change",e=>{S.u=+e.target.value;up()});
+$("estado").addEventListener("change",e=>{S.e=+e.target.value;up()});
+$("pixBtn").addEventListener("click",e=>{e.currentTarget.textContent="No app, o Pix copia e cola aparece aqui"});
+addEventListener("scroll",()=>$("nav").classList.toggle("sc",scrollY>8),{passive:true});
+
+init();chips();calc();
+
+/* ---------- animações ---------- */
+// o iPhone do simulador enche sozinho na primeira vez que aparece
+(function(){
+  if(RED||!("IntersectionObserver" in window))return;
+  const st=$("stage"),alvo=S.d;let ultimo=0;S.d=0;$("dia").value=0;scrub();estadoMarcos={};
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+    setTimeout(()=>{
+      if(S.d!==0)return;
+      st.classList.add("anim");const t0=performance.now(),dur=1600,ease=t=>1-Math.pow(1-t,3);
+      (function f(now){
+        if(S.d!==ultimo){st.classList.remove("anim");return}
+        const p=Math.min(1,(now-t0)/dur);ultimo=S.d=Math.round(alvo*ease(p));$("dia").value=S.d;scrub();
+        if(p<1)requestAnimationFrame(f);else st.classList.remove("anim");
+      })(t0);
+    },300);
+  },{threshold:.45}).observe(st);
+})();
+// blocos aparecem ao rolar
+(function(){
+  if(RED||!("IntersectionObserver" in window)){all(".rv").forEach(e=>e.classList.remove("rv"));return}
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  all(".rv").forEach(e=>io.observe(e));
+})();
+}
+</script>
+</body>
+</html>
