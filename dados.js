@@ -26,8 +26,8 @@ window.EBEN = {
   whatsappTexto: "",                    // como aparece no site, ex.: "(69) 99999-0000"
   endereco: "",                         // ex.: "Av. Jorge Teixeira, 1000 · Porto Velho, RO"
   horario: "Seg a sáb, 9h às 19h",
-  cnpj: "",                             // ex.: "00.000.000/0001-00"
-  razaoSocial: "",
+  cnpj: "70.833.247/0001-74",                             // ex.: "00.000.000/0001-00"
+  razaoSocial: "J G A Rodrigues Comércio de Telefonia e Comunicação",
   email: "ebenfacil.adm@gmail.com",     // aparece na política de privacidade
   instagram: "ebenfacil",               // sem @. Vazio = esconde
   dadosDeExemplo: true,                 // true = avisa que os preços são de exemplo
