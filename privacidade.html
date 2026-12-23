@@ -117,6 +117,7 @@ footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12p
   <section>
     <h2>Com quem compartilhamos</h2>
     <p>Seus dados ficam guardados em ferramentas que usamos para trabalhar, como a planilha do Google onde a lista de espera é registrada e o WhatsApp, por onde conversamos com você. Para preencher o endereço sozinho, o número do CEP que você digita é consultado no serviço público ViaCEP; só o CEP é enviado, nenhum outro dado seu. Essas empresas guardam os dados em nosso nome e podem armazená-los fora do Brasil, com as proteções exigidas pela LGPD.</p>
+    <p class="com-px" hidden>Se você aceitar os cookies, a Meta também recebe os dados descritos em <a href="#cookies">Cookies</a>.</p>
     <p>Fora isso, só compartilhamos dados quando a lei ou uma autoridade exigir. Nunca vendemos seus dados.</p>
   </section>
 
@@ -143,9 +144,11 @@ footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12p
     <p>Só as pessoas da equipe que precisam dos dados para atender você têm acesso a eles, com contas protegidas por senha. O site usa conexão segura (https) para enviar o formulário.</p>
   </section>
 
-  <section>
+  <section id="cookies">
     <h2>Cookies</h2>
-    <p>O site não usa cookies de publicidade. Ele guarda, só enquanto a aba estiver aberta, de qual anúncio você veio, para que essa informação vá junto com o seu cadastro. Se você chegou pelo link de um influenciador, essa indicação fica guardada no seu aparelho por até 30 dias.</p>
+    <p class="sem-px">O site não usa cookies de publicidade.</p>
+    <p class="com-px" hidden>Se você aceitar, o site usa o Pixel da Meta, empresa do Instagram e do Facebook, para medir quais anúncios funcionam e mostrar anúncios a quem já visitou o site. A Meta recebe as páginas visitadas, o iPhone escolhido, o aviso de que um cadastro foi feito e dados técnicos do aparelho, como o endereço IP. Não enviamos à Meta seu nome, telefone, e-mail, CPF, endereço nem renda. Esses dados podem ser tratados fora do Brasil. Se você recusar, o Pixel não é carregado e o site funciona do mesmo jeito. <a href="#cookies" data-cookies>Mudar minha escolha</a></p>
+    <p>O site também guarda, só enquanto a aba estiver aberta, de qual anúncio você veio, para que essa informação vá junto com o seu cadastro. Se você chegou pelo link de um influenciador, essa indicação fica guardada no seu aparelho por até 30 dias.</p>
   </section>
 
   <section>
@@ -157,6 +160,7 @@ footer .wrap{max-width:1232px;display:flex;justify-content:space-between;gap:12p
 <footer><div class="wrap"><span>© <span id="ano">2026</span> EbenFacil<span class="so-cnpj"> · CNPJ <span data-d="cnpj"></span></span></span><span><a href="termos.html">Termos de uso</a> · <a href="index.html">Voltar ao site</a></span></div></footer>
 
 <script src="dados.js"></script>
+<script src="pixel.js"></script>
 <script>
 {
 const D=window.EBEN||{};
@@ -171,6 +175,7 @@ if(D.email){$("email").href="mailto:"+D.email;$("email").textContent=D.email}els
 const aWa=`<a href="${wa}" target="_blank" rel="noopener">WhatsApp da loja</a>`,aEm=`<a href="mailto:${D.email}">${D.email}</a>`;
 $("pedido").innerHTML=wa&&D.email?`mande uma mensagem no ${aWa} ou um e-mail para ${aEm}`:wa?`mande uma mensagem no ${aWa}`:D.email?`mande um e-mail para ${aEm}`:"fale com a gente";
 $("canal").textContent=wa&&D.email?"pelo WhatsApp ou por e-mail":wa?"pelo WhatsApp":"por e-mail";
+if(D.pixel){document.querySelectorAll(".sem-px").forEach(e=>e.remove());document.querySelectorAll(".com-px").forEach(e=>e.hidden=false)}
 $("ano").textContent=new Date().getFullYear();
 }
 </script>

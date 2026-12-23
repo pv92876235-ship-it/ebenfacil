@@ -17,6 +17,10 @@ window.EBEN = {
   leadsUrl: "https://script.google.com/macros/s/AKfycbwdlOdf2kV4MODdcSfXhfsBzTfyjSLyug9T_dBBsLUn8oLZFo9i0XqVKi9b0Px2LNuwrw/exec",
   site: "https://ebenfacil.com.br",
 
+  // ---- Anúncios ---------------------------------------------------------
+  // Número do Pixel da Meta (Gerenciador de Eventos). Só números. Vazio = desligado.
+  pixel: "2581170859058667",
+
   // ---- Área do cliente (Supabase) --------------------------------------
   // Project URL e "publishable key" (começa com sb_publishable_). Essa chave pode
   // ser pública. NUNCA coloque aqui a secret key nem nada do Mercado Pago.

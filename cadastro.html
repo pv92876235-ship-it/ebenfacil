@@ -303,6 +303,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 </div></main>
 
 <script src="dados.js"></script>
+<script src="pixel.js"></script>
 <script>
 {
 const D=window.EBEN;
@@ -484,7 +485,9 @@ function enviar(etapa){
   return fetch(D.leadsUrl,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams(dados(etapa))});
 }
 /* ---------- passos ---------- */
-let passo=1;
+let passo=1,etapa1=true;
+/* anúncios: Lead = deixou o contato (passo 1); CompleteRegistration = terminou o cadastro. Só vai o modelo e o preço. */
+const evento=n=>{const r=M[S.m];if(window.ebenEvento)ebenEvento(n,{content_name:`${r[0]} ${r[1]} ${r[4]}`,value:r[2],currency:"BRL"})};
 function mostra(n,volta){
   passo=n;
   document.querySelectorAll(".step").forEach(s=>{const on=+s.dataset.step===n;s.hidden=!on;s.classList.remove("in","volta");if(on&&!RED){void s.offsetWidth;s.classList.add("in");if(volta)s.classList.add("volta")}});
@@ -503,11 +506,11 @@ function valida(n){
 F.addEventListener("submit",async e=>{
   e.preventDefault();
   if(!valida(passo))return;
-  if(passo<3){enviar(passo).catch(()=>{});history.pushState({p:passo+1},"");mostra(passo+1);return}
+  if(passo<3){enviar(passo).then(()=>{if(etapa1){etapa1=false;evento("Lead")}}).catch(()=>{});history.pushState({p:passo+1},"");mostra(passo+1);return}
   const d=dados(3),b=$("fim");
   if(!D.leadsUrl){console.error("EbenFacil: leadsUrl vazio em dados.js. O cadastro não foi salvo.");$("fErr").textContent="O cadastro está em manutenção. Tente de novo daqui a pouco.";return}
   b.disabled=true;const txt=b.innerHTML;b.textContent="Enviando…";$("fErr").textContent="";
-  try{await enviar(3);pronto(d)}
+  try{await enviar(3);pronto(d);evento("CompleteRegistration")}
   catch(x){$("fErr").textContent="Não deu para enviar agora. Confira sua internet e toque de novo em enviar.";b.disabled=false;b.innerHTML=txt}
 });
 document.querySelectorAll("[data-voltar]").forEach(b=>b.addEventListener("click",()=>history.back()));
