@@ -306,7 +306,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 <script>
 {
 const D=window.EBEN;
-const M=D.modelos,U=D.usados,EST=D.estados,ENT=D.entrada,LIM=D.prazoDias;
+const M=D.modelos,U=D.usados,EST=D.estados,ENT=D.entrada||0,LIM=D.prazoDias;
 const $=id=>document.getElementById(id);
 const F=$("f");
 const soDig=s=>(s||"").replace(/\D/g,"");
@@ -332,11 +332,16 @@ const UTM={};
 try{const s=JSON.parse(sessionStorage.getItem("eben_utm")||"{}");
   ["utm_source","utm_medium","utm_campaign","utm_content","fbclid","gclid"].forEach(k=>{UTM[k]=q.get(k)||s[k]||""});
   sessionStorage.setItem("eben_utm",JSON.stringify(UTM))}catch(e){}
+/* link de influenciador: ebenfacil.com.br/?ref=vitor (vale por 30 dias neste aparelho; o último link vence) */
+{let ref=(new URLSearchParams(location.search).get("ref")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);const novo=!!ref;
+  try{if(novo)localStorage.setItem("eben_ref",JSON.stringify({r:ref,t:Date.now()}));
+    else{const g=JSON.parse(localStorage.getItem("eben_ref")||"null");if(g&&Date.now()-g.t<30*864e5)ref=g.r}}catch(e){}
+  if(ref&&(novo||!UTM.utm_source||UTM.utm_source==="influenciador")){UTM.utm_source="influenciador";UTM.utm_medium="indicacao";UTM.utm_campaign=ref}}
 
 const ID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);
 
 /* ---------- campos do passo 3 e resumo ---------- */
-$("modelo").innerHTML=M.map((r,i)=>`<option value="${i}">${r[0]} ${r[1]}, ${brl(r[2])}</option>`).join("");
+$("modelo").innerHTML=M.map((r,i)=>`<option value="${i}">${r[0]} ${r[1]}, ${r[4]}, ${brl(r[2])}</option>`).join("");
 $("modelo").value=S.m;
 $("usado").innerHTML=`<option value="">Não</option>`+U.map((u,i)=>`<option value="${i}">${u[0]}</option>`).join("")+`<option value="outro">Outro modelo</option>`;
 $("usado").value=S.u===null?"":S.u;
@@ -344,7 +349,7 @@ $("estado").innerHTML=EST.map((e,i)=>`<option value="${i}">${e[0]}</option>`).jo
 $("estado").value=S.e;
 $("uf").innerHTML+=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"].map(u=>`<option>${u}</option>`).join("");
 function chipsDia(){
-  const base=[5,10,20,30,50,100].filter(v=>v>=D.pixMinimo);
+  const base=[3,5,10,20,30,50,100].filter(v=>v>=D.pixMinimo);
   const lista=[...new Set(base.concat(S.dia))].sort((a,b)=>a-b);
   $("dias").innerHTML=lista.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===S.dia}">${brl(v)}</button>`).join("");
 }
@@ -353,7 +358,7 @@ function usadoTxt(){const u=$("usado").value;if(u==="")return "Não";const nome=
 function resumo(){
   const r=M[S.m],t=Math.ceil((r[2]-ENT)/S.dia);
   if($("sFoto").getAttribute("src")!==foto(r)){$("sFoto").src=foto(r);$("sFoto").alt=r[0]}
-  $("sNome").textContent=r[0];$("sMeta").textContent=`${r[1]}, novo e lacrado`;
+  $("sNome").textContent=r[0];$("sMeta").textContent=`${r[1]}, ${r[4]}`;
   $("sPreco").textContent=brl(r[2]);$("sDia").textContent=brl(S.dia);$("sData").textContent=dfmt(add(t));$("sTempo").textContent=dur(t);
   $("sLine").textContent=`${brl(S.dia)} por dia, pronto em ${dur(t)}`;
   const uv=valUsado(),u=$("usado").value;
@@ -469,7 +474,7 @@ function dados(etapa){
     nascimento:g("nascimento"),estado_civil:g("estado_civil"),ocupacao:g("ocupacao"),
     renda:g("renda")?"R$ "+g("renda"):"",fonte_renda:g("fonte_renda"),
     cep:g("cep"),endereco:g("rua"),numero:g("numero"),complemento:g("complemento"),bairro:g("bairro"),cidade:g("cidade"),uf:g("uf"),
-    modelo:`${r[0]} ${r[1]}`,preco:r[2],ritmo:`${brl(S.dia)} por dia`,previsao:dur(t),
+    modelo:`${r[0]} ${r[1]} ${r[4]}`,preco:r[2],ritmo:`${brl(S.dia)} por dia`,previsao:dur(t),
     usado:usadoTxt(),conheceu:g("conheceu"),
     consentimento:"sim",site_url:g("site_url"),pagina:location.origin+location.pathname
   },UTM);

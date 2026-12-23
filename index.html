@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EbenFacil · Conquiste seu iPhone, um Pix de cada vez</title>
-<meta name="description" content="Seu iPhone novo e lacrado juntando no Pix, sem cartão e sem juros. Preço travado e brindes aos 50%, 80% e 100%. Simule e entre na lista de espera.">
+<title>EbenFacil · Seu próximo iPhone começa com R$ 3</title>
+<meta name="description" content="Seu iPhone lacrado ou seminovo juntando no Pix, sem cartão e sem juros. Preço travado e brindes aos 50%, 80% e 100%. Simule e entre na lista de espera.">
 <meta name="theme-color" content="#003d30">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="EbenFacil">
-<meta property="og:title" content="EbenFacil · Conquiste seu iPhone, um Pix de cada vez">
+<meta property="og:title" content="EbenFacil · Seu próximo iPhone começa com R$ 3">
 <meta property="og:description" content="Sem cartão, sem juros, preço travado. Simule em quanto tempo o seu iPhone fica pronto.">
 <meta property="og:url" content="https://ebenfacil.com.br/">
 <meta property="og:image" content="https://ebenfacil.com.br/og.png">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/modelos/17-pro-max.webp">
+<link rel="preload" as="image" href="img/modelos/18-pro-max-topo.webp">
 <style>
 /* EbenFacil · visual de loja (referência do cliente) com a identidade da marca
    Verde Eben #003D30 = cor principal (botões, títulos, faixas) · Limão #E8FF28 só sobre o verde
@@ -80,37 +80,39 @@ body.pre .pos-only,body.pos .pre-only{display:none!important}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 auto;padding:0}
 .nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:#3c504a;transition:background .15s,color .15s}
 .nav ul a:hover{background:var(--soft);color:var(--g)}
-/* hero */
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 560px at 74% 46%,#0c6a52 0%,rgba(0,61,48,0) 62%),linear-gradient(160deg,#004a3a 0%,#003d30 42%,#002a21 100%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:24px;min-height:min(640px,calc(100svh - 72px));padding-top:56px;padding-bottom:96px}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(232,255,40,.12);color:var(--lim);font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px rgba(232,255,40,.28)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--lim);position:relative}
-.pill i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--lim);opacity:0;animation:pulso 2.2s var(--e) infinite}
-@keyframes pulso{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.8);opacity:0}}
-.hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.03;margin:22px 0 20px}
-.hero h1 span{color:var(--lim)}
-.hero .lead{font-size:18px;line-height:1.6;color:#cfe0d9;max-width:520px}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
-.hero .facts div{display:flex;flex-direction:column;gap:2px}
-.hero .facts b{font:600 22px Poppins,sans-serif;letter-spacing:-.03em;color:#fff}
-.hero .facts span{font-size:14px;color:var(--nev)}
-.art{position:relative;aspect-ratio:1/0.86;width:100%;max-width:620px;justify-self:end}
-.art .arco{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.art .glow{position:absolute;left:14%;right:4%;top:6%;bottom:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,255,40,.26),rgba(232,255,40,0));filter:blur(8px)}
-.art img{position:absolute;left:0;top:19%;width:84%;height:auto;filter:drop-shadow(0 40px 46px rgba(0,20,15,.55))}
-.art .tag{position:absolute;right:2%;bottom:6%;background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;box-shadow:var(--sh2);display:flex;align-items:center;gap:12px}
-.art .tag b{display:block;font:600 15px Poppins,sans-serif;letter-spacing:-.02em}
-.art .tag small{color:var(--mut);font-size:13px}
-.ring{width:42px;height:42px;flex:none}
-/* barra de garantias */
-.trust{position:relative;z-index:2;margin-top:-52px}
-.trust ul{list-style:none;margin:0;padding:22px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:24px;box-shadow:var(--sh2);border:1px solid var(--line)}
-.trust li{display:flex;align-items:center;gap:14px;padding:4px 22px}
-.trust li+li{border-left:1px solid var(--line)}
-.ico{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--g);display:grid;place-items:center;flex:none}
-.trust b{display:block;font:600 15px Poppins,sans-serif;letter-spacing:-.01em}
-.trust small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+/* no topo a barra some dentro do verde; ao rolar, volta a ser branca */
+.nav{margin-bottom:-73px}
+.nav nav{margin:0 auto}
+.nav:not(.sc){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav:not(.sc) .wm{color:#fff}
+.nav:not(.sc) ul a{color:#d5e4de}
+.nav:not(.sc) ul a:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav:not(.sc) .btn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.nav:not(.sc) .btn:hover{background:#fff;color:var(--g)}
+/* início: título no centro e os iPhones grandes, saindo da borda de baixo */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;background:radial-gradient(70% 62% at 50% 88%,#0d6d55 0%,rgba(13,109,85,0) 100%),linear-gradient(180deg,#00231b 0%,#003a2e 100%);display:flex;flex-direction:column;min-height:min(100svh,940px);padding-top:clamp(116px,17svh,164px)}
+.hero h1{font-size:clamp(41px,7.1vw,100px);font-weight:500;letter-spacing:-.055em;line-height:1;text-wrap:balance}
+.hero h1 .nw{font-weight:600}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#c9dcd4;max-width:32em;margin:22px auto 0;text-wrap:balance}
+.hero .bonus{display:inline-block;margin-top:22px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(232,255,40,.55);color:#e9f2ee;font-size:16px}.hero .bonus b{color:#e8ff28;font-weight:600}
+@media(max-width:480px){.hero .bonus{font-size:14px;padding:8px 14px;white-space:nowrap}}
+.hero .acts{display:flex;justify-content:center;align-items:center;gap:8px 28px;flex-wrap:wrap;margin-top:30px}
+.hero .acts .btn{min-height:54px;padding:0 32px;font-size:16px}
+.hero .txt{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#fff;font-weight:500;text-decoration:none}
+.hero .txt .i{width:18px;height:18px;transition:transform .2s var(--e)}
+.hero .txt:hover .i{transform:translateX(3px)}
+.art{position:relative;flex:1 0 auto;height:clamp(258px,42vw,430px);width:min(860px,100%);margin:clamp(28px,4svh,52px) auto 0}
+.art .arco{position:absolute;left:50%;top:0;width:min(780px,104vw);margin-left:calc(min(780px,104vw) / -2);aspect-ratio:1;overflow:visible}
+.art img{position:absolute;left:0;right:0;top:clamp(48px,7vw,84px);width:min(640px,86vw);margin:0 auto}
+.art::after{content:"";position:absolute;left:50%;bottom:0;width:100vw;height:34%;margin-left:-50vw;background:linear-gradient(180deg,rgba(0,35,27,0),rgba(0,35,27,.82))}
+/* os quatro compromissos, em uma linha só */
+.trust{background:#00231b;color:#fff}
+.trust ul{list-style:none;margin:0;padding:clamp(26px,3vw,40px) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
+.trust li{padding:0 28px}
+.trust li:first-child{padding-left:0}
+.trust li+li{border-left:1px solid rgba(255,255,255,.16)}
+.trust b{display:block;font:500 clamp(20px,2.1vw,28px)/1.15 Poppins,sans-serif;letter-spacing:-.04em}
+.trust span{display:block;margin-top:6px;color:var(--nev);font-size:15px;line-height:1.4}
 /* simulador */
 .sim{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);overflow:hidden}
 .sv{background:var(--soft);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:22px}
@@ -198,6 +200,17 @@ body.pre .pos-only,body.pos .pre-only{display:none!important}
 .pc .dia{margin-bottom:16px}
 .vermais{display:flex;justify-content:center;margin-top:28px}
 /* faixa de brindes */
+.bonus-s{background:var(--lim);color:var(--g);padding:clamp(52px,6.5vw,92px) 0}
+.bonus-s .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px clamp(32px,6vw,88px);align-items:center}
+.bonus-s h2{font-size:clamp(34px,5vw,66px);font-weight:500;letter-spacing:-.05em;line-height:1.02}
+.bonus-s h2 b{font-weight:700;white-space:nowrap}
+.bonus-s .tx p{font-size:18px;max-width:30em;margin:18px 0 26px}
+.conta{margin:0;display:grid;grid-template-columns:1fr auto;align-items:baseline;font:500 clamp(18px,1.7vw,22px)/1.3 Inter,sans-serif}
+.conta dt,.conta dd{margin:0;padding:16px 0;border-bottom:1.5px solid rgba(0,61,48,.22)}
+.conta dd{text-align:right;font:600 clamp(22px,2.3vw,30px)/1.2 Poppins,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.conta .tot{border:0;font-weight:600}.conta dd.tot{font-size:clamp(38px,4.6vw,60px);font-weight:700;letter-spacing:-.05em;line-height:1.1}
+.bonus-s small{display:block;margin-top:10px;font-size:14px;line-height:1.5}
+@media(max-width:800px){.bonus-s .wrap{grid-template-columns:minmax(0,1fr)}}
 .promo{position:relative;overflow:hidden;border-radius:32px;color:#fff;background:radial-gradient(700px 420px at 78% 50%,#0c6a52,rgba(0,61,48,0) 65%),linear-gradient(120deg,#004a3a,#002a21);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
 .promo .tx{padding:clamp(32px,5vw,60px)}
 .promo h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.04em}
@@ -357,27 +370,25 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
 /* animação: entrada do topo (um único momento coreografado) */
 .js .hi{animation:rise .8s var(--eo) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.js .art img{animation:phones 1.1s var(--eo) .25s both,flutua 7s ease-in-out 1.4s infinite}
+.js .art img{animation:phones 1.1s var(--eo) .25s both}
 @keyframes phones{from{opacity:0;transform:translate(60px,30px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.js .art .glow{animation:fade 1.4s var(--e) .3s both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .js .arco path{stroke-dasharray:100;animation:lgA 1.6s var(--e) .45s both}
-.js .art .tag{animation:rise .7s var(--eo) 1.1s both}
 /* animação: blocos aparecendo ao rolar (discreta) */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
 .js .rv.in{opacity:1;transform:none}
 /* responsivo */
-@media(max-width:1080px){.nav ul{display:none}.nav .btn{margin-left:auto}.grid-p{grid-template-columns:repeat(3,minmax(0,1fr))}.trust ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.trust li:nth-child(3){border-left:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}.store{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:repeat(3,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:8px;min-height:0}.art{justify-self:center;max-width:520px;margin-top:8px}.sim{grid-template-columns:minmax(0,1fr)}.promo{grid-template-columns:minmax(0,1fr)}.promo .vis{min-height:240px}.promo .vis img{position:relative;right:auto;bottom:auto;width:100%;margin:-10px auto -20px}.upg,.appsec,.wl,.faqg{grid-template-columns:minmax(0,1fr)}.gar{grid-template-columns:minmax(0,1fr)}.wl .vis{display:none}}
+@media(max-width:1080px){.nav ul{display:none}.nav .btn{margin-left:auto}.grid-p{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}.store{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:repeat(3,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:900px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.trust li:nth-child(odd){padding-left:0;border-left:0}.trust li:nth-child(even){padding-right:0}.sim{grid-template-columns:minmax(0,1fr)}.promo{grid-template-columns:minmax(0,1fr)}.promo .vis{min-height:240px}.promo .vis img{position:relative;right:auto;bottom:auto;width:100%;margin:-10px auto -20px}.upg,.appsec,.wl,.faqg{grid-template-columns:minmax(0,1fr)}.gar{grid-template-columns:minmax(0,1fr)}.wl .vis{display:none}}
 @media(max-width:640px){.grid-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc{padding:10px 10px 14px;border-radius:18px}.pc .pi{padding:10px;margin-bottom:10px;border-radius:12px}.pc h3{font-size:15px}.pc .meta{font-size:13px}.pc .pr{font-size:18px;margin-top:8px}.pc .dia{font-size:12px}.pc .btn{min-height:40px;font-size:14px;padding:0 10px}
-  .trust ul{grid-template-columns:minmax(0,1fr);padding:10px 6px}.trust li{padding:12px 14px}.trust li+li{border-left:0;border-top:1px solid var(--line)}
+  .trust li{padding:0 18px}.trust span{font-size:14px}.hero{min-height:0;padding-top:112px}.hero .acts{flex-direction:column}
   .sv,.sc-r{padding:20px}.rows{grid-template-columns:repeat(3,minmax(0,1fr))}.rows b{font-size:15px}.mile li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px;font-size:12px}
   .steps{grid-template-columns:minmax(0,1fr)}.store{grid-template-columns:minmax(0,1fr)}.f2{grid-template-columns:minmax(0,1fr)}.fcard{padding:20px}
   .cond dl{grid-template-columns:minmax(0,1fr);gap:2px}.est{flex-direction:column;align-items:flex-start}.est .pct{text-align:left;max-width:none}.dica{display:block}.cmp{min-width:640px}.cmp th:first-child,.cmp td:first-child{width:132px;padding-left:14px;padding-right:10px}.cmp th,.cmp td{padding:14px 12px}
   .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:18px}.steps .n{grid-row:span 2;margin:0}.steps h3{margin:0;align-self:end}
   .gar .card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 14px;padding:20px}.gar .ico{grid-row:span 2}.gar h3{margin:0;align-self:end}
-  .gifts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gifts li{padding:10px}.gifts b{font-size:18px}.gifts span{font-size:13px;line-height:1.3;display:block}.cond dd{margin-bottom:12px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .facts{gap:20px}.art .tag{display:none}.promo,.wl{border-radius:24px}}
+  .gifts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gifts li{padding:10px}.gifts b{font-size:18px}.gifts span{font-size:13px;line-height:1.3;display:block}.cond dd{margin-bottom:12px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.promo,.wl{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -412,39 +423,43 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
 
 <main>
 <section class="hero" id="topo"><div class="wrap">
-  <div>
-    <span class="pill hi" style="--i:0"><i></i><span class="pre-only">Lista de espera aberta</span><span class="pos-only">Compra programada no Pix</span></span>
-    <h1 class="hi" style="--i:1">Conquiste seu iPhone, <span>um Pix de cada vez.</span></h1>
-    <p class="lead hi" style="--i:2">Sem cartão, sem juros e com o preço travado. Você deposita quanto puder, quando puder, e retira o iPhone lacrado quando chegar a 100%.</p>
-    <div class="acts hi" style="--i:3">
-      <a class="btn b-l" href="#simulador">Simular meu iPhone</a>
-      <a class="btn b-o" data-wa="sim" href="#lista"><span class="pre-only">Entrar na lista de espera</span><span class="pos-only">Começar pelo WhatsApp</span></a>
-    </div>
-    <div class="facts hi" style="--i:4">
-      <div><b data-d="minimo">R$ 5</b><span>depósito mínimo</span></div>
-      <div><b>24 meses</b><span>para completar</span></div>
-      <div><b>0%</b><span>de juros</span></div>
-    </div>
+  <h1 class="hi" style="--i:0">Seu próximo iPhone começa com <span class="nw" data-d="minimo">R$ 3</span></h1>
+  <p class="lead hi" style="--i:1">Guarde pelo Pix, no seu ritmo, com o preço travado. Chegou a 100%, o iPhone é seu.</p>
+  <p class="bonus hi" style="--i:2" data-bonus><b>Ganhe <span data-d="bonus">R$ 100</span> de bônus</b> no primeiro depósito</p>
+  <div class="acts hi" style="--i:3">
+    <a class="btn b-l" href="#simulador">Simular meu iPhone</a>
+    <a class="txt" data-wa="sim" href="#lista"><span class="pre-only">Entrar na lista de espera</span><span class="pos-only">Começar pelo WhatsApp</span><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
   </div>
-  <div class="art" aria-hidden="true">
-    <div class="glow"></div>
-    <svg class="arco" viewBox="0 0 100 86"><path pathLength="100" d="M43.5 12.5 A37 37 0 1 1 44.5 80.5" fill="none" stroke="#e8ff28" stroke-width="6" stroke-linecap="round"/></svg>
-    <img src="img/modelos/17-pro-max.webp" alt="" width="900" height="663" fetchpriority="high">
-    <div class="tag">
-      <svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#e6f0eb" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#003d30" stroke-width="5" stroke-linecap="round" stroke-dasharray="58.7 106.8" transform="rotate(-90 21 21)"/></svg>
-      <div><b>55% guardado</b><small>Fone de ouvido já liberado</small></div>
-    </div>
-  </div>
+</div>
+<div class="art" aria-hidden="true">
+  <svg class="arco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.5" fill="none" stroke="rgba(255,255,255,.13)" stroke-width=".5"/><path pathLength="100" d="M1.5 50 A48.5 48.5 0 0 1 84.3 15.7" fill="none" stroke="#e8ff28" stroke-width="1.5" stroke-linecap="round"/></svg>
+  <img src="img/modelos/18-pro-max-topo.webp" alt="" width="1207" height="718" fetchpriority="high">
 </div></section>
 
-<div class="wrap trust">
+<div class="trust"><div class="wrap">
   <ul>
-    <li><span class="ico"><svg class="i"><use href="#i-card"/></svg></span><div><b>Sem cartão de crédito</b><small>Só CPF e Pix, sem consulta ao SPC</small></div></li>
-    <li><span class="ico"><svg class="i"><use href="#i-lock"/></svg></span><div><b>Preço travado</b><small>Vale o preço do dia da escolha</small></div></li>
-    <li><span class="ico"><svg class="i"><use href="#i-gift"/></svg></span><div><b>Brindes no caminho</b><small>Aos 50%, 80% e 100%</small></div></li>
-    <li><span class="ico"><svg class="i"><use href="#i-store"/></svg></span><div><b>Loja física</b><small>Retire pessoalmente, com CNPJ</small></div></li>
+    <li><b>0% de juros</b><span>Você paga só o preço do iPhone</span></li>
+    <li><b>Sem cartão</b><span>Só CPF e Pix, sem consulta ao SPC</span></li>
+    <li><b>Preço travado</b><span>Vale o do dia em que você ativa o plano</span></li>
+    <li><b>24 meses</b><span>Para completar, com brindes no caminho</span></li>
   </ul>
-</div>
+</div></div>
+
+<section class="bonus-s" id="bonus" data-bonus><div class="wrap">
+  <div class="tx rv">
+    <h2>Seu primeiro depósito ganha <b data-d="bonus">R$ 100</b></h2>
+    <p>Depositou pela primeira vez, a partir de <span data-d="minimo">R$ 3</span>, o bônus entra no seu saldo assim que o Pix é confirmado.</p>
+    <a class="btn b-g" data-wa="sim" href="#lista"><span class="pre-only">Entrar na lista de espera</span><span class="pos-only">Começar pelo WhatsApp</span></a>
+  </div>
+  <div class="rv">
+    <dl class="conta">
+      <dt>Você deposita</dt><dd data-d="minimo">R$ 3</dd>
+      <dt>Você ganha</dt><dd data-d="bonus">R$ 100</dd>
+      <dt class="tot">Seu saldo fica</dt><dd class="tot" data-d="soma">R$ 103</dd>
+    </dl>
+    <small>Uma vez por CPF. O bônus vale só para a compra do iPhone e não é devolvido em dinheiro nem vira crédito. <a href="termos.html#bonus">Ver as regras</a></small>
+  </div>
+</div></section>
 
 <section class="sec" id="simulador" aria-label="Simulador"><div class="wrap">
   <div class="sh rv"><div><h2>Simule em quanto tempo o seu fica pronto</h2><p>Escolha o modelo e quanto quer depositar. A foto ganha cor conforme o saldo cresce.</p></div></div>
@@ -456,7 +471,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
         <div class="nivel" id="nivel"><span id="pctTag">0%</span></div>
       </div>
       <div class="prog">
-        <div class="pt"><span id="progTxt">Hoje</span><b id="progVal">R$ 50</b></div>
+        <div class="pt"><span id="progTxt">Hoje</span><b id="progVal">R$ 0</b></div>
         <div class="range"><div class="track"><i id="trackFill"></i></div><span class="tick" style="left:50%"></span><span class="tick" style="left:80%"></span><input type="range" id="dia" min="0" max="100" value="0" aria-label="Arraste para ver seu saldo ao longo do tempo"></div>
         <ul class="mile">
           <li id="g50"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>50%</b>Fone de ouvido</span></li>
@@ -475,7 +490,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
       <div>
         <span class="fl">Quanto em cada Pix</span>
         <div class="chips" id="valores"></div>
-        <input class="f-in" type="number" id="outro" min="5" step="1" placeholder="Valor em R$" inputmode="numeric" aria-label="Outro valor em reais">
+        <input class="f-in" type="number" id="outro" min="3" step="1" placeholder="Valor em R$" inputmode="numeric" aria-label="Outro valor em reais">
       </div>
       <div><span class="fl">Quantos Pix por dia</span><div class="chips" id="vezes"></div></div>
       <div class="warn" id="warn" role="status"></div>
@@ -489,13 +504,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
       </div>
       <p class="tip" id="rTip"></p>
       <a class="btn b-g b-full" data-wa="sim" href="#lista"><span class="pre-only">Entrar na lista de espera</span><span class="pos-only">Começar pelo WhatsApp</span></a>
-      <p class="small">Inclui o Pix de entrada de <span data-d="entrada">R$ 50</span>, que ativa o plano e já conta no saldo. Você pode depositar a mais, a menos ou pular dias.</p>
+      <p class="small">O primeiro Pix, a partir de <span data-d="minimo">R$ 3</span>, já ativa o plano e conta no saldo. Você pode depositar a mais, a menos ou pular dias.<span data-bonus> O bônus de <span data-d="bonus">R$ 100</span> do primeiro depósito não está na conta: com ele, fica pronto antes.</span></p>
     </div>
   </div>
 </div></section>
 
 <section class="sec soft" id="modelos"><div class="wrap">
-  <div class="sh rv"><div><h2>Escolha o seu</h2><p>Todos novos, lacrados e com garantia. Toque em Simular para ver o seu prazo.</p></div></div>
+  <div class="sh rv"><div><h2>Escolha o seu</h2><p>Lacrados e seminovos, todos com garantia. Toque em Simular para ver o seu prazo.</p></div></div>
   <div class="tabs rv" id="tabs" role="group" aria-label="Filtrar por geração"></div>
   <div class="grid-p rv" id="cat"></div>
   <div class="vermais" id="verMais" hidden><button type="button" class="btn b-w" id="verBtn">Ver todos os modelos</button></div>
@@ -521,9 +536,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
 <section class="sec soft" id="como"><div class="wrap">
   <div class="sh rv"><div><h2>Como funciona</h2><p>Quatro passos, do primeiro Pix até o iPhone na mão.</p></div></div>
   <ol class="steps rv">
-    <li><span class="n">1</span><h3>Escolha e simule</h3><p>Do iPhone 12 ao 17 Pro Max, novos e lacrados. Veja em quanto tempo o seu fica pronto.</p></li>
+    <li><span class="n">1</span><h3>Escolha e simule</h3><p>Do iPhone 12 ao 18 Pro Max, lacrados ou seminovos. Veja em quanto tempo o seu fica pronto.</p></li>
     <li><span class="n">2</span><h3>Aceite o contrato</h3><p>Com nome e CPF, a gente prepara o contrato para você aceitar. Sem cartão e sem consulta.</p></li>
-    <li><span class="n">3</span><h3>Deposite no seu ritmo</h3><p>A entrada de <span data-d="entrada">R$ 50</span> ativa o plano. Depois, a partir de <span data-d="minimo">R$ 5</span>, quando quiser.</p></li>
+    <li><span class="n">3</span><h3>Deposite no seu ritmo</h3><p>O primeiro Pix, a partir de <span data-d="minimo">R$ 3</span>, já ativa o plano. Depois, deposite quando quiser.</p></li>
     <li><span class="n">4</span><h3>Retire o seu</h3><p>Bateu 100%: retire na loja no mesmo dia ou receba em casa em até 7 dias.</p></li>
   </ol>
 </div></section>
@@ -544,7 +559,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
     <div><span class="fl">Estado do aparelho</span><div class="opts" id="estado" role="radiogroup" aria-label="Estado do aparelho"></div></div>
     <div class="est"><div><small>Estimativa de entrada</small><b id="uVal">—</b></div><div class="pct" id="uTxt"></div></div>
     <a class="btn b-g b-full" data-wa="upg" href="#lista">Avaliar meu usado</a>
-    <p class="small ex">Valores de exemplo.</p>
+    <p class="small">Valor estimado, que pode mudar. O final sai na avaliação presencial, e você decide se aceita.</p>
   </div>
 </div></section>
 
@@ -553,12 +568,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
   <div class="gar rv">
     <div class="card"><span class="ico"><svg class="i"><use href="#i-lock"/></svg></span><h3>Preço travado</h3><p>O preço que você escolheu é o que você paga, do primeiro Pix até a retirada, mesmo que a tabela suba.</p></div>
     <div class="card"><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span><h3>7 dias para desistir</h3><p>Nos primeiros 7 dias, devolvemos 100%. Depois, 75% em até 30 dias, ou o saldo vira crédito na loja.</p></div>
-    <div class="card"><span class="ico"><svg class="i"><use href="#i-truck"/></svg></span><h3>Retire ou receba</h3><p>Bateu 100%: retire na loja no mesmo dia ou receba em casa em até 7 dias, lacrado e com película.</p></div>
+    <div class="card"><span class="ico"><svg class="i"><use href="#i-truck"/></svg></span><h3>Retire ou receba</h3><p>Bateu 100%: retire na loja no mesmo dia ou receba em casa em até 7 dias, com película.</p></div>
   </div>
   <details class="cond rv" id="condicoes">
     <summary>Condições do plano</summary>
     <dl>
-      <dt>Ativação</dt><dd>Pix de entrada de <span data-d="entrada">R$ 50</span>, que já conta no saldo.</dd>
+      <dt>Ativação</dt><dd>Sem entrada. O primeiro Pix, a partir de <span data-d="minimo">R$ 3</span>, já ativa o plano e conta no saldo.</dd>
+      <dt data-bonus>Bônus</dt><dd data-bonus><span data-d="bonus">R$ 100</span> no saldo quando o primeiro depósito é confirmado, uma vez por CPF. Vale só para a compra do iPhone: não é devolvido em dinheiro nem vira crédito em caso de desistência.</dd>
       <dt>Prazo</dt><dd>Até 24 meses para completar, com opção de prorrogar.</dd>
       <dt>Troca de modelo</dt><dd>O saldo vai para o novo modelo, pelo preço do dia da troca.</dd>
       <dt>Arrependimento</dt><dd>Nos primeiros 7 dias, 100% de volta.</dd>
@@ -664,7 +680,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
   <div class="faq rv">
     <details class="pre-only"><summary>Quando o EbenFacil lança?</summary><p>Em breve. <a href="#lista">Entre na lista de espera</a> com a sua simulação e você fica sabendo primeiro, pelo WhatsApp.</p></details>
     <details><summary>Preciso de cartão de crédito?</summary><p>Não. Não pedimos cartão, comprovante de renda nem consulta ao SPC/Serasa. Você só precisa de CPF e de uma chave Pix para pagar.</p></details>
-    <details><summary>Como ativo meu plano?</summary><p>Simule aqui no site e fale com a gente. A gente confere seus dados e envia o contrato. Você aceita e faz o Pix de entrada de <span data-d="entrada">R$ 50</span>, que trava o preço e já entra no seu saldo.</p></details>
+    <details><summary>Como ativo meu plano?</summary><p>Simule aqui no site e fale com a gente. A gente confere seus dados e envia o contrato. Você aceita e faz o primeiro Pix, a partir de <span data-d="minimo">R$ 3</span>, que trava o preço e já entra no seu saldo. Não tem entrada.</p></details>
+    <details data-bonus><summary>Como funciona o bônus de <span data-d="bonus">R$ 100</span>?</summary><p>Fez o primeiro depósito, a partir de <span data-d="minimo">R$ 3</span>, o bônus entra no seu saldo. É uma vez por CPF e vale só para a compra do iPhone: não é devolvido em dinheiro nem vira crédito se você desistir.</p></details>
     <details><summary>Preciso depositar todo dia?</summary><p>Não. O ritmo do simulador serve só para mostrar a previsão. Você deposita quando e quanto quiser, desde que complete em até 24 meses.</p></details>
     <details><summary>Como acompanho meu saldo?</summary><p>Por enquanto, pelo WhatsApp: peça seu extrato quando quiser. Em breve, tudo no app EbenFacil.</p></details>
     <details><summary>E se o preço do iPhone subir?</summary><p>Não muda nada para você. O preço fica travado no dia em que você escolhe o modelo.</p></details>
@@ -682,14 +699,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
     <div>
       <a class="wm" href="#topo" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a>
       <p class="tag">é bem fácil.</p>
-      <p class="mut" style="max-width:320px;font-size:15px">Compra programada de iPhones novos e lacrados, no Pix e no seu ritmo.</p>
+      <p class="mut" style="max-width:320px;font-size:15px">Compra programada de iPhones lacrados e seminovos, no Pix e no seu ritmo.</p>
       <div class="soc"><a id="lnkIg" href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg></a><a class="so-wa" data-wa="contato" href="#loja" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></div>
     </div>
     <div><h4>Navegue</h4><ul><li><a href="#simulador">Simular</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#como">Como funciona</a></li><li><a href="#upgrade">Upgrade Fácil</a></li></ul></div>
-    <div><h4>Ajuda</h4><ul><li><a href="#condicoes">Condições do plano</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a id="lnkContato" data-wa="contato" href="#loja">WhatsApp</a></li></ul></div>
+    <div><h4>Ajuda</h4><ul><li><a href="#condicoes">Condições do plano</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="termos.html">Termos de uso</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a id="lnkContato" data-wa="contato" href="#loja">WhatsApp</a></li></ul></div>
     <div><h4>Pagamento</h4><span class="pix"><svg class="i"><use href="#i-pix"/></svg>Pix</span><p class="mut" style="font-size:14px;margin-top:10px">Sem cartão e sem boleto.</p></div>
   </div>
-  <div class="fb"><span>© <span id="ano">2026</span> EbenFacil<span class="so-cnpj"> · CNPJ <span data-d="cnpj"></span></span></span><a href="privacidade.html">Política de privacidade</a></div>
+  <div class="fb"><span>© <span id="ano">2026</span> EbenFacil<span class="so-cnpj"> · CNPJ <span data-d="cnpj"></span></span></span><span><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a></span></div>
 </div></footer>
 
 <script src="dados.js"></script>
@@ -697,7 +714,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
 {
 const D=window.EBEN;
 const M=D.modelos,U=D.usados,EST=D.estados;
-const VALS=[5,10,20,50,100].filter(v=>v>=D.pixMinimo),LIM=D.prazoDias,ENT=D.entrada;
+const VALS=[3,5,10,20,50,100].filter(v=>v>=D.pixMinimo),LIM=D.prazoDias,ENT=D.entrada||0;
 const S={m:Math.min(D.modeloInicial||0,M.length-1),v:VALS[0],n:1,d:null,o:false,u:Math.min(2,U.length-1),e:0};
 S.v=VALS.find(v=>v>=10&&Math.ceil((M[S.m][2]-ENT)/v)<=LIM)||VALS[VALS.length-1];
 const RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -720,21 +737,22 @@ const diaMin=r=>Math.ceil((r[2]-ENT)/LIM*100)/100;
 /* ---------- catálogo ---------- */
 let GEN="",TODOS=false;
 function renderCat(){
-  let lista=M.map((r,i)=>[r,i]).filter(([r])=>!GEN||ger(r)===GEN).reverse();
+  let lista=M.map((r,i)=>[r,i]).filter(([r])=>!GEN||ger(r)===GEN||r[4]===GEN).reverse();
   const corta=!GEN&&!TODOS&&lista.length>8;
   $("verMais").hidden=!corta;if(corta){$("verBtn").textContent=`Ver todos os ${lista.length} modelos`;lista=lista.slice(0,8)}
-  $("cat").innerHTML=lista.map(([r,i])=>`<article class="pc"><div class="pi"><img src="${foto(r)}" alt="${r[0]}" loading="lazy" width="900" height="650"></div><h3>${r[0]}</h3><p class="meta">${r[1]}, lacrado</p><p class="pr">${brl(r[2])}</p><p class="dia">ou a partir de ${brl(diaMin(r))} por dia</p><button type="button" class="btn b-g b-sm" data-i="${i}">Simular</button></article>`).join("");
+  $("cat").innerHTML=lista.map(([r,i])=>`<article class="pc"><div class="pi"><img src="${foto(r)}" alt="${r[0]}" loading="lazy" width="900" height="650"></div><h3>${r[0]}</h3><p class="meta">${r[1]}, ${r[4]}</p><p class="pr">${brl(r[2])}</p><p class="dia">ou a partir de ${brl(diaMin(r))} por dia</p><button type="button" class="btn b-g b-sm" data-i="${i}">Simular</button></article>`).join("");
 }
 function tabs(){
   const gens=[...new Set(M.map(ger))].filter(Boolean).sort((a,b)=>b-a);
-  $("tabs").innerHTML=[["","Todos"]].concat(gens.map(g=>[g,"iPhone "+g])).map(([g,t])=>`<button type="button" data-g="${g}" aria-pressed="${GEN===g}">${t}</button>`).join("");
+  $("tabs").innerHTML=[["","Todos"],["lacrado","Lacrados"],["seminovo","Seminovos"]].concat(gens.map(g=>[g,"iPhone "+g])).map(([g,t])=>`<button type="button" data-g="${g}" aria-pressed="${GEN===g}">${t}</button>`).join("");
 }
 
 /* ---------- simulador ---------- */
 function init(){
   document.body.classList.toggle("pre",!D.lancado);document.body.classList.toggle("pos",!!D.lancado);
   if(D.dadosDeExemplo)document.body.classList.add("show-ex");
-  const fill={entrada:brl(ENT),minimo:brl(D.pixMinimo),endereco:D.endereco,horario:D.horario,whatsappTexto:D.whatsappTexto,cnpj:D.cnpj};
+  if(!D.bonus)document.querySelectorAll("[data-bonus]").forEach(e=>e.remove());
+  const fill={entrada:brl(ENT),minimo:brl(D.pixMinimo),bonus:D.bonus?brl(D.bonus):"",soma:brl(D.pixMinimo+(D.bonus||0)),endereco:D.endereco,horario:D.horario,whatsappTexto:D.whatsappTexto,cnpj:D.cnpj};
   all("[data-d]").forEach(el=>{const v=fill[el.dataset.d];if(v)el.textContent=v});
   // Dado vazio em dados.js = some do site (nada de texto de exemplo no ar)
   all(".store .card").forEach(c=>{const d=c.querySelector("[data-d]");if(d&&!fill[d.dataset.d])c.remove()});
@@ -750,7 +768,7 @@ function init(){
   $("ano").textContent=new Date().getFullYear();
   if(IG)$("lnkIg").href="https://instagram.com/"+IG;else $("lnkIg").remove();
   $("outro").min=D.pixMinimo;$("outro").placeholder=`Outro valor (mínimo ${brl(D.pixMinimo)})`;
-  $("modelo").innerHTML=M.map((r,i)=>`<option value="${i}">${r[0]} ${r[1]}</option>`).join("");
+  $("modelo").innerHTML=M.map((r,i)=>`<option value="${i}">${r[0]} ${r[1]}, ${r[4]}</option>`).join("");
   $("usado").innerHTML=U.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
   $("usado").value=S.u;
   tabs();renderCat();
@@ -765,11 +783,11 @@ function chips(){
 function calc(){
   const r=M[S.m],P=r[2],day=S.v*S.n,total=Math.ceil((P-ENT)/day);
   $("modelo").value=S.m;
-  $("sNome").textContent=r[0];$("sMeta").textContent=`${r[1]}, novo e lacrado`;$("sPreco").textContent=brl(P);
+  $("sNome").textContent=r[0];$("sMeta").textContent=`${r[1]}, ${r[4]}`;$("sPreco").textContent=brl(P);
   if($("fCor").getAttribute("src")!==foto(r)){$("fBase").src=foto(r);$("fCor").src=foto(r);$("fCor").alt=r[0]}
   const sl=$("dia");sl.max=total;if(S.d===null||S.d>total)S.d=Math.round(total*.55);sl.value=S.d;
   $("rTempo").textContent=dur(total);$("rData").textContent=dfmt(add(total));
-  $("rDia").textContent=brl(day);$("rMes").textContent=brl(day*30);$("rPix").textContent=1+Math.ceil((P-ENT)/S.v);
+  $("rDia").textContent=brl(day);$("rMes").textContent=brl(day*30);$("rPix").textContent=(ENT?1:0)+Math.ceil((P-ENT)/S.v);
   const w=$("warn");
   if(total>LIM){w.style.display="flex";w.textContent=`Nesse ritmo passa de 24 meses. Para este modelo, o mínimo é cerca de ${brl(diaMin(r))} por dia.`}else w.style.display="none";
   if(S.n<5){const t2=Math.ceil((P-ENT)/(S.v*(S.n+1)));$("rTip").innerHTML=`Quer mais rápido? Com <b>${S.n+1} Pix de ${brl(S.v)}</b> por dia, fica pronto em <b>${dur(t2)}</b>, ${dur(total-t2)} antes.`}else $("rTip").textContent="Ritmo máximo do simulador. Você ainda pode depositar valores maiores quando quiser.";
@@ -796,7 +814,7 @@ function up(){
 }
 function msgSim(){
   const r=M[S.m],day=S.v*S.n,total=Math.ceil((r[2]-ENT)/day);
-  return `Olá! Quero começar meu plano no EbenFacil.\n\n• iPhone: ${r[0]} ${r[1]} (${brl(r[2])})\n• Ritmo: ${S.n} Pix de ${brl(S.v)} por dia\n• Previsão: ${dur(total)} (${dfmt(add(total))})\n\nComo faço para começar?`;
+  return `Olá! Quero começar meu plano no EbenFacil.\n\n• iPhone: ${r[0]} ${r[1]} ${r[4]} (${brl(r[2])})\n• Ritmo: ${S.n} Pix de ${brl(S.v)} por dia\n• Previsão: ${dur(total)} (${dfmt(add(total))})\n\nComo faço para começar?`;
 }
 function msgUpg(){return `Olá! Quero dar meu ${U[S.u][0]} (estado ${EST[S.e][0].toLowerCase()}) de entrada no ${M[S.m][0]}. A pré-avaliação do site deu ${brl(valUsado())}. Como faço a avaliação?`}
 function links(){
@@ -817,6 +835,11 @@ const UTM={};
 try{const q=new URLSearchParams(location.search),s=JSON.parse(sessionStorage.getItem("eben_utm")||"{}");
   ["utm_source","utm_medium","utm_campaign","utm_content","fbclid","gclid"].forEach(k=>{UTM[k]=q.get(k)||s[k]||""});
   sessionStorage.setItem("eben_utm",JSON.stringify(UTM))}catch(e){}
+/* link de influenciador: ebenfacil.com.br/?ref=vitor (vale por 30 dias neste aparelho; o último link vence) */
+{let ref=(new URLSearchParams(location.search).get("ref")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);const novo=!!ref;
+  try{if(novo)localStorage.setItem("eben_ref",JSON.stringify({r:ref,t:Date.now()}));
+    else{const g=JSON.parse(localStorage.getItem("eben_ref")||"null");if(g&&Date.now()-g.t<30*864e5)ref=g.r}}catch(e){}
+  if(ref&&(novo||!UTM.utm_source||UTM.utm_source==="influenciador")){UTM.utm_source="influenciador";UTM.utm_medium="indicacao";UTM.utm_campaign=ref}}
 function resumoLista(){
   const r=M[S.m],day=S.v*S.n,t=Math.ceil((r[2]-ENT)/day);
   $("fSim").innerHTML=`<img src="${foto(r)}" alt="" width="58" height="44"><span><b>${r[0]}</b><br>${brl(day)} por dia, pronto em ${dur(t)}</span><a href="#simulador">Mudar</a>`;
