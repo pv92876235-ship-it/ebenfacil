@@ -194,9 +194,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 </svg>
 
 <header class="top"><div class="wrap">
-  <a class="wm" href="index.html" aria-label="EbenFacil, voltar ao início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a>
+  <a class="wm" href="/" aria-label="EbenFacil, voltar ao início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a>
   <span class="safe"><svg class="i"><use href="#i-lock"/></svg>Seus dados protegidos</span>
-  <a class="back" href="index.html">Voltar ao site</a>
+  <a class="back" href="/">Voltar ao site</a>
 </div></header>
 
 <main class="pg"><div class="wrap">
@@ -220,7 +220,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
           <div class="fld"><label for="whatsapp">WhatsApp</label><input class="f-in" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(69) 99999-0000" maxlength="16"><small class="er"></small></div>
           <div class="fld"><label for="email">E-mail</label><input class="f-in" id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com"><small class="er"></small></div>
           <div class="fld full" data-f="consentimento">
-            <label class="ok" style="display:flex"><input type="checkbox" name="consentimento" id="consentimento" value="sim"><span><span class="pre-only">Aceito receber mensagens do EbenFacil pelo WhatsApp sobre o lançamento e posso sair da lista quando quiser.</span><span class="pos-only">Aceito receber mensagens do EbenFacil pelo WhatsApp sobre o meu plano.</span> <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
+            <label class="ok" style="display:flex"><input type="checkbox" name="consentimento" id="consentimento" value="sim"><span><span class="pre-only">Aceito receber mensagens do EbenFacil pelo WhatsApp sobre o lançamento e posso sair da lista quando quiser.</span><span class="pos-only">Aceito receber mensagens do EbenFacil pelo WhatsApp sobre o meu plano.</span> <a href="privacidade" target="_blank" rel="noopener">Política de privacidade</a></span></label>
             <small class="er"></small>
           </div>
         </div>
@@ -276,7 +276,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
       <h1><span class="pre-only">Pronto, <span class="okNome"></span>! Você está na lista.</span><span class="pos-only">Recebemos seu cadastro, <span class="okNome"></span>!</span></h1>
       <p class="pre-only">Assim que o EbenFacil lançar, a gente chama você no WhatsApp com a sua simulação.</p>
       <p class="pos-only">A gente chama você no WhatsApp para preparar o contrato e ativar o seu plano.</p>
-      <div class="acts"><a class="btn b-w" href="index.html">Voltar ao site</a><a class="btn b-g" id="okShare" href="#" target="_blank" rel="noopener">Indicar para um amigo</a></div>
+      <div class="acts"><a class="btn b-w" href="/">Voltar ao site</a><a class="btn b-g" id="okShare" href="#" target="_blank" rel="noopener">Indicar para um amigo</a></div>
     </div>
   </div>
 
@@ -297,7 +297,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
       <li><b>80%</b>Cabo e fonte</li>
       <li><b>100%</b>Capa e película</li>
     </ul>
-    <a class="mud" href="index.html#simulador">Mudar<span class="mx"> simulação</span></a>
+    <a class="mud" href="/#simulador">Mudar<span class="mx"> simulação</span></a>
     <p class="s-foot"><svg class="i"><use href="#i-shield"/></svg>Sem cartão, sem juros e sem consulta ao SPC.</p>
   </aside>
 </div></main>
@@ -520,7 +520,7 @@ history.replaceState({p:1},"");
 function pronto(d){
   F.hidden=true;$("stp").hidden=true;
   document.querySelectorAll(".okNome").forEach(s=>s.textContent=d.nome.split(" ")[0]);
-  const url=(D.site||location.origin+location.pathname.replace(/cadastro\.html$/,""));
+  const url=(D.site||location.origin);
   $("okShare").href=`https://wa.me/?text=${encodeURIComponent(`Olha que bacana: dá para juntar para o iPhone no Pix, sem cartão e sem juros. Entra na lista de espera do EbenFacil: ${url}`)}`;
   $("done").hidden=false;$("done").focus({preventScroll:true});
   scrollTo({top:0,behavior:RED?"auto":"smooth"});

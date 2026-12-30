@@ -23,7 +23,7 @@
 #ck p{margin:0 0 14px}#ck a{color:#003d30}#ck div{display:flex;gap:10px}#ck button{flex:1;min-height:46px;border-radius:999px;border:1.5px solid #003d30;background:#fff;color:#003d30;font:600 15px Poppins,sans-serif;cursor:pointer}#ck button[data-c=sim]{background:#003d30;color:#fff}`;
     document.head.appendChild(st);
     const d=document.createElement("div");d.id="ck";d.setAttribute("role","region");d.setAttribute("aria-label","Aviso de cookies");
-    d.innerHTML=`<p>Podemos usar cookies da Meta para saber quais anúncios funcionam? <a href="privacidade.html#cookies">Saiba mais</a></p><div><button type="button" data-c="nao">Recusar</button><button type="button" data-c="sim">Aceitar</button></div>`;
+    d.innerHTML=`<p>Podemos usar cookies da Meta para saber quais anúncios funcionam? <a href="privacidade#cookies">Saiba mais</a></p><div><button type="button" data-c="nao">Recusar</button><button type="button" data-c="sim">Aceitar</button></div>`;
     d.addEventListener("click",e=>{const c=e.target.dataset.c;if(!c)return;const antes=ler();gravar(c);d.remove();if(c==="sim")liga();else{fila.length=0;if(antes==="sim")location.reload()}});
     document.body.appendChild(d);
   }

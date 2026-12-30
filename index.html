@@ -457,7 +457,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
       <dt>Você ganha</dt><dd data-d="bonus">R$ 100</dd>
       <dt class="tot">Seu saldo fica</dt><dd class="tot" data-d="soma">R$ 103</dd>
     </dl>
-    <small>Uma vez por CPF. O bônus vale só para a compra do iPhone e não é devolvido em dinheiro nem vira crédito. <a href="termos.html#bonus">Ver as regras</a></small>
+    <small>Uma vez por CPF. O bônus vale só para a compra do iPhone e não é devolvido em dinheiro nem vira crédito. <a href="termos#bonus">Ver as regras</a></small>
   </div>
 </div></section>
 
@@ -655,7 +655,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
         <li><span class="n">2</span><div><b>Seus dados</b><small>Ocupação, renda e endereço pelo CEP</small></div></li>
         <li><span class="n">3</span><div><b>Seu iPhone</b><small>Modelo, ritmo e usado de entrada</small></div></li>
       </ol>
-      <a class="btn b-g b-full" data-wa="lista" href="cadastro.html">Entrar na lista de espera</a>
+      <a class="btn b-g b-full" data-wa="lista" href="cadastro">Entrar na lista de espera</a>
       <p class="small">Sem compromisso e sem consulta ao SPC ou Serasa.</p>
     </div>
   </div>
@@ -704,10 +704,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:15px}
       <div class="soc"><a id="lnkIg" href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg></a><a class="so-wa" data-wa="contato" href="#loja" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></div>
     </div>
     <div><h4>Navegue</h4><ul><li><a href="#simulador">Simular</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#como">Como funciona</a></li><li><a href="#upgrade">Upgrade Fácil</a></li></ul></div>
-    <div><h4>Ajuda</h4><ul><li><a href="#condicoes">Condições do plano</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="termos.html">Termos de uso</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a id="lnkContato" data-wa="contato" href="#loja">WhatsApp</a></li></ul></div>
+    <div><h4>Ajuda</h4><ul><li><a href="#condicoes">Condições do plano</a></li><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="termos">Termos de uso</a></li><li><a href="privacidade">Privacidade</a></li><li><a id="lnkContato" data-wa="contato" href="#loja">WhatsApp</a></li></ul></div>
     <div><h4>Pagamento</h4><span class="pix"><svg class="i"><use href="#i-pix"/></svg>Pix</span><p class="mut" style="font-size:14px;margin-top:10px">Sem cartão e sem boleto.</p></div>
   </div>
-  <div class="fb"><span>© <span id="ano">2026</span> EbenFacil<span class="so-cnpj"> · CNPJ <span data-d="cnpj"></span></span></span><span><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a></span></div>
+  <div class="fb"><span>© <span id="ano">2026</span> EbenFacil<span class="so-cnpj"> · CNPJ <span data-d="cnpj"></span></span></span><span><a href="termos">Termos de uso</a> · <a href="privacidade">Política de privacidade</a></span></div>
 </div></footer>
 
 <script src="dados.js"></script>
@@ -822,10 +822,10 @@ function links(){
     else if(!D.lancado){
       // pré-lançamento: leva para o cadastro em 3 passos com a simulação (só números do simulador, nada pessoal)
       const p={m:S.m,v:S.v,n:S.n};if(a.dataset.wa==="upg"){p.u=S.u;p.e=S.e}
-      a.href="cadastro.html?"+new URLSearchParams(p);a.removeAttribute("target")}
+      a.href="cadastro?"+new URLSearchParams(p);a.removeAttribute("target")}
     // lançado: a pessoa cria a conta aqui mesmo; só a avaliação do usado vai para a conversa
     else if(a.dataset.wa==="upg"){if(CONTATO){a.href=D.whatsapp?wa(m.upg):CONTATO.href;a.target="_blank";a.rel="noopener"}}
-    else{a.href=a.dataset.wa==="geral"?"entrar.html":"entrar.html#criar";a.removeAttribute("target");
+    else{a.href=a.dataset.wa==="geral"?"entrar":"entrar#criar";a.removeAttribute("target");
       if(a.dataset.wa!=="geral")a.onclick=()=>{try{const r=M[S.m];localStorage.setItem("eben_modelo",[r[0],r[1],r[4]].join("|"))}catch(e){}}}
   });
   resumoLista();
@@ -845,6 +845,12 @@ function resumoLista(){
   const r=M[S.m],day=S.v*S.n,t=Math.ceil((r[2]-ENT)/day);
   $("fSim").innerHTML=`<img src="${foto(r)}" alt="" width="58" height="44"><span><b>${r[0]}</b><br>${brl(day)} por dia, pronto em ${dur(t)}</span><a href="#simulador">Mudar</a>`;
 }
+
+/* endereço curto: /#como vira /como. Quem recarrega ou abre /como direto passa pelo 404.html, que traz de volta para cá */
+function curto(){const i=location.hash.slice(1),e=i&&$(i);if(!e||!e.matches("section,#condicoes"))return;
+  history.replaceState(null,"","/"+(i==="topo"?"":i)+location.search)}
+addEventListener("hashchange",curto);
+addEventListener("load",()=>setTimeout(curto,400));
 
 /* ---------- eventos ---------- */
 $("modelo").addEventListener("change",e=>{S.m=+e.target.value;S.d=null;calc()});

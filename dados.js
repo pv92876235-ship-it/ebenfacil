@@ -98,3 +98,6 @@ window.EBEN = {
   // [estado, quanto do valor acima vale]
   estados: [["Ótimo", 1], ["Bom", 0.85], ["Com marcas", 0.65]]
 };
+
+// endereço sem ".html" na barra do navegador (/painel.html vira /painel)
+if (/\.html$/.test(location.pathname) && location.protocol !== "file:") history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);

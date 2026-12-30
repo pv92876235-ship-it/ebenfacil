@@ -13,7 +13,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eb" viewBox="0 0 100 108"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/><circle cx="33" cy="93" r="10.5" fill="currentColor"/><path d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol></svg>
-<div class="nav"><div class="w"><a class="wm" href="index.html" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a><button class="btn sm w2" id="sair" type="button">Sair</button></div></div>
+<div class="nav"><div class="w"><a class="wm" href="/" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a><button class="btn sm w2" id="sair" type="button">Sair</button></div></div>
 <div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
 <main id="ind" hidden>
   <div class="hero"><div class="w" style="display:block"><h1 id="ola"></h1><p id="regra" style="margin-top:8px"></p><div class="kp" id="kp"></div></div></div>
@@ -27,7 +27,7 @@
       <details><summary>E se a pessoa desistir?</summary><p>Nos primeiros 7 dias, não há comissão. Depois disso, o que você já ganhou continua seu.</p></details>
       <details><summary>Posso usar meu próprio link?</summary><p>A compra feita na sua própria conta não gera comissão.</p></details>
       <details><summary>Por que só aparece o primeiro e o último nome?</summary><p>Para proteger os dados do cliente. CPF, telefone e e-mail nunca aparecem aqui.</p></details></section>
-    <p style="margin-top:18px"><a href="conta.html" class="btn w2">Comprar o meu iPhone</a></p>
+    <p style="margin-top:18px"><a href="conta" class="btn w2">Comprar o meu iPhone</a></p>
   </div>
 </main>
 <div id="toast" role="status" hidden><span></span></div>
@@ -47,7 +47,7 @@ function desenha(){
   $("lista").innerHTML=I.lista.map(x=>`<div class="cl" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(x.nome)}</b><div class="mut">${esc(x.modelo)}, depositou ${brl(x.depositado)}</div>${x.status==="ativo"?`<div class="pb"><i style="width:${+x.pct}%"></i></div><span class="mut">${+x.pct}% do iPhone</span>`:""}<div>Sua comissão: <b>${brl(x.comissao)}</b></div></div><span class="tag ${S[x.status][0]}">${S[x.status][1]}</span></div>`).join("")||'<p class="vazio">Ninguém começou um plano pelo seu link ainda. Copie e mande para os amigos.</p>';
 }
 $("cp").onclick=async()=>{const l=link(I.codigo);try{await navigator.clipboard.writeText(l);aviso("Link copiado")}catch(x){aviso("Copie: "+l)}};
-async function carrega(){const {data,error}=await sb.rpc("minhas_indicacoes");if(error)throw error;if(!data){location.replace("conta.html");return false}I=data;desenha();return true}
+async function carrega(){const {data,error}=await sb.rpc("minhas_indicacoes");if(error)throw error;if(!data){location.replace("conta");return false}I=data;desenha();return true}
 (async()=>{if(!await logado())return;
   try{if(!await carrega())return;pronto();$("ind").hidden=false;setInterval(()=>{if(!document.hidden)carrega().catch(()=>{})},60000)}
   catch(x){console.error(x);parado("Não deu para abrir suas indicações agora. Recarregue a página.")}})();

@@ -18,7 +18,7 @@ function erroPt(e){
 async function logado(){
   if(!sb){parado("A área do cliente está em preparação. Volte em breve.");return null}
   const {data,error}=await sb.auth.getUser();
-  if(error||!data.user){if(error&&error.name==="AuthRetryableFetchError"){parado("Sem conexão. Confira sua internet e recarregue a página.");return null}location.replace("entrar.html");return null}
+  if(error||!data.user){if(error&&error.name==="AuthRetryableFetchError"){parado("Sem conexão. Confira sua internet e recarregue a página.");return null}location.replace("entrar");return null}
   return data.user;
 }
-if($("sair"))$("sair").onclick=async()=>{if(sb)await sb.auth.signOut({scope:"local"});location.replace("entrar.html")};
+if($("sair"))$("sair").onclick=async()=>{if(sb)await sb.auth.signOut({scope:"local"});location.replace("entrar")};

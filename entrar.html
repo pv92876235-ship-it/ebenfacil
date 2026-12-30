@@ -13,7 +13,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eb" viewBox="0 0 100 108"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/><circle cx="33" cy="93" r="10.5" fill="currentColor"/><path d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol></svg>
-<div class="nav"><div class="w"><a class="wm" href="index.html" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a></div></div>
+<div class="nav"><div class="w"><a class="wm" href="/" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a></div></div>
 <div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
 <main class="w fx" id="tela" hidden>
   <section class="card">
@@ -22,7 +22,7 @@
       <div data-c="nome"><label for="nome">Nome completo</label><input class="in" id="nome" autocomplete="name" maxlength="80"></div>
       <div data-c="email"><label for="email">E-mail</label><input class="in" id="email" type="email" autocomplete="email" maxlength="120"></div>
       <div data-c="senha"><label for="senha" id="senhaL">Senha</label><input class="in" id="senha" type="password" maxlength="72"></div>
-      <label data-c="termos" style="font-weight:400;margin:0"><input type="checkbox" id="termos"> Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</label>
+      <label data-c="termos" style="font-weight:400;margin:0"><input type="checkbox" id="termos"> Li e aceito os <a href="termos" target="_blank" rel="noopener">termos de uso</a> e a <a href="privacidade" target="_blank" rel="noopener">política de privacidade</a>.</label>
       <p class="er" id="er" role="alert"></p><p class="okm" id="ok" role="status" hidden></p>
       <button class="btn" id="vai"></button>
     </form>
@@ -47,7 +47,7 @@ function mostra(m){modo=m;const t=T[m];$("tit").textContent=t.t;$("sub").textCon
   $("senhaL").textContent=m==="entrar"?"Senha":"Senha (mínimo de 8 caracteres)";$("senha").autocomplete=m==="entrar"?"current-password":"new-password";
   $("er").textContent="";$("ok").hidden=true;$("alt").innerHTML=t.alt.map(a=>`<button class="lkb" type="button" data-m="${a[0]}">${a[1]}</button>`).join("");pronto();$("tela").hidden=false}
 const feito=t=>{$("ok").textContent=t;$("ok").hidden=false;$("vai").hidden=true;$("senha").value=""};
-async function segue(){const {data}=await sb.rpc("eh_admin");if(data===true)return location.replace("painel.html");const i=await sb.rpc("minhas_indicacoes");location.replace(i.data?"indicacoes.html":"conta.html")}
+async function segue(){const {data}=await sb.rpc("eh_admin");if(data===true)return location.replace("painel");const i=await sb.rpc("minhas_indicacoes");location.replace(i.data?"indicacoes":"conta")}
 function indicado(){try{const g=JSON.parse(localStorage.getItem("eben_ref")||"null");return g&&Date.now()-g.t<30*864e5?g.r:""}catch(e){return ""}}
 $("alt").onclick=e=>{const b=e.target.closest("[data-m]");if(b){mostra(b.dataset.m);$("tit").focus()}};
 $("f").onsubmit=async e=>{
@@ -57,7 +57,7 @@ $("f").onsubmit=async e=>{
   if(c.includes("email")&&!/^\S+@\S+\.\S+$/.test(email))return falha("Confira o e-mail.","email");
   if(c.includes("senha")&&(m==="entrar"?!senha:senha.length<8))return falha(m==="entrar"?"Digite sua senha.":"Use pelo menos 8 caracteres.","senha");
   if(c.includes("termos")&&!$("termos").checked)return falha("Para criar a conta, aceite os termos.","termos");
-  const aqui=location.origin+location.pathname;$("vai").disabled=true;
+  const aqui=location.origin+"/entrar.html"; /* igual ao endereço liberado no Supabase: não encurtar */$("vai").disabled=true;
   try{
     let r;
     if(m==="entrar"){r=await sb.auth.signInWithPassword({email,password:senha});if(!r.error)return await segue()}

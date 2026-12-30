@@ -13,7 +13,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eb" viewBox="0 0 100 108"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/><circle cx="33" cy="93" r="10.5" fill="currentColor"/><path d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol></svg>
-<div class="nav"><div class="w"><a class="wm" href="index.html" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a><button class="btn sm w2" id="sair" type="button">Sair</button></div></div>
+<div class="nav"><div class="w"><a class="wm" href="/" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a><button class="btn sm w2" id="sair" type="button">Sair</button></div></div>
 <div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
 <main id="admin" hidden>
   <div class="hero"><div class="w" style="display:block"><h1>Painel do administrador</h1><div class="kp" id="kp"></div></div></div>
@@ -221,7 +221,7 @@ $("rS").onclick=async()=>{$("rS").disabled=true;$("rE").textContent="";
   try{const r=await sb.rpc("tirar_admin",{p_user:sai.id});if(r.error){$("rE").textContent=erroPt(r.error);return}
     $("dlgR").close();await carrega();aviso("Acesso de "+(sai.nome||sai.email)+" retirado")}catch(x){$("rE").textContent=erroPt(x)}finally{$("rS").disabled=false}};
 (async()=>{if(!await logado())return;
-  try{const a=await sb.rpc("eh_admin");if(a.error)throw a.error;if(a.data!==true){location.replace("conta.html");return}
+  try{const a=await sb.rpc("eh_admin");if(a.error)throw a.error;if(a.data!==true){location.replace("conta");return}
     await carrega();abasDoAcesso();aba(location.hash.slice(1));pronto();$("admin").hidden=false;setInterval(()=>{if(!document.hidden&&!document.querySelector("dialog[open]"))carrega().catch(x=>{if(x&&x.code==="P0001")location.reload()})},30000)}
   catch(x){console.error(x);parado("Não deu para abrir o painel agora. Recarregue a página.")}})();
 }
