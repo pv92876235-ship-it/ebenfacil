@@ -850,7 +850,10 @@ function resumoLista(){
 function curto(){const i=location.hash.slice(1),e=i&&$(i);if(!e||!e.matches("section,#condicoes"))return;
   history.replaceState(null,"","/"+(i==="topo"?"":i)+location.search)}
 addEventListener("hashchange",curto);
-addEventListener("load",()=>setTimeout(curto,400));
+/* quem chega direto numa parte (/como, /modelos) é levado até ela, a não ser que já tenha mexido na página */
+{let mexeu=false;const pare=()=>{mexeu=true};["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,pare,{once:true,passive:true}));
+  const vai=()=>{const i=location.hash.slice(1),e=i&&$(i);if(e&&!mexeu)e.scrollIntoView({behavior:"instant",block:"start"})};
+  setTimeout(vai,0);addEventListener("load",()=>setTimeout(()=>{vai();curto()},200))}
 
 /* ---------- eventos ---------- */
 $("modelo").addEventListener("change",e=>{S.m=+e.target.value;S.d=null;calc()});
