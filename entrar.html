@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · EbenFacil</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#003d30">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eb" viewBox="0 0 100 108"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/><circle cx="33" cy="93" r="10.5" fill="currentColor"/><path d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol></svg>
+<div class="nav"><div class="w"><a class="wm" href="index.html" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a></div></div>
+<div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
+<main class="w fx" id="tela" hidden>
+  <section class="card">
+    <h1 id="tit" tabindex="-1"></h1><p class="mut" id="sub"></p>
+    <form id="f" novalidate>
+      <div data-c="nome"><label for="nome">Nome completo</label><input class="in" id="nome" autocomplete="name" maxlength="80"></div>
+      <div data-c="email"><label for="email">E-mail</label><input class="in" id="email" type="email" autocomplete="email" maxlength="120"></div>
+      <div data-c="senha"><label for="senha" id="senhaL">Senha</label><input class="in" id="senha" type="password" maxlength="72"></div>
+      <label data-c="termos" style="font-weight:400;margin:0"><input type="checkbox" id="termos"> Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</label>
+      <p class="er" id="er" role="alert"></p><p class="okm" id="ok" role="status" hidden></p>
+      <button class="btn" id="vai"></button>
+    </form>
+    <div class="alt" id="alt"></div>
+  </section>
+</main>
+<div id="toast" role="status" hidden><span></span></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="dados.js"></script>
+<script src="pixel.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const T={
+ entrar:{t:"Entrar",s:"Use o e-mail e a senha da sua conta.",c:["email","senha"],b:"Entrar",alt:[["criar","Criar conta"],["esqueci","Esqueci a senha"]]},
+ criar:{t:"Criar conta",s:"Leva menos de um minuto.",c:["nome","email","senha","termos"],b:"Criar conta",alt:[["entrar","Já tenho conta"]]},
+ esqueci:{t:"Esqueci a senha",s:"Enviamos um link para você criar outra.",c:["email"],b:"Enviar link",alt:[["entrar","Voltar"]]},
+ nova:{t:"Nova senha",s:"Escolha a senha que você vai usar daqui para a frente.",c:["senha"],b:"Salvar senha",alt:[]}};
+let modo="entrar";
+function mostra(m){modo=m;const t=T[m];$("tit").textContent=t.t;$("sub").textContent=t.s;$("vai").textContent=t.b;$("vai").hidden=false;
+  document.querySelectorAll("[data-c]").forEach(e=>e.hidden=!t.c.includes(e.dataset.c));
+  $("senhaL").textContent=m==="entrar"?"Senha":"Senha (mínimo de 8 caracteres)";$("senha").autocomplete=m==="entrar"?"current-password":"new-password";
+  $("er").textContent="";$("ok").hidden=true;$("alt").innerHTML=t.alt.map(a=>`<button class="lkb" type="button" data-m="${a[0]}">${a[1]}</button>`).join("");pronto();$("tela").hidden=false}
+const feito=t=>{$("ok").textContent=t;$("ok").hidden=false;$("vai").hidden=true;$("senha").value=""};
+async function segue(){const {data}=await sb.rpc("eh_admin");if(data===true)return location.replace("painel.html");const i=await sb.rpc("minhas_indicacoes");location.replace(i.data?"indicacoes.html":"conta.html")}
+function indicado(){try{const g=JSON.parse(localStorage.getItem("eben_ref")||"null");return g&&Date.now()-g.t<30*864e5?g.r:""}catch(e){return ""}}
+$("alt").onclick=e=>{const b=e.target.closest("[data-m]");if(b){mostra(b.dataset.m);$("tit").focus()}};
+$("f").onsubmit=async e=>{
+  e.preventDefault();const m=modo,c=T[m].c,email=$("email").value.trim(),senha=$("senha").value,nome=$("nome").value.trim().replace(/\s+/g," ");
+  const falha=(t,i)=>{$("er").textContent=t;if(i)$(i).focus()};$("er").textContent="";
+  if(c.includes("nome")&&!/\S+ \S+/.test(nome))return falha("Escreva nome e sobrenome.","nome");
+  if(c.includes("email")&&!/^\S+@\S+\.\S+$/.test(email))return falha("Confira o e-mail.","email");
+  if(c.includes("senha")&&(m==="entrar"?!senha:senha.length<8))return falha(m==="entrar"?"Digite sua senha.":"Use pelo menos 8 caracteres.","senha");
+  if(c.includes("termos")&&!$("termos").checked)return falha("Para criar a conta, aceite os termos.","termos");
+  const aqui=location.origin+location.pathname;$("vai").disabled=true;
+  try{
+    let r;
+    if(m==="entrar"){r=await sb.auth.signInWithPassword({email,password:senha});if(!r.error)return await segue()}
+    if(m==="criar"){r=await sb.auth.signUp({email,password:senha,options:{data:{nome,ref:indicado()},emailRedirectTo:aqui}});if(!r.error){if(r.data.session)return await segue();if(window.ebenEvento)ebenEvento("CompleteRegistration");feito("Enviamos um link para "+email+". Abra o e-mail e confirme para entrar.")}}
+    if(m==="esqueci"){r=await sb.auth.resetPasswordForEmail(email,{redirectTo:aqui});if(!r.error)feito("Se houver uma conta com esse e-mail, o link chega em instantes.")}
+    if(m==="nova"){r=await sb.auth.updateUser({password:senha});if(!r.error)return await segue()}
+    if(r.error)falha(erroPt(r.error));
+  }catch(x){falha(erroPt(x))}finally{$("vai").disabled=false}
+};
+if(!sb)parado("A área do cliente está em preparação. Volte em breve.");
+else{
+  const recupera=/type=recovery/.test(location.hash),erroLink=/error_code=/.test(location.hash);
+  sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")setTimeout(()=>mostra("nova"),0)});
+  sb.auth.getSession().then(({data})=>{
+    if(data.session)return recupera?mostra("nova"):modo!=="nova"&&segue();
+    mostra(location.hash==="#criar"?"criar":"entrar");if(erroLink)$("er").textContent="Esse link expirou ou já foi usado. Peça outro.";
+  });
+}
+}
+</script>
+</body>
+</html>

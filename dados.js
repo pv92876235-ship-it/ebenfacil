@@ -7,8 +7,8 @@
 window.EBEN = {
   // ---- Fase -------------------------------------------------------------
   // false = pré-lançamento: botões viram "Entrar na lista de espera"
-  // true  = lançado: botões viram "Começar pelo WhatsApp"
-  lancado: false,
+  // true  = lançado: botões viram "Criar minha conta" (precisa da área do cliente ligada)
+  lancado: true,
 
   // ---- Lista de espera (leads) -----------------------------------------
   // Endereço do "App da Web" do Apps Script da planilha de leads
@@ -25,17 +25,17 @@ window.EBEN = {
   // Project URL e "publishable key" (começa com sb_publishable_). Essa chave pode
   // ser pública. NUNCA coloque aqui a secret key nem nada do Mercado Pago.
   // Vazio = as páginas de login mostram "em preparação".
-  supabaseUrl: "",
-  supabaseChave: "",
+  supabaseUrl: "https://fhifxilzmquexvrkdqte.supabase.co",
+  supabaseChave: "sb_publishable_kAkW3zTZsk4lAYYUFGQ_TA_wIIiQ6TD",
 
   // ---- Loja ---------------------------------------------------------------
   // Campo vazio = o site esconde o que depende dele.
   // Sem whatsapp, o botão de contato vai para o Instagram (ou para o e-mail).
   // Sem endereco, a seção "Loja" some. Sem cnpj, o CNPJ some do rodapé.
   // Para lançar (lancado: true), o whatsapp precisa estar preenchido.
-  whatsapp: "",                         // só números: 55 + DDD + número, ex.: "5569999990000"
-  whatsappTexto: "",                    // como aparece no site, ex.: "(69) 99999-0000"
-  endereco: "",                         // ex.: "Av. Jorge Teixeira, 1000 · Porto Velho, RO"
+  whatsapp: "5569992394453",                         // só números: 55 + DDD + número, ex.: "5569999990000"
+  whatsappTexto: "(69) 99239-4453",                    // como aparece no site, ex.: "(69) 99999-0000"
+  endereco: "Rua Madressilva, 3648, Loja 01, Conceição · Porto Velho, RO · CEP 76808-330",                         // ex.: "Av. Jorge Teixeira, 1000 · Porto Velho, RO"
   horario: "Seg a sáb, 9h às 19h",
   cnpj: "70.833.247/0001-74",                             // ex.: "00.000.000/0001-00"
   razaoSocial: "J G A Rodrigues Comércio de Telefonia e Comunicação",
@@ -76,8 +76,8 @@ window.EBEN = {
     ["iPhone 16", "128GB", 4400, "16", "seminovo"],
     ["iPhone 16 Pro", "256GB", 5200, "16-pro", "seminovo"],
     ["iPhone 16 Pro Max", "256GB", 5600, "16-pro-max", "seminovo"],
-    ["iPhone 17", "256GB", 5300, "17", "seminovo"],
-    ["iPhone 17", "256GB", 6200, "17", "lacrado"],
+    ["iPhone 17", "256GB", 6200, "17", "seminovo"],
+    ["iPhone 17", "256GB", 6800, "17", "lacrado"],
     ["iPhone 17 Pro", "256GB", 6999, "17-pro", "lacrado"],
     ["iPhone 17 Pro Max", "256GB", 7399, "17-pro-max", "lacrado"],
     ["iPhone 18 Pro Max", "256GB", 9799, "18-pro-max", "lacrado"],

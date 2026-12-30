@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas indicações · EbenFacil</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#003d30">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eb" viewBox="0 0 100 108"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/><circle cx="33" cy="93" r="10.5" fill="currentColor"/><path d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol></svg>
+<div class="nav"><div class="w"><a class="wm" href="index.html" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a><button class="btn sm w2" id="sair" type="button">Sair</button></div></div>
+<div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
+<main id="ind" hidden>
+  <div class="hero"><div class="w" style="display:block"><h1 id="ola"></h1><p id="regra" style="margin-top:8px"></p><div class="kp" id="kp"></div></div></div>
+  <div class="w up">
+    <section class="card" style="margin-bottom:18px"><h2>Seu link</h2><p class="mut" style="margin-top:6px">Quem criar a conta por ele em até 30 dias, no mesmo aparelho, conta como sua indicação.</p>
+      <div class="li" style="flex-wrap:wrap;border:0;padding-bottom:0"><div class="url" id="lk" style="flex:1 1 220px"></div><button class="btn" id="cp" type="button">Copiar link</button></div></section>
+    <section class="card" style="margin-bottom:18px" id="mt" hidden><h2>Mês a mês</h2><div id="ms" style="margin-top:14px"></div></section>
+    <section class="card"><h2>Quem você indicou</h2><p class="mut" id="tot" style="margin-top:6px"></p><div id="lista" style="margin-top:14px"></div></section>
+    <section class="card faq" style="margin-top:18px"><h2 style="margin-bottom:12px">Como funciona</h2>
+      <details><summary>Quando eu ganho?</summary><p>A cada depósito confirmado de quem você indicou. O valor é liberado quando o cliente passa dos primeiros 7 dias, prazo em que ele pode desistir e receber tudo de volta. O bônus dado pela EbenFacil não entra na conta.</p></details>
+      <details><summary>E se a pessoa desistir?</summary><p>Nos primeiros 7 dias, não há comissão. Depois disso, o que você já ganhou continua seu.</p></details>
+      <details><summary>Posso usar meu próprio link?</summary><p>A compra feita na sua própria conta não gera comissão.</p></details>
+      <details><summary>Por que só aparece o primeiro e o último nome?</summary><p>Para proteger os dados do cliente. CPF, telefone e e-mail nunca aparecem aqui.</p></details></section>
+    <p style="margin-top:18px"><a href="conta.html" class="btn w2">Comprar o meu iPhone</a></p>
+  </div>
+</main>
+<div id="toast" role="status" hidden><span></span></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const link=c=>(D.site||location.origin)+"/?ref="+c;let I=null;
+function desenha(){
+  $("ola").textContent="Olá, "+(I.tipo==="loja"?I.nome:I.nome.split(" ")[0])+"!";$("regra").textContent=+I.pct?`Você ganha ${String(+I.pct).replace(".",",")}% do que seus indicados depositam.`:"Sua porcentagem ainda está sendo combinada com a EbenFacil.";
+  $("kp").innerHTML=[[brl(I.a_receber),"a receber","d"],[brl(I.a_liberar),"esperando os 7 dias"],[brl(I.recebido),"já recebido"],[I.depositaram,I.depositaram===1?"pessoa já depositou":"pessoas já depositaram"]].map(k=>`<div class="${k[2]||""}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  $("lk").textContent=link(I.codigo).replace("https://","");
+  $("mt").hidden=!I.meses.length;$("ms").innerHTML=I.meses.map(x=>{const m=new Date(x.mes+"-15T12:00").toLocaleDateString("pt-BR",{month:"long",year:"numeric"});return `<div class="li"><div><b>${m[0].toUpperCase()+m.slice(1)}</b><small>${brl(x.depositado)} depositados</small></div><b class="r">${brl(x.comissao)}</b></div>`}).join("");
+  $("tot").textContent=`${I.contas} ${I.contas===1?"conta criada":"contas criadas"} pelo link. ${brl(I.depositado)} depositados no total.`;
+  const S={ativo:["p","Guardando"],entregue:["","Entregue"],cancelado:["x","Encerrado"]};
+  $("lista").innerHTML=I.lista.map(x=>`<div class="cl" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(x.nome)}</b><div class="mut">${esc(x.modelo)}, depositou ${brl(x.depositado)}</div>${x.status==="ativo"?`<div class="pb"><i style="width:${+x.pct}%"></i></div><span class="mut">${+x.pct}% do iPhone</span>`:""}<div>Sua comissão: <b>${brl(x.comissao)}</b></div></div><span class="tag ${S[x.status][0]}">${S[x.status][1]}</span></div>`).join("")||'<p class="vazio">Ninguém começou um plano pelo seu link ainda. Copie e mande para os amigos.</p>';
+}
+$("cp").onclick=async()=>{const l=link(I.codigo);try{await navigator.clipboard.writeText(l);aviso("Link copiado")}catch(x){aviso("Copie: "+l)}};
+async function carrega(){const {data,error}=await sb.rpc("minhas_indicacoes");if(error)throw error;if(!data){location.replace("conta.html");return false}I=data;desenha();return true}
+(async()=>{if(!await logado())return;
+  try{if(!await carrega())return;pronto();$("ind").hidden=false;setInterval(()=>{if(!document.hidden)carrega().catch(()=>{})},60000)}
+  catch(x){console.error(x);parado("Não deu para abrir suas indicações agora. Recarregue a página.")}})();
+}
+</script>
+</body>
+</html>

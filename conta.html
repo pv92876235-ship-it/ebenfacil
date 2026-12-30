@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha conta · EbenFacil</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#003d30">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eb" viewBox="0 0 100 108"><rect x="16" y="4" width="19" height="62" rx="9.5" transform="rotate(-16 25 35)" fill="currentColor"/><circle cx="33" cy="93" r="10.5" fill="currentColor"/><path d="M54.8 47.4 A24 24 0 1 1 56.8 93.2" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol></svg>
+<div class="nav"><div class="w"><a class="wm" href="index.html" aria-label="EbenFacil, início">E<svg aria-hidden="true"><use href="#eb"/></svg>enFacil</a><button class="btn sm w2" id="sair" type="button">Sair</button></div></div>
+<div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
+<main class="w fx" id="comeco" hidden>
+  <p class="bon" id="jaFoi" style="margin:0 0 16px" hidden></p>
+  <section class="card"><h1>Escolha seu iPhone</h1><p class="mut">Só mais estes dados para abrir o seu plano. Depois você já pode depositar.</p>
+    <form id="fp" novalidate>
+      <div><label for="nome">Nome completo</label><input class="in" id="nome" autocomplete="name" maxlength="80"></div>
+      <div><label for="zap">WhatsApp com DDD</label><input class="in" id="zap" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(69) 99999-0000" maxlength="16"></div>
+      <div><label for="cpf">CPF</label><input class="in" id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></div>
+      <div><label for="nasc">Data de nascimento</label><input class="in" id="nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10"></div>
+      <div><label for="modelo">iPhone</label><select class="in" id="modelo"></select></div>
+      <p class="er" id="erP" role="alert"></p><button class="btn" id="abre">Ler e assinar o contrato</button>
+    </form></section>
+</main>
+<main id="conta" hidden>
+  <div class="hero"><div class="w">
+    <div><h1 id="oi"></h1><p id="mod"></p><div class="v" id="pct"></div><p id="saldo"></p>
+      <div class="bar" id="bar" role="progressbar" aria-label="Quanto já foi guardado" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <div class="mk" id="mk"></div></div>
+    <div class="ph"><img class="b" alt=""><img class="c" alt=""></div>
+  </div></div>
+  <div class="w up"><div class="g2">
+    <section class="card"><h2 id="hDep">Fazer um depósito</h2>
+      <div id="fim" hidden><p style="margin:12px 0 16px" id="fimT"></p><a class="btn" id="fimA" style="width:100%" target="_blank" rel="noopener"></a><p class="mut" id="fimN" style="margin-top:12px"></p></div>
+      <div id="escolhe"><p class="bon" id="bon" hidden></p><div class="chips" id="vals" role="group" aria-label="Valor do depósito"></div>
+      <label for="outro">Outro valor (mínimo R$ 3)</label><input class="in" id="outro" inputmode="decimal" placeholder="Ex.: 15" autocomplete="off">
+      <p class="er" id="er" role="alert"></p>
+      <p class="rit" id="rit" aria-live="polite" hidden></p>
+      <button class="btn" id="dep" type="button" style="width:100%"></button>
+      <p class="mut" style="margin-top:12px">Pagou, a barra sobe sozinha em instantes.</p></div>
+      <div id="pix" class="pix" hidden><b id="pixV"></b><img id="qr" alt="QR Code do Pix" hidden><label for="cc" style="margin:0">Pix copia e cola</label><textarea class="cc" id="cc" readonly></textarea>
+        <button class="btn" id="copia" type="button">Copiar código</button><p class="mut" id="pixS" role="status">Aguardando o pagamento…</p><button class="lkb" id="volta" type="button">Escolher outro valor</button></div></section>
+    <section class="card"><h2>Meus depósitos</h2><div id="ext" style="margin-top:14px"></div><button class="lkb" id="verC" type="button" hidden>Ver meu contrato</button></section>
+  </div></div>
+</main>
+<button class="duv" id="duv" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11H11l-4.5 3.500v-3.500H4z"/><path d="M10 9.300a2 2 0 1 1 2.7 1.900c-.5.2-.7.5-.7 1M12 14.200h.01"/></svg>Dúvidas</button>
+<dialog id="dlgD" aria-labelledby="dDT"><h2 id="dDT">Ficou com dúvida?</h2><div class="faq"><details><summary>Quando meu depósito aparece?</summary><p>Assim que o Mercado Pago confirma o Pix, normalmente em instantes. A barra sobe sozinha.</p></details><details><summary>Paguei e a barra não subiu. E agora?</summary><p>Espere alguns minutos e recarregue a página. Se continuar igual, fale com a gente e tenha o comprovante em mãos.</p></details><details><summary>Como funciona o bônus de R$ 100?</summary><p>Ele entra no saldo quando o seu primeiro depósito é confirmado, uma vez por pessoa. Vale só para a compra do iPhone: não é devolvido em dinheiro nem vira crédito se você desistir.</p></details><details><summary>Preciso depositar todo dia?</summary><p>Não. Você deposita quando quiser, a partir de R$ 3. O prazo para completar é de até 24 meses, e você pode pedir prorrogação.</p></details><details><summary>O preço do meu iPhone pode mudar?</summary><p>Não. O preço fica travado desde a ativação do plano. Se você trocar de modelo, vale o preço do dia da troca.</p></details><details><summary>Quando recebo o iPhone e os brindes?</summary><p>Fone aos 50%, cabo e fonte aos 80%, e o iPhone aos 100%, com capa e película. Você retira na loja ou recebe em casa em até 7 dias.</p></details><details><summary>O iPhone tem garantia?</summary><p>Tem. O seminovo tem 6 meses de garantia da loja, contados da entrega. O lacrado tem a garantia da Apple.</p></details><details><summary>E se eu quiser desistir?</summary><p>Em até 7 dias, devolvemos tudo. Depois disso, devolvemos 70% do que você depositou em até 30 dias, ou o valor inteiro dos seus depósitos vira crédito na loja.</p></details></div>
+  <p class="mut" style="margin-bottom:12px">Não achou a resposta? Fale com uma pessoa da equipe.<b id="falaN" style="display:block;color:var(--ink)" hidden></b></p><div class="ac"><a class="btn" id="fala" target="_blank" rel="noopener">Falar com a gente</a><button class="btn w2" id="fechaD" type="button">Fechar</button></div></dialog>
+<dialog id="dlgC" aria-labelledby="cT"><h2 id="cT">Seu contrato</h2><div class="ctr" id="cX" tabindex="0" role="region" aria-label="Texto do contrato"></div>
+  <form id="cF" novalidate><label class="cck"><input type="checkbox" id="cOk"> Li e concordo com o contrato, com os <a href="termos.html" target="_blank" rel="noopener">termos de uso</a> e com a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</label>
+    <label for="cA">Para assinar, escreva seu nome completo</label><input class="in" id="cA" maxlength="80" autocomplete="off"><p class="er" id="cE" role="alert"></p>
+    <div class="ac"><button class="btn" id="cS">Assinar e abrir meu plano</button><button class="btn w2" id="cV" type="button">Voltar</button></div></form>
+  <p class="mut" id="cQ" hidden></p><button class="btn w2" id="cZ" type="button" hidden>Fechar</button></dialog>
+<dialog id="dlgF" class="festa" aria-labelledby="fT" aria-describedby="fF"><div class="conf" id="conf" aria-hidden="true"></div>
+  <div class="fc"><svg class="fk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div class="fg" id="fG" aria-hidden="true"></div><h2 id="fT"></h2><p id="fP"></p><p class="ff" id="fF"></p><div class="pb" aria-hidden="true"><i id="fB"></i></div><p class="fn" id="fN"></p><a class="btn" id="fA" target="_blank" rel="noopener" hidden></a><button class="btn" id="fechaF" type="button">Continuar</button></div></dialog>
+<div id="toast" role="status" hidden><span></span></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const VAL=[3,5,10,20,50],TAG={pago:["","Pago"],aguardando:["p","Aguardando"],cancelado:["x","Cancelado"],devolvido:["x","Devolvido"]};
+let user,perfil,plano,antes,saldo=0,deps=[],sel=5,vigia=null;
+const so=s=>s.replace(/\D/g,"");
+$("nasc").oninput=()=>{$("nasc").value=so($("nasc").value).slice(0,8).replace(/^(\d\d)(\d)/,"$1/$2").replace(/^(\d\d\/\d\d)(\d)/,"$1/$2")};
+$("cpf").oninput=()=>{$("cpf").value=so($("cpf").value).slice(0,11).replace(/^(\d{3})(\d)/,"$1.$2").replace(/^(\d{3}\.\d{3})(\d)/,"$1.$2").replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/,"$1-$2")};
+function dataIso(s){const p=s.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!p)return "";const i=`${p[3]}-${p[2]}-${p[1]}`,d=new Date(i+"T12:00:00Z");return !isNaN(d)&&d.toISOString().slice(0,10)===i?i:""}
+async function carrega(){
+  const r=await Promise.all([sb.from("perfis").select("nome,whatsapp,cpf,nascimento").eq("id",user.id).single(),
+    sb.from("planos").select("id,preco_centavos,bonus_centavos,criado_em,modelos(nome,foto,estado)").eq("user_id",user.id).eq("status","ativo").maybeSingle(),
+    sb.rpc("meu_saldo"),sb.from("depositos").select("id,plano_id,valor_centavos,status,criado_em,pago_em").eq("user_id",user.id).order("criado_em",{ascending:false}).limit(200),
+    sb.from("planos").select("status,modelos(nome)").eq("user_id",user.id).neq("status","ativo").order("criado_em",{ascending:false}).limit(1),
+    sb.from("contratos").select("plano_id,texto,assinatura,aceito_em").eq("user_id",user.id)]);
+  const e=r.find(x=>x.error);if(e)throw e.error;
+  perfil=r[0].data;plano=r[1].data;saldo=r[2].data||0;deps=r[3].data;antes=r[4].data[0];if(plano)plano.contrato=r[5].data.find(c=>c.plano_id===plano.id);
+}
+/* bônus que ainda vai entrar no primeiro depósito, e quanto falta pagar em Pix */
+const aGanhar=()=>deps.some(d=>d.status==="pago"||d.status==="devolvido")?0:(D.bonus||0)*100;
+const faltaPix=()=>Math.max(0,plano.preco_centavos-saldo-aGanhar());
+function valor(){const o=$("outro").value.trim();if(!o)return Math.min(sel*100,faltaPix());if(!/^\d{1,6}([.,]\d{1,2})?$/.test(o))return NaN;return Math.round(parseFloat(o.replace(",","."))*100)}
+/* quanto tempo falta nesse ritmo: conta em cima do que falta, sem prometer data */
+function tempo(d){
+  if(d<60)return d===1?"1 dia":d+" dias";
+  const m=Math.round(d/30.4),a=Math.floor(m/12),r=m%12,ms=r===1?"1 mês":r+" meses",as=a===1?"1 ano":a+" anos";
+  return m<24?m+" meses":r?as+" e "+ms:as;
+}
+function ritmo(v,falta){
+  const el=$("rit");if(!falta||!(v>0)||v>falta||v<Math.min(300,falta)){el.hidden=true;return}
+  el.hidden=false;if(v===falta){el.innerHTML="<b>Com este Pix, você completa o seu iPhone.</b>";return}
+  const dias=Math.ceil(falta/v),mais=[500,1000,2000,3000,5000,10000].find(x=>x>v&&x<falta);
+  const resta=Math.max(1,Math.ceil((new Date(plano.criado_em).getTime()+(D.prazoDias||730)*864e5-Date.now())/864e5));
+  let t=`<b>Nesse ritmo, com ${brl(v)} por dia, seu iPhone chega em cerca de ${tempo(dias)}.</b>`;
+  if(mais)t+=` Quando der para guardar ${brl(mais)}, melhor ainda: nesse ritmo, seriam cerca de ${tempo(Math.ceil(falta/mais))}.`;
+  if(dias>resta)t+=` <span>Para completar dentro do prazo do plano, a média é de ${brl(Math.ceil(falta/resta/100)*100)} por dia.</span>`;
+  el.innerHTML=t;
+}
+function desenha(){
+  const p=plano.preco_centavos,f=Math.min(100,saldo/p*100),pc=Math.floor(f),falta=Math.max(0,p-saldo);
+  $("oi").textContent="Olá, "+(perfil.nome.split(" ")[0]||"tudo bem?");$("mod").textContent=`Seu ${plano.modelos.nome} ${plano.modelos.estado}, com preço travado em ${brl(p)}`;
+  $("pct").textContent=pc+"% guardado";$("saldo").textContent=falta?`${brl(saldo)} guardados, faltam ${brl(falta)}`:"Completo! Chame a gente para combinar a entrega.";
+  $("bar").firstElementChild.style.width=f+"%";$("bar").setAttribute("aria-valuenow",pc);
+  $("mk").innerHTML=[[50,"Fone"],[80,"Cabo e fonte"],[100,"iPhone"]].map(([v,t])=>`<span class="${f>=v?"on":""}" ${v<100?`style="left:${v}%"`:""}><b>${v}%</b>${t}</span>`).join("");
+  const foto=/^[a-z0-9-]+$/.test(plano.modelos.foto)?`img/modelos/${plano.modelos.foto}.webp`:"favicon.svg";
+  document.querySelectorAll(".ph img").forEach(i=>{if(i.getAttribute("src")!==foto)i.src=foto});document.querySelector(".ph .c").style.clipPath=`inset(${100-f}% 0 0 0)`;
+  $("vals").innerHTML=VAL.map(v=>`<button type="button" data-v="${v}" aria-pressed="${!$("outro").value&&sel===v}">R$ ${v}</button>`).join("");
+  const v=valor();$("dep").textContent=v>0?`Gerar Pix de ${brl(v)}`:"Gerar Pix";$("dep").disabled=!falta;ritmo(v,faltaPix());
+  $("hDep").textContent=falta?"Fazer um depósito":"Você completou!";$("fim").hidden=!!falta;
+  if(!falta){const r=retirada();$("escolhe").hidden=true;$("fimT").textContent=`Seu ${plano.modelos.nome} está todo pago. Agora é só falar com a EbenFacil para combinar a retirada na Ayala Cell, nossa loja parceira, ou a entrega em casa.`;$("fimA").href=r.h;$("fimA").textContent=r.b;$("fimN").hidden=!D.whatsappTexto;$("fimN").textContent="WhatsApp da EbenFacil: "+D.whatsappTexto}
+  const bg=aGanhar();$("bon").hidden=!bg;if(bg)$("bon").innerHTML=`<b>Ganhe ${brl(bg)} no primeiro depósito</b>Faça um Pix a partir de ${brl(300)} e o bônus entra no seu saldo. Ele vale só para a compra do iPhone.`;
+  $("verC").hidden=!plano.contrato;
+  $("ext").innerHTML=deps.filter(d=>d.plano_id===plano.id&&d.status!=="cancelado").map(d=>`<div class="li"><div><b>${brl(d.valor_centavos)}</b><small>${quando(d.pago_em||d.criado_em)}</small></div><span class="tag ${TAG[d.status][0]}">${TAG[d.status][1]}</span></div>`).join("")+(plano.bonus_centavos?`<div class="li"><div><b>${brl(plano.bonus_centavos)}</b><small>Presente do primeiro depósito</small></div><span class="tag b">Bônus</span></div>`:"")||'<p class="vazio">Seu primeiro depósito aparece aqui.</p>';
+}
+/* parabéns depois do Pix: aparece uma vez por depósito, mesmo que a pessoa pague no celular e só depois volte à página */
+let visto=null;
+function comemora(){
+  const ms=d=>new Date(d.pago_em).getTime(),pagos=deps.filter(d=>d.status==="pago"&&d.pago_em),max=Math.max(0,...pagos.map(ms)),ch="eben_visto_"+user.id;
+  const guarda=()=>{visto=max;try{localStorage.setItem(ch,max)}catch(x){}};
+  if(visto===null){let g=null;try{g=localStorage.getItem(ch)}catch(x){}if(g===null)return guarda();visto=+g||0}
+  if(document.hidden){document.addEventListener("visibilitychange",comemora,{once:true});return}
+  const novos=pagos.filter(d=>ms(d)>visto&&Date.now()-ms(d)<864e5);guarda();
+  if(novos.length)festa(novos.reduce((t,d)=>t+d.valor_centavos,0),plano.bonus_centavos>0&&novos.length===pagos.length&&!deps.some(d=>d.status==="devolvido"));
+}
+/* completou: chama a EbenFacil no WhatsApp (número em dados.js), com a mensagem pronta */
+function retirada(){
+  const t=`Olá! Sou ${perfil.nome} e completei o plano do meu ${plano.modelos.nome} na EbenFacil. Quero combinar a entrega.`;
+  return D.whatsapp?{h:`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t)}`,b:"Chamar no WhatsApp"}:{h:$("fala").href,b:$("fala").textContent};
+}
+function festa(v,primeiro){
+  const p=plano.preco_centavos,falta=Math.max(0,p-saldo),bonus=primeiro?plano.bonus_centavos:0,nome=perfil.nome.split(" ")[0],oi="Parabéns"+(nome?", "+nome:"")+"!",ap=plano.modelos.nome;
+  const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,f=x=>Math.min(100,Math.max(0,x/p*100))+"%";
+  $("dlgF").classList.toggle("bn",!!bonus);
+  $("fT").textContent=bonus?`${oi} Você ganhou ${brl(bonus)} de bônus!`:oi;
+  $("fP").textContent=bonus?`${brl(v)} do seu Pix + ${brl(bonus)} de presente: você já tem ${brl(saldo)} guardados.`:`Seu Pix de ${brl(v)} caiu. Você já tem ${brl(saldo)} guardados.`;
+  $("fF").innerHTML=falta?`Agora faltam <b>${brl(falta)}</b> para o seu ${esc(ap)}`:`<b>Você completou!</b> Seu ${esc(ap)} está pronto. Chame a gente para combinar a entrega.`;
+  {const r=retirada();$("fA").hidden=!!falta;$("fA").href=r.h;$("fA").textContent=r.b;$("fechaF").textContent=falta?"Continuar":"Agora não";$("fechaF").classList.toggle("w2",!falta)}
+  const era=(saldo-v-bonus)/p,ja=saldo/p,br=!falta?"":era<.8&&ja>=.8?"Você liberou o cabo e a fonte de presente!":era<.5&&ja>=.5?"Você liberou o fone de ouvido de presente!":"";
+  $("fN").hidden=!bonus&&!br;$("fN").textContent=br||"O bônus vale só para a compra do iPhone.";
+  $("fB").style.width=f(saldo-v-bonus);
+  const n=calmo?0:bonus||!falta?70:26;$("conf").innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--x:${Math.round(Math.random()*160-80)}px;--r:${Math.round(Math.random()*900-450)}deg;animation-delay:${(Math.random()*(bonus?1.1:.5)).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s" class="k${i%4}"></i>`).join("");
+  $("dlgD").close();if(!$("dlgF").open)$("dlgF").showModal();
+  setTimeout(()=>$("fB").style.width=f(saldo),350);
+  $("fG").textContent="+"+brl(bonus);
+  if(bonus&&!calmo){const t0=performance.now(),passo=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1100));$("fG").textContent="+"+brl(Math.round(bonus/100*(1-(1-k)**3))*100);if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+}
+async function comeca(){
+  const foi=antes&&{entregue:`Seu ${antes.modelos.nome} foi entregue. Obrigado por comprar com a EbenFacil!`,cancelado:`Seu plano do ${antes.modelos.nome} foi encerrado.`}[antes.status];
+  $("jaFoi").hidden=!foi;if(foi)$("jaFoi").innerHTML=`<b>${esc(foi)}</b>Quando quiser, comece um novo plano aqui embaixo.`;
+  if(perfil.cpf){$("cpf").value=perfil.cpf;$("cpf").oninput()}if(perfil.nascimento)$("nasc").value=perfil.nascimento.split("-").reverse().join("/");
+  $("nome").value=perfil.nome||"";$("zap").value=(perfil.whatsapp||"").replace(/^55/,"");
+  const {data,error}=await sb.from("modelos").select("id,nome,armazenamento,estado,preco_centavos").eq("ativo",true).order("preco_centavos");if(error)throw error;mods=data;
+  $("modelo").innerHTML='<option value="">Escolha</option>'+data.map(m=>`<option value="${+m.id}">${esc(m.nome)} ${esc(m.armazenamento)}, ${esc(m.estado)}, ${brl(m.preco_centavos)}</option>`).join("");
+  /* já chega com o iPhone que a pessoa escolheu no simulador */
+  try{const q=localStorage.getItem("eben_modelo"),m=q&&data.find(m=>[m.nome,m.armazenamento,m.estado].join("|")===q);if(m)$("modelo").value=m.id}catch(x){}
+  $("comeco").hidden=false;
+}
+let mods=[],pend=null;
+$("fp").onsubmit=async e=>{e.preventDefault();$("erP").textContent="";
+  if(!$("modelo").value){$("erP").textContent="Escolha um iPhone.";$("modelo").focus();return}
+  const nasc=dataIso($("nasc").value);if(!nasc){$("erP").textContent="Confira a data de nascimento.";$("nasc").focus();return}
+  const m=mods.find(x=>x.id===+$("modelo").value),nome=$("nome").value.trim().replace(/\s+/g," "),zap=so($("zap").value);
+  if(!/\S+ \S+/.test(nome)){$("erP").textContent="Escreva nome e sobrenome.";$("nome").focus();return}
+  if(!/^\d{10,11}$/.test(zap)){$("erP").textContent="Confira o WhatsApp, com DDD.";$("zap").focus();return}
+  $("abre").disabled=true;
+  try{const r=await sb.rpc("previa_contrato",{p_nome:nome,p_cpf:so($("cpf").value),p_modelo:m.id});
+    if(r.error){$("erP").textContent=erroPt(r.error);return}
+    pend={p_nome:nome,p_whatsapp:zap,p_cpf:so($("cpf").value),p_nascimento:nasc,p_modelo:m.id,p_preco:m.preco_centavos};
+    $("cA").value="";$("cOk").checked=false;contrato(r.data)}catch(x){$("erP").textContent=erroPt(x)}finally{$("abre").disabled=false}};
+/* a mesma janela serve para assinar e para reler o contrato assinado */
+function contrato(texto,c){
+  $("cX").textContent=texto;$("cE").textContent="";$("cF").hidden=!!c;$("cQ").hidden=$("cZ").hidden=!c;
+  if(c)$("cQ").textContent=`Assinado por ${c.assinatura} em ${new Date(c.aceito_em).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})}.`;
+  $("dlgC").showModal();$("cX").scrollTop=0;$("cX").focus();
+}
+$("verC").onclick=()=>contrato(plano.contrato.texto,plano.contrato);
+$("cV").onclick=$("cZ").onclick=()=>$("dlgC").close();
+const igual=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/\s+/g," ");
+$("cF").onsubmit=async e=>{e.preventDefault();$("cE").textContent="";
+  if(!$("cOk").checked){$("cE").textContent="Marque que você leu e concorda.";$("cOk").focus();return}
+  if(igual($("cA").value)!==igual(pend.p_nome)){$("cE").textContent="Escreva seu nome completo igual ao do contrato.";$("cA").focus();return}
+  $("cS").disabled=true;
+  try{const r=await sb.rpc("iniciar_plano",{...pend,p_assinatura:$("cA").value.trim()});
+    if(r.error){$("cE").textContent=erroPt(r.error);return}
+    try{localStorage.removeItem("eben_modelo")}catch(x){}
+    await carrega();$("dlgC").close();$("comeco").hidden=true;$("conta").hidden=false;desenha();comemora();scrollTo(0,0)}catch(x){$("cE").textContent=erroPt(x)}finally{$("cS").disabled=false}};
+$("vals").onclick=e=>{const b=e.target.closest("[data-v]");if(b){sel=+b.dataset.v;$("outro").value="";$("er").textContent="";desenha()}};
+$("outro").oninput=()=>{$("er").textContent="";desenha()};
+/* pergunta ao Mercado Pago se algum Pix aberto já caiu, sem depender do aviso */
+async function confere(){const {data}=await sb.functions.invoke("criar-pix",{body:{conferir:true}});return data?data.mudou:0}
+function fecha(){clearInterval(vigia);vigia=null;$("pix").hidden=true;$("escolhe").hidden=false}
+$("volta").onclick=fecha;
+$("fechaF").onclick=()=>$("dlgF").close();$("dlgF").onclose=()=>{$("conf").innerHTML=""};
+$("duv").onclick=()=>$("dlgD").showModal();$("fechaD").onclick=()=>$("dlgD").close();
+$("dlgD").onclick=e=>{if(e.target===$("dlgD"))$("dlgD").close()};
+{const ig=(D.instagram||"").replace("@","");$("fala").href=D.whatsapp?"https://wa.me/"+D.whatsapp:ig?"https://ig.me/m/"+ig:"mailto:"+D.email;$("fala").textContent=D.whatsapp?"Falar no WhatsApp":ig?"Falar no Instagram":"Mandar e-mail";$("falaN").hidden=!D.whatsappTexto;$("falaN").textContent="WhatsApp: "+D.whatsappTexto}
+$("copia").onclick=async()=>{try{await navigator.clipboard.writeText($("cc").value);aviso("Código copiado. Cole no app do seu banco.")}catch(x){$("cc").select();aviso("Segure o código para copiar.")}};
+$("dep").onclick=async()=>{
+  const v=valor(),falta=faltaPix();
+  if(!(v>=Math.min(300,falta))){$("er").textContent="Digite um valor a partir de R$ 3.";$("outro").focus();return}
+  if(v>falta){$("er").textContent=`Faltam só ${brl(falta)} para completar.`;$("outro").focus();return}
+  $("dep").disabled=true;$("dep").textContent="Gerando…";
+  try{
+    const {data,error}=await sb.functions.invoke("criar-pix",{body:{valor_centavos:v}});
+    if(error){let t="Não deu para gerar o Pix. Tente de novo.";try{t=(await error.context.json()).erro||t}catch(x){}$("er").textContent=t;return}
+    $("pixV").textContent="Pix de "+brl(data.valor_centavos);$("cc").value=data.copia_cola;$("qr").hidden=!data.qr;if(data.qr)$("qr").src="data:image/png;base64,"+data.qr;
+    $("escolhe").hidden=true;$("pix").hidden=false;$("outro").value="";
+    const ini=Date.now(),ate=ini+15*6e4;let prox=ini+6e3,ocupado=false;clearInterval(vigia);
+    vigia=setInterval(async()=>{
+      if(ocupado)return;ocupado=true;try{
+      if(Date.now()>=prox){prox=Date.now()+(Date.now()-ini<12e4?8e3:3e4);await confere()}
+      if(Date.now()>ate){clearInterval(vigia);$("pixS").textContent="Ainda não recebemos. Se você já pagou, recarregue a página em alguns minutos.";return}
+      const r=await sb.from("depositos").select("status").eq("id",data.id).maybeSingle();
+      if(vigia&&r.data&&r.data.status==="pago"){fecha();await carrega();desenha();scrollTo({top:0});comemora()}
+      }catch(x){}finally{ocupado=false}
+    },4000);
+  }catch(x){$("er").textContent=erroPt(x)}finally{$("dep").disabled=false;desenha()}
+};
+(async()=>{user=await logado();if(!user)return;$("duv").hidden=false;try{await carrega();if(plano){$("conta").hidden=false;desenha();comemora()}else await comeca();pronto();if(plano&&deps.some(d=>d.status==="aguardando"))confere().then(async n=>{if(n){await carrega();desenha();comemora()}}).catch(()=>{})}catch(x){console.error(x);parado("Não deu para abrir sua conta agora. Recarregue a página.")}})();
+}
+</script>
+</body>
+</html>
