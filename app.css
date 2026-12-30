@@ -103,7 +103,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .ctr{white-space:pre-line;max-height:38vh;overflow:auto;background:var(--soft);border-radius:14px;padding:16px;font-size:14.5px;margin:14px 0;overflow-wrap:anywhere}
 .cck{display:block;font-weight:400;font-size:15px;margin:0 0 14px}.cck input{width:20px;height:20px;vertical-align:-4px;margin:0 6px 0 0;accent-color:var(--g)}
 #eI{max-height:240px;object-fit:contain;border-radius:14px;margin-top:12px;background:var(--soft)}#vX img{border-radius:14px}
-.abas{grid-template-columns:repeat(5,minmax(0,1fr))}.abas button{padding-inline:10px;font-size:15px}
-@media(max-width:1000px){.abas{grid-template-columns:repeat(6,minmax(0,1fr))}.abas button{grid-column:span 2;font-size:14px}.abas button:nth-child(n+4){grid-column:span 3}}
-@media(max-width:480px){.abas{grid-template-columns:1fr 1fr}.abas button,.abas button:nth-child(n+4){grid-column:auto}.abas button:first-child{grid-column:1/-1}}
-
+.abas[data-n="1"]{grid-template-columns:minmax(0,1fr)}.abas[data-n="2"],.abas[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}.abas button{padding-inline:10px;font-size:15px}
+@media(min-width:1001px){.abas[data-n="4"],.abas[data-n="5"]{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:480px){.abas[data-n]{grid-template-columns:1fr 1fr}.abas:is([data-n="1"],[data-n="3"],[data-n="5"]) .p1{grid-column:1/-1}}
+.btn.rd{background:var(--red)}.btn.rd:hover{background:#862014}.ap{color:var(--red)!important}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:14px;padding:0;margin-bottom:10px}.cck:has(input:disabled){opacity:.5}

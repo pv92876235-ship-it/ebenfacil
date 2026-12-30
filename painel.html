@@ -18,7 +18,7 @@
 <main id="admin" hidden>
   <div class="hero"><div class="w" style="display:block"><h1>Painel do administrador</h1><div class="kp" id="kp"></div></div></div>
   <div class="w up">
-    <div class="abas" id="abas" role="tablist" aria-label="Partes do painel"><button type="button" role="tab" id="t-pag" data-a="pag" aria-controls="a-pag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg><span>Pagamentos</span><b id="n-pag"></b></button><button type="button" role="tab" id="t-inf" data-a="inf" aria-controls="a-inf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10v4h3.5l9 4.5v-13L7 10z"/><path d="M19.5 9.5a3.6 3.6 0 0 1 0 5M8 14.5 9.5 20"/></svg><span>Influenciadores</span><b id="n-inf"></b></button><button type="button" role="tab" id="t-loj" data-a="loj" aria-controls="a-loj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11v8.500h15V11M3 8.500 5 4h14l2 4.500a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 19.500V14.500h4v5"/></svg><span>Lojas parceiras</span><b id="n-loj"></b></button><button type="button" role="tab" id="t-cli" data-a="cli" aria-controls="a-cli"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.6 3-5.5 6.5-5.5s5.900 1.900 6.500 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .7 3.200 2.400 3.500 5"/></svg><span>Clientes</span><b id="n-cli"></b></button><button type="button" role="tab" id="t-ent" data-a="ent" aria-controls="a-ent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8 12 3.500 20.500 8v8.500L12 21l-8.500-4.500z"/><path d="M3.500 8 12 12.500 20.500 8M12 12.500V21"/></svg><span>Entregas</span><b id="n-ent"></b></button></div>
+    <div class="abas" id="abas" role="tablist" aria-label="Partes do painel"><button type="button" role="tab" id="t-pag" data-a="pag" aria-controls="a-pag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg><span>Pagamentos</span><b id="n-pag"></b></button><button type="button" role="tab" id="t-inf" data-a="inf" aria-controls="a-inf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10v4h3.5l9 4.5v-13L7 10z"/><path d="M19.5 9.5a3.6 3.6 0 0 1 0 5M8 14.5 9.5 20"/></svg><span>Influenciadores</span><b id="n-inf"></b></button><button type="button" role="tab" id="t-loj" data-a="loj" aria-controls="a-loj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11v8.500h15V11M3 8.500 5 4h14l2 4.500a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 19.500V14.500h4v5"/></svg><span>Lojas parceiras</span><b id="n-loj"></b></button><button type="button" role="tab" id="t-cli" data-a="cli" aria-controls="a-cli"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.6 3-5.5 6.5-5.5s5.900 1.900 6.500 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .7 3.200 2.400 3.500 5"/></svg><span>Clientes</span><b id="n-cli"></b></button><button type="button" role="tab" id="t-ent" data-a="ent" aria-controls="a-ent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8 12 3.500 20.500 8v8.500L12 21l-8.500-4.500z"/><path d="M3.500 8 12 12.500 20.500 8M12 12.500V21"/></svg><span>Entregas</span><b id="n-ent"></b></button><button type="button" role="tab" id="t-adm" data-a="adm" aria-controls="a-adm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.500 3 7.700 7.500 9.500 4.500-1.800 7.500-5 7.500-9.500V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg><span>Administradores</span></button></div>
     <section class="card prt" id="prt" aria-labelledby="prtT" hidden><h2 id="prtT"></h2><div id="prtL"></div></section>
     <section class="card" id="a-pag" role="tabpanel" aria-labelledby="t-pag" tabindex="-1" hidden><h2>Pagamentos</h2><p class="mut" style="margin-top:6px">O Mercado Pago confirma sozinho. Use “Confirmar à mão” só depois de ver o dinheiro na conta.</p><div id="fila" style="margin-top:14px"></div></section>
     <section class="card" id="a-inf" role="tabpanel" aria-labelledby="t-inf" tabindex="-1" hidden><h2>Influenciadores</h2><div class="rs" id="rsI"></div><p class="mut" style="margin-top:6px">Digite o nome e gere um link. A pessoa ganha a porcentagem que você combinar sobre os depósitos de quem ela indicou.</p>
@@ -30,8 +30,11 @@
     <section class="card" id="a-cli" role="tabpanel" aria-labelledby="t-cli" tabindex="-1" hidden><h2>Clientes</h2>
       <div class="ft"><div><label for="busca">Buscar</label><input class="in" id="busca" placeholder="Nome, e-mail, iPhone ou quem indicou" autocomplete="off"></div>
       <div><label for="ord">Ordenar por</label><select class="in" id="ord"><option value="r">Mais recentes</option><option value="p">Mais perto de completar</option><option value="n">Nome</option></select></div></div>
+      <div class="chips" id="fil" role="group" aria-label="Quais clientes mostrar"><button type="button" data-f="1"></button><button type="button" data-f="0"></button></div><p class="mut" id="filT" hidden>Criaram a conta, mas ainda não fizeram o primeiro Pix.</p>
       <div id="cls"></div></section>
     <section class="card" id="a-ent" role="tabpanel" aria-labelledby="t-ent" tabindex="-1" hidden><h2>Entregas e planos encerrados</h2><p class="mut" style="margin-top:6px">Cada iPhone entregue fica guardado aqui, com a foto.</p><div id="ents" style="margin-top:14px"></div></section>
+    <section class="card" id="a-adm" role="tabpanel" aria-labelledby="t-adm" tabindex="-1" hidden><h2>Administradores</h2><p class="mut" style="margin:6px 0 14px">Cada pessoa entra com o próprio e-mail e senha e vê só as áreas que você marcar.</p><button class="btn" id="novoA" type="button">Adicionar administrador</button><div id="adms" style="margin-top:14px"></div>
+      <h2 style="margin-top:28px">Registro</h2><p class="mut" style="margin-top:6px">Quem apagou, por quê, e quem deu ou tirou acesso. Ninguém consegue mudar esta lista pelo site.</p><div id="regs" style="margin-top:14px"></div></section>
   </div>
 </main>
 <dialog id="dlgE" aria-labelledby="eT"><h2 id="eT">Registrar a entrega</h2><p id="eP" style="margin:12px 0 16px"></p>
@@ -46,6 +49,14 @@
   <label for="iM">E-mail para acompanhar</label><input class="in" id="iM" type="email" maxlength="120" autocomplete="off"><p class="mut" style="margin:6px 0 0">Quem criar a conta com esse e-mail acompanha as indicações deste link.</p>
   <p class="er" id="iE" role="alert" style="margin:8px 0"></p><div class="ac"><button class="btn" id="iS">Salvar</button><button class="btn w2" data-fecha type="button">Voltar</button></div></form></dialog>
 <dialog id="dlgP" aria-labelledby="pT"><h2 id="pT">Comissão paga?</h2><p id="pP" style="margin:12px 0"></p><p class="er" id="pE" role="alert" style="margin:8px 0"></p><div class="ac"><button class="btn" id="pS" type="button">Já fiz o Pix</button><button class="btn w2" data-fecha type="button">Voltar</button></div></dialog>
+<dialog id="dlgD" aria-labelledby="gT"><h2 id="gT"></h2><p id="gP" style="margin:12px 0 16px"></p>
+  <form id="gF" novalidate><label for="gM">Motivo (obrigatório)</label><textarea class="cc" id="gM" maxlength="300" style="font-size:16px"></textarea><p class="mut" style="margin:6px 0 0">O motivo e o seu nome ficam no registro.</p><p class="er" id="gE" role="alert" style="margin:8px 0"></p>
+  <div class="ac"><button class="btn rd" id="gS">Apagar</button><button class="btn w2" data-fecha type="button">Voltar</button></div></form></dialog>
+<dialog id="dlgA" aria-labelledby="aT"><h2 id="aT"></h2>
+  <form id="aF" novalidate style="margin-top:16px"><label for="aM">E-mail da conta da pessoa</label><input class="in" id="aM" type="email" maxlength="120" autocomplete="off"><p class="mut" style="margin:6px 0 16px">Ela precisa criar a conta no site e confirmar o e-mail antes.</p>
+  <fieldset><legend>Qual acesso dar?</legend><label class="cck"><input type="checkbox" id="aG"> <b>Administrador geral</b>: vê tudo e também dá e tira acesso</label><div id="aL"></div></fieldset>
+  <p class="er" id="aE" role="alert" style="margin:8px 0"></p><div class="ac"><button class="btn" id="aS">Dar acesso</button><button class="btn w2" data-fecha type="button">Voltar</button></div></form></dialog>
+<dialog id="dlgR" aria-labelledby="rT"><h2 id="rT">Tirar o acesso?</h2><p id="rP" style="margin:12px 0"></p><p class="er" id="rE" role="alert" style="margin:8px 0"></p><div class="ac"><button class="btn rd" id="rS" type="button">Tirar acesso</button><button class="btn w2" data-fecha type="button">Voltar</button></div></dialog>
 <dialog id="dlgV" aria-labelledby="vT"><h2 id="vT"></h2><div id="vX" style="margin:14px 0"></div><button class="btn w2" data-fecha type="button">Fechar</button></dialog>
 <dialog id="dlg" aria-labelledby="dT"><h2 id="dT">Confirmar à mão?</h2><p id="dP" style="margin:12px 0 18px"></p><div class="ac"><button class="btn" id="dS" type="button">Confirmar pagamento</button><button class="btn w2" id="dN" type="button">Voltar</button></div></dialog>
 <div id="toast" role="status" hidden><span></span></div>
@@ -57,47 +68,58 @@
 let P=null,alvo=null,jaProntos=null;const abertos=new Set();
 const cpfF=c=>c?c.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/,"$1.$2.$3-$4"):"não informado",nascF=d=>d?d.split("-").reverse().join("/"):"não informado";
 const TAG={pago:["","Pago"],devolvido:["x","Devolvido"]},link=c=>(D.site||location.origin)+"/?ref="+c,pc=c=>c.preco_centavos?Math.min(100,Math.floor(c.guardado/c.preco_centavos*100)):0;
-const nomeI=c=>!c?"direto pelo site":(P.influenciadores.find(i=>i.codigo===c)||{nome:c}).nome;
+const nomeI=c=>c.indicado_por||c.influenciador||"direto pelo site";
+const AREAS={pag:"Pagamentos",inf:"Influenciadores",loj:"Lojas parceiras",cli:"Clientes",ent:"Entregas"},tem=a=>P.acesso.geral||P.acesso.areas.includes(a);
 const pctF=p=>String(+p).replace(".",",")+"%";
 const completo=c=>c.preco_centavos>0&&c.guardado>=c.preco_centavos;
 const zap=(c,t)=>`https://wa.me/${c.whatsapp}${t?"?text="+encodeURIComponent(t):""}`,temZap=c=>/^55\d+$/.test(c.whatsapp||"");
 /* quem completou aparece no alto, em qualquer aba */
 function prontos(){
-  const L=P.clientes.filter(completo);$("prt").hidden=!L.length;
+  const L=P.prontos;$("prt").hidden=!L.length;
   $("prtT").textContent=L.length===1?"1 cliente completou o iPhone":L.length+" clientes completaram o iPhone";
-  $("prtL").innerHTML=L.map(c=>`<div class="li" style="flex-wrap:wrap"><div><b>${esc(c.nome||c.email)} completou!</b><small>${esc(c.modelo)}, ${brl(c.preco_centavos)}. Falta combinar a entrega.</small></div>${temZap(c)?`<a class="btn sm" href="${esc(zap(c,`Olá, ${(c.nome||"").split(" ")[0]}! Aqui é da EbenFacil. Parabéns, você completou o seu ${c.modelo}! Vamos combinar a entrega?`))}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:""}<button class="btn sm w2" data-ent="${esc(c.plano_id)}" type="button">Já entreguei</button></div>`).join("");
+  $("prtL").innerHTML=L.map(c=>`<div class="li" style="flex-wrap:wrap"><div><b>${esc(c.nome)} completou!</b><small>${esc(c.modelo)}, ${brl(c.preco_centavos)}. Falta combinar a entrega.</small></div>${temZap(c)?`<a class="btn sm" href="${esc(zap(c,`Olá, ${(c.nome||"").split(" ")[0]}! Aqui é da EbenFacil. Parabéns, você completou o seu ${c.modelo}! Vamos combinar a entrega?`))}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:""}${tem("ent")?`<button class="btn sm w2" data-ent="${esc(c.plano_id)}" type="button">Já entreguei</button>`:""}</div>`).join("");
   const novos=jaProntos?L.filter(c=>!jaProntos.has(c.id)):[];jaProntos=new Set(L.map(c=>c.id));
-  if(novos.length)aviso(novos.map(c=>c.nome||c.email).join(", ")+(novos.length===1?" completou o iPhone!":" completaram o iPhone!"));
+  if(novos.length)aviso(novos.map(c=>c.nome).join(", ")+(novos.length===1?" completou o iPhone!":" completaram o iPhone!"));
 }
-async function carrega(){const {data,error}=await sb.rpc("painel");if(error)throw error;P=data;desenha()}
+async function carrega(){const {data,error}=await sb.rpc("painel");if(error)throw error;if(P&&JSON.stringify(P.acesso)!==JSON.stringify(data.acesso))return location.reload();P=data;desenha()}
 /* influenciadores e lojas parceiras usam a mesma lista */
 function indica(tipo,lista,res,n,um,varios){
   const I=P.influenciadores.filter(x=>x.tipo===tipo),soma=k=>I.reduce((a,x)=>a+ +x[k],0);$(n).textContent=I.length;
-  $(lista).innerHTML=I.map(x=>`<div class="li" style="flex-wrap:wrap"><div style="flex:1 1 220px"><b>${esc(x.nome)}</b><div class="url">${esc(link(x.codigo).replace("https://",""))}</div><div class="num"><span><b>${+x.contas}</b> contas</span><span><b>${+x.planos}</b> com plano</span><span><b>${brl(x.guardado)}</b> guardados</span></div><div class="mut">${+x.pct?`Ganha ${pctF(x.pct)} dos depósitos`:"Porcentagem ainda não combinada"}${+x.a_liberar?`. ${brl(x.a_liberar)} esperando os 7 dias`:""}${+x.ja_pago?`. Já recebeu ${brl(x.ja_pago)}`:""}</div></div>${+x.a_pagar?`<button class="btn sm" data-pg="${esc(x.codigo)}" type="button">Pagar ${brl(x.a_pagar)}</button>`:""}<button class="btn sm w2" data-ed="${esc(x.codigo)}" type="button" aria-label="Comissão de ${esc(x.nome)}">Comissão</button><button class="btn sm w2" data-cp="${esc(x.codigo)}" type="button" aria-label="Copiar link de ${esc(x.nome)}">Copiar</button></div>`).join("")||'<p class="vazio">Nenhum link criado ainda.</p>';
+  $(lista).innerHTML=I.map(x=>`<div class="li" style="flex-wrap:wrap"><div style="flex:1 1 220px"><b>${esc(x.nome)}</b><div class="url">${esc(link(x.codigo).replace("https://",""))}</div><div class="num"><span><b>${+x.contas}</b> contas</span><span><b>${+x.planos}</b> com plano</span><span><b>${brl(x.guardado)}</b> guardados</span></div><div class="mut">${+x.pct?`Ganha ${pctF(x.pct)} dos depósitos`:"Porcentagem ainda não combinada"}${+x.a_liberar?`. ${brl(x.a_liberar)} esperando os 7 dias`:""}${+x.ja_pago?`. Já recebeu ${brl(x.ja_pago)}`:""}</div></div>${+x.a_pagar?`<button class="btn sm" data-pg="${esc(x.codigo)}" type="button">Pagar ${brl(x.a_pagar)}</button>`:""}<button class="btn sm w2" data-ed="${esc(x.codigo)}" type="button" aria-label="Comissão de ${esc(x.nome)}">Comissão</button><button class="btn sm w2" data-cp="${esc(x.codigo)}" type="button" aria-label="Copiar link de ${esc(x.nome)}">Copiar</button><button class="btn sm w2 ap" data-ap="${esc(x.codigo)}" type="button" aria-label="Apagar ${esc(x.nome)}">Apagar</button></div>`).join("")||'<p class="vazio">Nenhum link criado ainda.</p>';
   $(res).innerHTML=[[I.length,I.length===1?um:varios],[soma("contas"),"contas criadas"],[soma("planos"),"com plano"],[brl(soma("a_pagar")),"de comissão a pagar"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 }
 function desenha(){
-  $("kp").innerHTML=[[brl(P.total),"recebidos no total"],[brl(P.semana),"recebidos em 7 dias"],[P.clientes.filter(c=>c.modelo).length,"clientes com plano"],[brl(P.aguardando),"aguardando Pix","d"]].map(k=>`<div class="${k[2]||""}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  const K=[];if(tem("pag"))K.push([brl(P.total),"recebidos no total"],[brl(P.semana),"recebidos em 7 dias"]);if(tem("cli"))K.push([P.clientes.filter(c=>c.modelo&&c.ativou).length,"clientes com plano"]);if(tem("pag"))K.push([brl(P.aguardando),"aguardando Pix","d"]);
+  $("kp").hidden=!K.length;$("kp").innerHTML=K.map(k=>`<div class="${k[2]||""}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
   $("fila").innerHTML=P.pagamentos.map(d=>`<div class="li" style="flex-wrap:wrap"><div><b>${esc(d.nome)}, ${brl(d.valor_centavos)}</b><small>${quando(d.quando)}${d.a_mao?", confirmado à mão":""}</small></div>${d.status==="aguardando"?`<button class="btn sm w2" data-ok="${esc(d.id)}" type="button">Confirmar à mão</button>`:`<span class="tag ${TAG[d.status][0]}">${TAG[d.status][1]}</span>`}</div>`).join("")||'<p class="vazio">O primeiro pagamento aparece aqui.</p>';
   indica("influenciador","infs","rsI","n-inf","influenciador","influenciadores");indica("loja","lojs","rsL","n-loj","loja","lojas");const fila=P.pagamentos.filter(d=>d.status==="aguardando").length;
-  $("n-pag").textContent=fila||"";$("t-pag").setAttribute("aria-label",fila?`Pagamentos, ${fila} aguardando`:"Pagamentos");$("n-cli").textContent=P.clientes.length;
+  $("n-pag").textContent=fila||"";$("t-pag").setAttribute("aria-label",fila?`Pagamentos, ${fila} aguardando`:"Pagamentos");$("n-cli").textContent=P.clientes.filter(c=>c.ativou).length;
   const E=P.encerrados,TE={entrega:["","Entregue"],reembolso:["x","Desistiu"],credito:["p","Virou crédito"]};$("n-ent").textContent=E.length;
   $("ents").innerHTML=E.map(x=>`<div class="li" style="flex-wrap:wrap"><div style="flex:1 1 200px"><b>${esc(x.nome)}</b><small>${esc(x.modelo)}, ${brl(x.preco_centavos)}. ${quando(x.feito_em)}${x.tipo==="entrega"?"":`. ${x.tipo==="credito"?"Crédito de":"Devolver"} ${brl(x.valor_centavos)}`}</small></div><span class="tag ${TE[x.tipo][0]}">${TE[x.tipo][1]}</span>${x.foto?`<button class="btn sm w2" data-foto="${esc(x.foto)}" data-n="${esc(x.nome)}" type="button">Ver foto</button>`:""}${x.contrato?`<button class="btn sm w2" data-ctr="${esc(x.plano_id)}" type="button">Contrato</button>`:""}</div>`).join("")||'<p class="vazio">A primeira entrega aparece aqui.</p>';
+  $("adms").innerHTML=P.admins.map(a=>`<div class="li" style="flex-wrap:wrap"><div style="flex:1 1 220px"><b>${esc(a.nome||a.email)}${a.id===P.acesso.id?" (você)":""}</b><small>${esc(a.email)}</small><div class="ac" style="gap:6px;margin-top:6px">${a.geral?'<span class="tag b">Administrador geral</span>':Object.keys(AREAS).filter(k=>a.areas.includes(k)).map(k=>`<span class="tag">${AREAS[k]}</span>`).join("")}</div></div>${a.id===P.acesso.id?"":`<button class="btn sm w2" data-ma="${esc(a.id)}" type="button" aria-label="Mudar acesso de ${esc(a.nome)}">Mudar acesso</button><button class="btn sm w2 ap" data-ta="${esc(a.id)}" type="button" aria-label="Tirar acesso de ${esc(a.nome)}">Tirar</button>`}</div>`).join("");
+  $("regs").innerHTML=P.registros.map(r=>`<div class="li"><div style="overflow-wrap:anywhere"><b>${ACAO[r.acao]} ${esc(r.alvo)}</b><small>${r.acao.startsWith("apagou")?"Motivo":"Acesso"}: ${esc(r.detalhe)}</small><small>Por ${esc(r.quem_nome)}, ${new Date(r.feito_em).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</small></div></div>`).join("")||'<p class="vazio">Nada registrado ainda.</p>';
   prontos();lista();
 }
-const ABAS=["pag","inf","loj","cli","ent"];
+const ACAO={apagou_cliente:"Apagou o cliente",apagou_loja:"Apagou a loja",apagou_influenciador:"Apagou o influenciador",deu_acesso:"Deu acesso a",mudou_acesso:"Mudou o acesso de",tirou_acesso:"Tirou o acesso de"};
+let ABAS=["pag","inf","loj","cli","ent","adm"];
+/* só ficam as abas do acesso desta pessoa; o banco também recusa o resto */
+function abasDoAcesso(){ABAS=ABAS.filter(k=>k==="adm"?P.acesso.geral:tem(k));document.querySelectorAll("#abas [data-a]").forEach(b=>{b.hidden=!ABAS.includes(b.dataset.a);b.classList.toggle("p1",b.dataset.a===ABAS[0])});$("abas").dataset.n=ABAS.length}
 function aba(k,foca){
-  if(!ABAS.includes(k))k="pag";
+  if(!ABAS.includes(k))k=ABAS[0];
   ABAS.forEach(x=>{const on=x===k,t=$("t-"+x);t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$("a-"+x).hidden=!on;if(on&&foca)t.focus()});
   history.replaceState(null,"","#"+k);
 }
 $("abas").onclick=e=>{const b=e.target.closest("[data-a]");if(b)aba(b.dataset.a)};
 $("abas").onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key],b=e.target.closest("[data-a]");if(d&&b){e.preventDefault();aba(ABAS[(ABAS.indexOf(b.dataset.a)+d+ABAS.length)%ABAS.length],true)}};
+let ativos=true;
+$("fil").onclick=e=>{const b=e.target.closest("[data-f]");if(b){ativos=b.dataset.f==="1";lista()}};
 function lista(){
+  const nA=P.clientes.filter(c=>c.ativou).length;$("filT").hidden=ativos;
+  [["1","Clientes",nA],["0","Não ativados",P.clientes.length-nA]].forEach(([v,t,n])=>{const b=document.querySelector(`#fil [data-f="${v}"]`);b.textContent=`${t} (${n})`;b.setAttribute("aria-pressed",ativos===(v==="1"))});
   const q=$("busca").value.trim().toLowerCase(),o=$("ord").value;
-  const L=P.clientes.filter(c=>[c.nome,c.email,c.modelo,nomeI(c.influenciador)].join(" ").toLowerCase().includes(q));
+  const L=P.clientes.filter(c=>c.ativou===ativos&&[c.nome,c.email,c.modelo,nomeI(c)].join(" ").toLowerCase().includes(q));
   if(o==="n")L.sort((a,b)=>a.nome.localeCompare(b.nome));if(o==="p")L.sort((a,b)=>pc(b)-pc(a));
-  $("cls").innerHTML=L.slice(0,200).map(c=>`<div class="cl"><div><b>${esc(c.nome||c.email)}</b><div class="mut">${esc(c.email)}</div><div class="mut">Veio por: ${esc(nomeI(c.influenciador))}</div>${c.cpf||c.nascimento?`<details class="dd" data-id="${esc(c.id)}"${abertos.has(c.id)?" open":""}><summary>Ver dados</summary>CPF: ${esc(cpfF(c.cpf))}<br>Nascimento: ${esc(nascF(c.nascimento))}${c.plano_id?`<div class="ac" style="margin-top:8px">${c.assinado_em?`<button class="lkb" data-ctr="${esc(c.plano_id)}" type="button">Ver contrato</button>`:"<span class=mut>Sem contrato assinado</span>"}<button class="lkb" data-enc="${esc(c.plano_id)}" type="button">Encerrar por desistência</button></div>`:""}</details>`:""}</div><div class="m">${c.modelo?`<span>${esc(c.modelo)}</span><div class="pb"><i style="width:${pc(c)}%"></i></div><span class="mut">${pc(c)}%, ${brl(c.guardado)} de ${brl(c.preco_centavos)}${c.bonus?`, com ${brl(c.bonus)} de bônus`:""}</span>${completo(c)?' <span class="tag b">Completou</span>':pc(c)>=50?` <span class="tag">Brinde: ${pc(c)>=80?"fone, cabo e fonte":"fone"}</span>`:""}`:'<span class="mut">Sem plano ativo</span>'}</div>${/^55\d+$/.test(c.whatsapp||"")?`<a class="btn sm w2" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`:"<span></span>"}</div>`).join("")+(L.length>200?`<p class="vazio">Mostrando 200 de ${L.length}. Use a busca.</p>`:"")||'<p class="vazio">Ninguém encontrado.</p>';
+  $("cls").innerHTML=L.slice(0,200).map(c=>`<div class="cl"><div><b>${esc(c.nome||c.email)}</b><div class="mut">${esc(c.email)}</div><div class="mut">Veio por: ${esc(nomeI(c))}</div>${c.cpf||c.nascimento?`<details class="dd" data-id="${esc(c.id)}"${abertos.has(c.id)?" open":""}><summary>Ver dados</summary>CPF: ${esc(cpfF(c.cpf))}<br>Nascimento: ${esc(nascF(c.nascimento))}${c.plano_id?`<div class="ac" style="margin-top:8px">${c.assinado_em?`<button class="lkb" data-ctr="${esc(c.plano_id)}" type="button">Ver contrato</button>`:"<span class=mut>Sem contrato assinado</span>"}<button class="lkb" data-enc="${esc(c.plano_id)}" type="button">Encerrar por desistência</button></div>`:""}</details>`:""}<button class="lkb ap" data-del="${esc(c.id)}" type="button" aria-label="Apagar ${esc(c.nome||c.email)}">Apagar cliente</button></div><div class="m">${c.modelo?`<span>${esc(c.modelo)}</span><div class="pb"><i style="width:${pc(c)}%"></i></div><span class="mut">${pc(c)}%, ${brl(c.guardado)} de ${brl(c.preco_centavos)}${c.bonus?`, com ${brl(c.bonus)} de bônus`:""}</span>${completo(c)?' <span class="tag b">Completou</span>':pc(c)>=50?` <span class="tag">Brinde: ${pc(c)>=80?"fone, cabo e fonte":"fone"}</span>`:""}`:'<span class="mut">Sem plano ativo</span>'}</div>${/^55\d+$/.test(c.whatsapp||"")?`<a class="btn sm w2" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`:"<span></span>"}</div>`).join("")+(L.length>200?`<p class="vazio">Mostrando 200 de ${L.length}. Use a busca.</p>`:"")||`<p class="vazio">${q?"Ninguém encontrado.":ativos?"Quem fizer o primeiro Pix aparece aqui.":"Ninguém por aqui."}</p>`;
 }
 $("cls").addEventListener("toggle",e=>{const i=e.target.dataset.id;if(i)abertos[e.target.open?"add":"delete"](i)},true);
 $("busca").oninput=lista;$("ord").onchange=lista;
@@ -114,7 +136,7 @@ async function reduz(f){
     c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
     return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("foto")),"image/jpeg",.85))}finally{URL.revokeObjectURL(u)}
 }
-$("prtL").onclick=e=>{const b=e.target.closest("[data-ent]");if(!b)return;foco=doPlano(b.dataset.ent);foto=null;$("eF").reset();$("eI").hidden=true;$("eE").textContent="";
+$("prtL").onclick=e=>{const b=e.target.closest("[data-ent]");if(!b)return;foco=P.prontos.find(c=>c.plano_id===b.dataset.ent);foto=null;$("eF").reset();$("eI").hidden=true;$("eE").textContent="";
   $("eP").textContent=`${foco.nome}, ${foco.modelo}, ${brl(foco.preco_centavos)}.`;$("dlgE").showModal()};
 $("eA").onchange=async()=>{foto=null;$("eI").hidden=true;$("eE").textContent="";const f=$("eA").files[0];if(!f)return;
   try{foto=await reduz(f);if($("eI").src)URL.revokeObjectURL($("eI").src);$("eI").src=URL.createObjectURL(foto);$("eI").hidden=false}catch(x){$("eE").textContent="Não deu para abrir essa foto. Tente uma em JPG ou PNG."}};
@@ -129,14 +151,14 @@ async function verContrato(id){
   $("vT").textContent="Contrato assinado";$("vX").innerHTML='<div class="ctr" tabindex="0"></div><p class="mut" style="margin-top:10px"></p>';
   $("vX").firstChild.textContent=data.texto;$("vX").lastChild.textContent=`Assinado por ${data.assinatura} em ${new Date(data.aceito_em).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})}${data.ip?", IP "+data.ip:""}.`;$("dlgV").showModal();
 }
-$("cls").onclick=e=>{const c=e.target.closest("[data-ctr]"),x=e.target.closest("[data-enc]");if(c)return verContrato(c.dataset.ctr);if(!x)return;
+$("cls").onclick=e=>{const d=e.target.closest("[data-del]");if(d)return abreApagar("cliente",P.clientes.find(x=>x.id===d.dataset.del));const c=e.target.closest("[data-ctr]"),x=e.target.closest("[data-enc]");if(c)return verContrato(c.dataset.ctr);if(!x)return;
   foco=doPlano(x.dataset.enc);$("xE").textContent="";$("xS").hidden=false;
   if(completo(foco)&&!foco.dentro_7){$("xP").textContent=`${foco.nome} já completou o plano. Registre a entrega.`;$("xO").innerHTML="";$("xS").hidden=true;return $("dlgX").showModal()}
   $("xP").textContent=`${foco.nome} depositou ${brl(foco.pago)}. `+(foco.dentro_7?"Está nos primeiros 7 dias: volta 100%.":`Já passou de 7 dias: volta 70% e ${brl(foco.pago-foco.reembolso)} (30%) ficam com a EbenFacil.`);
   $("xO").innerHTML=[["reembolso","Devolver "+brl(foco.reembolso)+" por Pix"+(foco.dentro_7?", o quanto antes":", em até 30 dias")],["credito","Deixar "+brl(foco.pago)+" de crédito na loja"]].map(([v,t],i)=>`<label class="cck"><input type="radio" name="xt" value="${v}"${i?"":" checked"}> ${t}</label>`).join("");$("dlgX").showModal()};
 $("xF").onsubmit=async e=>{e.preventDefault();const t=document.querySelector("[name=xt]:checked").value;$("xS").disabled=true;$("xE").textContent="";
   try{const r=await sb.rpc("encerrar_plano",{p_plano:foco.plano_id,p_tipo:t,p_valor:t==="credito"?foco.pago:foco.reembolso});if(r.error){$("xE").textContent=erroPt(r.error);return}
-    $("dlgX").close();await carrega();aba("ent");aviso("Plano de "+foco.nome+" encerrado")}catch(x){$("xE").textContent=erroPt(x)}finally{$("xS").disabled=false}};
+    $("dlgX").close();await carrega();aba(tem("ent")?"ent":"cli");aviso("Plano de "+foco.nome+" encerrado")}catch(x){$("xE").textContent=erroPt(x)}finally{$("xS").disabled=false}};
 $("ents").onclick=async e=>{const c=e.target.closest("[data-ctr]"),f=e.target.closest("[data-foto]");if(c)return verContrato(c.dataset.ctr);if(!f)return;
   const {data,error}=await sb.storage.from("entregas").createSignedUrl(f.dataset.foto,300);if(error)return aviso("Não deu para abrir a foto agora.");
   $("vT").textContent="Entrega de "+f.dataset.n;$("vX").innerHTML="";const i=new Image();i.alt="Foto da entrega de "+f.dataset.n;i.src=data.signedUrl;$("vX").append(i);$("dlgV").showModal()};
@@ -145,7 +167,7 @@ async function gera(tipo,campo,erro,bt){
   $(erro).textContent="";if(!c){$(erro).textContent=loja?"Digite o nome da loja.":"Digite o nome do influenciador.";$(campo).focus();return}
   $(bt).disabled=true;
   try{const {error}=await sb.from("influenciadores").insert({codigo:c,nome:n,tipo});
-    if(error){$(erro).textContent=error.code==="23505"?"Já existe um link com esse nome. Acrescente "+(loja?"o bairro.":"o sobrenome."):erroPt(error);return}
+    if(error){$(erro).textContent=error.code==="23505"?"Já existe ou já existiu um link com esse nome. Acrescente "+(loja?"o bairro.":"o sobrenome."):erroPt(error);return}
     $(campo).value="";await carrega();aviso("Link de "+n+" criado");abreComissao(P.influenciadores.find(x=>x.codigo===c))}catch(x){$(erro).textContent=erroPt(x)}finally{$(bt).disabled=false}
 }
 [["influenciador","inf","erI","gera"],["loja","loj","erL","geraL"]].forEach(a=>{const f=()=>gera(...a);$(a[3]).onclick=f;$(a[1]).onkeydown=e=>{if(e.key==="Enter")f()}});
@@ -162,12 +184,45 @@ $("pS").onclick=async()=>{$("pS").disabled=true;$("pE").textContent="";
   try{const r=await sb.rpc("comissao_paga",{p_codigo:quem.codigo,p_valor:+quem.a_pagar});if(r.error){$("pE").textContent=erroPt(r.error);return}
     $("dlgP").close();await carrega();aviso("Pagamento de "+quem.nome+" registrado")}catch(x){$("pE").textContent=erroPt(x)}finally{$("pS").disabled=false}};
 $("infs").onclick=$("lojs").onclick=async e=>{const ed=e.target.closest("[data-ed]"),pg=e.target.closest("[data-pg]"),b=e.target.closest("[data-cp]"),acha=c=>P.influenciadores.find(x=>x.codigo===c);
+  const ap=e.target.closest("[data-ap]");if(ap){const x=acha(ap.dataset.ap);return abreApagar(x.tipo,x)}
   if(ed)return abreComissao(acha(ed.dataset.ed));
   if(pg){quem=acha(pg.dataset.pg);$("pE").textContent="";$("pP").textContent=`${quem.nome} tem ${brl(quem.a_pagar)} a receber. Faça o Pix pelo seu banco e depois registre aqui. Este botão não envia dinheiro.`;return $("dlgP").showModal()}
   if(!b)return;const l=link(b.dataset.cp);try{await navigator.clipboard.writeText(l);aviso("Link copiado")}catch(x){aviso("Copie: "+l)}};
+/* ---------- apagar, com motivo e registro ---------- */
+let apaga=null;
+function abreApagar(tipo,x){
+  const cli=tipo==="cliente",nome=x.nome||x.email,preso=cli?+x.pago||0:+x.a_pagar+ +x.a_liberar;apaga={tipo,x,nome};
+  $("gT").textContent=`Apagar ${nome}?`;$("gM").value="";$("gE").textContent="";$("gF").hidden=!!preso;
+  $("gP").textContent=preso?(cli?`${nome} tem ${brl(preso)} depositados. Antes de apagar, registre a entrega ou encerre o plano por desistência.`:`${nome} ainda tem ${brl(preso)} de comissão em aberto. Pague e registre antes de apagar.`)
+    :cli?(x.ativou?"A conta sai do painel e a pessoa não consegue mais entrar. O contrato e os pagamentos continuam guardados, como prova. Não dá para desfazer.":"Essa pessoa nunca depositou: a conta e os dados dela são apagados por completo. Não dá para desfazer.")
+    :"O link para de render comissão e o acesso às indicações é fechado. Os clientes que vieram por ele continuam. Não dá para desfazer.";
+  let v=$("gV");if(!v){v=document.createElement("button");v.id="gV";v.type="button";v.className="btn w2";v.textContent="Voltar";v.onclick=()=>$("dlgD").close();$("dlgD").append(v)}v.hidden=!preso;
+  $("dlgD").showModal();
+}
+$("gF").onsubmit=async e=>{e.preventDefault();const m=$("gM").value.trim();if(m.length<5){$("gE").textContent="Escreva o motivo.";return $("gM").focus()}
+  $("gS").disabled=true;$("gE").textContent="";
+  try{const r=apaga.tipo==="cliente"?await sb.rpc("apagar_cliente",{p_id:apaga.x.id,p_motivo:m}):await sb.rpc("apagar_link",{p_codigo:apaga.x.codigo,p_motivo:m});if(r.error){$("gE").textContent=erroPt(r.error);return}
+    $("dlgD").close();await carrega();aviso(apaga.nome+" foi apagado do painel")}catch(x){$("gE").textContent=erroPt(x)}finally{$("gS").disabled=false}};
+/* ---------- administradores ---------- */
+$("aL").innerHTML=Object.keys(AREAS).map(k=>`<label class="cck"><input type="checkbox" name="ar" value="${k}"> ${AREAS[k]}</label>`).join("");
+const caixas=()=>[...document.querySelectorAll("[name=ar]")],soGeral=()=>caixas().forEach(c=>c.disabled=$("aG").checked);$("aG").onchange=soGeral;
+function abreAdmin(a){$("aT").textContent=a?"Acesso de "+(a.nome||a.email):"Adicionar administrador";$("aM").value=a?a.email:"";$("aM").readOnly=!!a;$("aG").checked=!!a&&a.geral;caixas().forEach(c=>c.checked=!!a&&a.areas.includes(c.value));soGeral();$("aS").textContent=a?"Salvar acesso":"Dar acesso";$("aE").textContent="";$("dlgA").showModal()}
+$("novoA").onclick=()=>abreAdmin();
+$("aF").onsubmit=async e=>{e.preventDefault();const m=$("aM").value.trim(),g=$("aG").checked,L=g?[]:caixas().filter(c=>c.checked).map(c=>c.value);
+  if(!/^\S+@\S+\.\S+$/.test(m)){$("aE").textContent="Confira o e-mail.";return $("aM").focus()}
+  if(!g&&!L.length){$("aE").textContent="Marque pelo menos um acesso.";return $("aG").focus()}
+  $("aS").disabled=true;$("aE").textContent="";
+  try{const r=await sb.rpc("salvar_admin",{p_email:m,p_geral:g,p_areas:L});if(r.error){$("aE").textContent=erroPt(r.error);return}
+    $("dlgA").close();await carrega();aviso("Acesso de "+m+" salvo")}catch(x){$("aE").textContent=erroPt(x)}finally{$("aS").disabled=false}};
+let sai=null;
+$("adms").onclick=e=>{const m=e.target.closest("[data-ma]"),t=e.target.closest("[data-ta]"),acha=i=>P.admins.find(a=>a.id===i);if(m)return abreAdmin(acha(m.dataset.ma));if(!t)return;
+  sai=acha(t.dataset.ta);$("rE").textContent="";$("rP").textContent=`${sai.nome||sai.email} deixa de abrir o painel. A conta de cliente dessa pessoa continua.`;$("dlgR").showModal()};
+$("rS").onclick=async()=>{$("rS").disabled=true;$("rE").textContent="";
+  try{const r=await sb.rpc("tirar_admin",{p_user:sai.id});if(r.error){$("rE").textContent=erroPt(r.error);return}
+    $("dlgR").close();await carrega();aviso("Acesso de "+(sai.nome||sai.email)+" retirado")}catch(x){$("rE").textContent=erroPt(x)}finally{$("rS").disabled=false}};
 (async()=>{if(!await logado())return;
   try{const a=await sb.rpc("eh_admin");if(a.error)throw a.error;if(a.data!==true){location.replace("conta.html");return}
-    await carrega();aba(location.hash.slice(1));pronto();$("admin").hidden=false;setInterval(()=>{if(!document.hidden&&!document.querySelector("dialog[open]"))carrega().catch(()=>{})},30000)}
+    await carrega();abasDoAcesso();aba(location.hash.slice(1));pronto();$("admin").hidden=false;setInterval(()=>{if(!document.hidden&&!document.querySelector("dialog[open]"))carrega().catch(x=>{if(x&&x.code==="P0001")location.reload()})},30000)}
   catch(x){console.error(x);parado("Não deu para abrir o painel agora. Recarregue a página.")}})();
 }
 </script>

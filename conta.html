@@ -17,7 +17,7 @@
 <div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
 <main class="w fx" id="comeco" hidden>
   <p class="bon" id="jaFoi" style="margin:0 0 16px" hidden></p>
-  <section class="card"><h1>Escolha seu iPhone</h1><p class="mut">Só mais estes dados para abrir o seu plano. Depois você já pode depositar.</p>
+  <section class="card"><h1>Escolha seu iPhone</h1><p class="mut">Preencha estes dados e assine o contrato. Depois, faça o primeiro Pix, a partir de R$ 3, para ativar a sua conta.</p>
     <form id="fp" novalidate>
       <div><label for="nome">Nome completo</label><input class="in" id="nome" autocomplete="name" maxlength="80"></div>
       <div><label for="zap">WhatsApp com DDD</label><input class="in" id="zap" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(69) 99999-0000" maxlength="16"></div>
@@ -109,7 +109,7 @@ function desenha(){
   document.querySelectorAll(".ph img").forEach(i=>{if(i.getAttribute("src")!==foto)i.src=foto});document.querySelector(".ph .c").style.clipPath=`inset(${100-f}% 0 0 0)`;
   $("vals").innerHTML=VAL.map(v=>`<button type="button" data-v="${v}" aria-pressed="${!$("outro").value&&sel===v}">R$ ${v}</button>`).join("");
   const v=valor();$("dep").textContent=v>0?`Gerar Pix de ${brl(v)}`:"Gerar Pix";$("dep").disabled=!falta;ritmo(v,faltaPix());
-  $("hDep").textContent=falta?"Fazer um depósito":"Você completou!";$("fim").hidden=!!falta;
+  $("hDep").textContent=!falta?"Você completou!":deps.some(d=>d.status==="pago"||d.status==="devolvido")?"Fazer um depósito":"Ative sua conta com o primeiro Pix";$("fim").hidden=!!falta;
   if(!falta){const r=retirada();$("escolhe").hidden=true;$("fimT").textContent=`Seu ${plano.modelos.nome} está todo pago. Agora é só falar com a EbenFacil para combinar a retirada na Ayala Cell, nossa loja parceira, ou a entrega em casa.`;$("fimA").href=r.h;$("fimA").textContent=r.b;$("fimN").hidden=!D.whatsappTexto;$("fimN").textContent="WhatsApp da EbenFacil: "+D.whatsappTexto}
   const bg=aGanhar();$("bon").hidden=!bg;if(bg)$("bon").innerHTML=`<b>Ganhe ${brl(bg)} no primeiro depósito</b>Faça um Pix a partir de ${brl(300)} e o bônus entra no seu saldo. Ele vale só para a compra do iPhone.`;
   $("verC").hidden=!plano.contrato;

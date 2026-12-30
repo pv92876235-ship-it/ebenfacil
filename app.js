@@ -12,7 +12,7 @@ function erroPt(e){
   const c=(e&&e.code)||"",m=(e&&e.message)||"";
   return {invalid_credentials:"E-mail ou senha não conferem.",email_not_confirmed:"Confirme seu e-mail pelo link que enviamos.",user_already_exists:"Já existe uma conta com esse e-mail. Tente entrar.",
     weak_password:"Escolha uma senha mais forte, com letras e números.",same_password:"Escolha uma senha diferente da atual.",over_email_send_rate_limit:"Muitos e-mails em pouco tempo. Espere um pouco e tente de novo.",
-    over_request_rate_limit:"Muitas tentativas. Espere um pouco.",email_address_invalid:"Confira o e-mail."}[c]||(c==="P0001"?m:"Não deu certo agora. Confira sua internet e tente de novo.");
+    over_request_rate_limit:"Muitas tentativas. Espere um pouco.",email_address_invalid:"Confira o e-mail.",user_banned:"Esta conta foi encerrada. Fale com a gente pelo WhatsApp."}[c]||(c==="P0001"?m:"Não deu certo agora. Confira sua internet e tente de novo.");
 }
 /* abre a página só para quem está logado */
 async function logado(){

@@ -17,7 +17,7 @@
 <div class="w fx" id="espera"><p id="esperaTxt">Carregando…</p></div>
 <main class="w fx" id="tela" hidden>
   <section class="card">
-    <h1 id="tit" tabindex="-1"></h1><p class="mut" id="sub"></p>
+    <h1 id="tit" tabindex="-1"></h1><p class="mut" id="sub"></p><p class="bon" id="avisoPix" hidden></p>
     <form id="f" novalidate>
       <div data-c="nome"><label for="nome">Nome completo</label><input class="in" id="nome" autocomplete="name" maxlength="80"></div>
       <div data-c="email"><label for="email">E-mail</label><input class="in" id="email" type="email" autocomplete="email" maxlength="120"></div>
@@ -38,11 +38,11 @@
 {
 const T={
  entrar:{t:"Entrar",s:"Use o e-mail e a senha da sua conta.",c:["email","senha"],b:"Entrar",alt:[["criar","Criar conta"],["esqueci","Esqueci a senha"]]},
- criar:{t:"Criar conta",s:"Leva menos de um minuto.",c:["nome","email","senha","termos"],b:"Criar conta",alt:[["entrar","Já tenho conta"]]},
+ criar:{t:"Criar conta",s:"Leva menos de um minuto.",n:"<b>Sua conta é ativada com o primeiro Pix, a partir de R$ 3.</b>O valor não é taxa: ele já entra no saldo do seu iPhone.",c:["nome","email","senha","termos"],b:"Criar conta",alt:[["entrar","Já tenho conta"]]},
  esqueci:{t:"Esqueci a senha",s:"Enviamos um link para você criar outra.",c:["email"],b:"Enviar link",alt:[["entrar","Voltar"]]},
  nova:{t:"Nova senha",s:"Escolha a senha que você vai usar daqui para a frente.",c:["senha"],b:"Salvar senha",alt:[]}};
 let modo="entrar";
-function mostra(m){modo=m;const t=T[m];$("tit").textContent=t.t;$("sub").textContent=t.s;$("vai").textContent=t.b;$("vai").hidden=false;
+function mostra(m){modo=m;const t=T[m];$("tit").textContent=t.t;$("sub").textContent=t.s;$("avisoPix").hidden=!t.n;$("avisoPix").innerHTML=t.n||"";$("vai").textContent=t.b;$("vai").hidden=false;
   document.querySelectorAll("[data-c]").forEach(e=>e.hidden=!t.c.includes(e.dataset.c));
   $("senhaL").textContent=m==="entrar"?"Senha":"Senha (mínimo de 8 caracteres)";$("senha").autocomplete=m==="entrar"?"current-password":"new-password";
   $("er").textContent="";$("ok").hidden=true;$("alt").innerHTML=t.alt.map(a=>`<button class="lkb" type="button" data-m="${a[0]}">${a[1]}</button>`).join("");pronto();$("tela").hidden=false}
@@ -61,7 +61,7 @@ $("f").onsubmit=async e=>{
   try{
     let r;
     if(m==="entrar"){r=await sb.auth.signInWithPassword({email,password:senha});if(!r.error)return await segue()}
-    if(m==="criar"){r=await sb.auth.signUp({email,password:senha,options:{data:{nome,ref:indicado()},emailRedirectTo:aqui}});if(!r.error){if(r.data.session)return await segue();if(window.ebenEvento)ebenEvento("CompleteRegistration");feito("Enviamos um link para "+email+". Abra o e-mail e confirme para entrar.")}}
+    if(m==="criar"){r=await sb.auth.signUp({email,password:senha,options:{data:{nome,ref:indicado()},emailRedirectTo:aqui}});if(!r.error){if(r.data.session)return await segue();if(window.ebenEvento)ebenEvento("CompleteRegistration");feito("Enviamos um link para "+email+". Abra o e-mail e confirme para entrar. Depois, escolha o iPhone e faça o primeiro Pix para ativar a conta.")}}
     if(m==="esqueci"){r=await sb.auth.resetPasswordForEmail(email,{redirectTo:aqui});if(!r.error)feito("Se houver uma conta com esse e-mail, o link chega em instantes.")}
     if(m==="nova"){r=await sb.auth.updateUser({password:senha});if(!r.error)return await segue()}
     if(r.error)falha(erroPt(r.error));
